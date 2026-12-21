@@ -1,20 +1,52 @@
 'use strict';
 const audioEngine=(()=>{
  let bg,voice,muted=false,scene='home',enabled=false,speaking=false,retry=false,token=0,storedVoice='a';
+ let context,gain,loop,loading,webAudioFailed=false;
  const path=(asset)=>'media/'+asset+'.mp3';
  function setPlaybackSession(){
   try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch{}
  }
+ function active(){return !muted&&scene!=='band'&&!speaking&&!document.hidden}
+ function playFailure(e){
+  if(e?.name==='AbortError')return;
+  retry=true;
+  const status=document.getElementById('audioStatus');
+  if(status&&!speaking)status.textContent='配乐未启动，可再点配乐按钮。';
+ }
+ function updateGain(){
+  if(gain&&context)gain.gain.setTargetAtTime(active()?1:0,context.currentTime,.035);
+ }
+ function unlockMusic(){
+  if(webAudioFailed)return;
+  try{
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context){webAudioFailed=true;return}
+   if(!context){
+    context=new Context();
+    gain=context.createGain();gain.gain.value=0;gain.connect(context.destination);
+    context.onstatechange=()=>{if(context.state==='running'){retry=false;updateGain()}else if(active()&&context.state!=='closed')retry=true};
+   }
+   if(context.state!=='running')context.resume()?.catch(playFailure);
+   if(!loading&&!loop){
+    loading=fetch(path('bg')).then(r=>{if(!r.ok)throw Error('background audio unavailable');return r.arrayBuffer()})
+     .then(b=>context.decodeAudioData(b)).then(buffer=>{
+      loop=context.createBufferSource();loop.buffer=buffer;loop.loop=true;loop.connect(gain);updateGain();loop.start();
+      if(context.state==='running')retry=false;
+     }).catch(e=>{webAudioFailed=true;playFailure(e)}).finally(()=>{loading=null});
+   }
+  }catch(e){webAudioFailed=true;playFailure(e)}
+ }
  function ready(){
   if(typeof Audio==='undefined')return false;
   if(!bg){bg=new Audio(path('bg'));bg.preload='auto';bg.loop=true;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
-  setPlaybackSession();enabled=true;return true
+  setPlaybackSession();enabled=true;unlockMusic();return true
  }
  function background(view){
   scene=view;if(!bg)return;
-  if(muted||scene==='band'||speaking||document.hidden){bg.pause();return}
+  if(context&&!webAudioFailed){updateGain();return}
+  if(!active()){bg.pause();return}
   if(!enabled||!bg.paused)return;
-  const attempt=bg.play();attempt?.then(()=>{retry=false},e=>{if(e?.name!=='AbortError'){retry=true;document.getElementById('audioStatus').textContent='配乐未启动，可再点配乐按钮。'}})
+  const attempt=bg.play();attempt?.then(()=>{retry=false},playFailure)
  }
  function setMusic(on){muted=!on;retry=false;background(scene)}
  function needsRetry(){return retry}

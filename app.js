@@ -27,7 +27,7 @@ $('book').addEventListener('click',ev=>{
  if(b.id==='install'){$('installDialog').showModal?.();return}
  const firstGesture=!audioStarted;
  if(firstGesture){audioStarted=audioEngine.ready();if(audioStarted)$('music').textContent='配乐：开';if(b.id!=='read')audioEngine.background(place)}
- if(b.id==='music'){if(firstGesture&&audioStarted)return;if(audioEngine.needsRetry()&&bgmOn){audioEngine.background(place);return}bgmOn=!bgmOn;audioEngine.setMusic(bgmOn);b.textContent=bgmOn?'配乐：开':'配乐：关';b.setAttribute('aria-pressed',String(bgmOn));return}
+ if(b.id==='music'){if(firstGesture&&audioStarted)return;if(audioEngine.needsRetry()&&bgmOn){audioEngine.ready();audioEngine.background(place);return}bgmOn=!bgmOn;audioEngine.setMusic(bgmOn);b.textContent=bgmOn?'配乐：开':'配乐：关';b.setAttribute('aria-pressed',String(bgmOn));return}
  if(b.id==='narrator'){b.textContent='换旁白（'+audioEngine.changeVoice().toUpperCase()+'）';speech();return}
  if(b.id==='read'){speech();return}
  if(place==='bridge'&&bridgeGame.press(b,bits=>{travel=bits;persist();go(storyRoute?'arrival':'home')}))return;

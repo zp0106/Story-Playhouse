@@ -1,0 +1,26 @@
+'use strict';
+const bridgeGame=(()=>{
+ const boards=[['长木板',1],['放桥墩',2],['左短板',4],['右短板',8]];
+ const crossing=mask=>mask&1?'long':(mask&14)===14?'pier':null;
+ let mask=0,travelling=false,timer,art,notice,test,root;
+ const leave=()=>{clearTimeout(timer);timer=null;travelling=false};
+ const reset=()=>{leave();mask=0};
+ function markup(){return '<div class="grid" aria-label="搭桥零件">'+boards.map(([s,b])=>'<button class="tool" type="button" data-board="'+b+'" aria-pressed="'+Boolean(mask&b)+'">'+s+'</button>').join('')+'</div>'}
+ function draw(cls=''){if(art)art.innerHTML=scene('bridge',mask,cls)}
+ function mount(nodes){({art,notice,test,root}=nodes);notice.textContent='试试长板，或试试桥墩配两块短板。';draw()}
+ function press(b,onSolved){
+  if(b.dataset.board){
+   if(travelling)return true;
+   const bit=Number(b.dataset.board);mask^=bit;if(bit===1&&(mask&1))mask&=~12;
+   if((bit===4||bit===8)&&(mask&bit))mask&=~1;
+   for(const p of root.querySelectorAll('[data-board]'))p.setAttribute('aria-pressed',String(Boolean(mask&Number(p.dataset.board))));
+   draw();notice.textContent=crossing(mask)?'看起来搭好了，试车吧。':'看看哪一段还没有接上。';return true;
+  }
+  if(b.id!=='test')return false;
+  if(travelling)return true;
+  if(!crossing(mask)){draw('roll-short');notice.textContent='小车先停在这里，你可以继续搭。';return true}
+  travelling=true;draw('roll');notice.textContent='小车过桥啦！';test.disabled=true;
+  timer=setTimeout(()=>{if(travelling)onSolved(mask)},window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:1850);return true;
+ }
+ return {mount,press,markup,leave,reset,crossing};
+})();

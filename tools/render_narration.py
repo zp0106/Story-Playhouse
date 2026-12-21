@@ -4,11 +4,11 @@ import sherpa_onnx as s
 d, lines_path, out=sys.argv[1:4]; os.makedirs(out, exist_ok=True)
 m=s.OfflineTtsKokoroModelConfig(model=d+'/model.onnx',voices=d+'/voices.bin',tokens=d+'/tokens.txt',lexicon=d+'/lexicon-zh.txt',data_dir=d+'/espeak-ng-data',dict_dir=d+'/dict',lang='zh')
 config=s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(kokoro=m,num_threads=2,debug=False,provider='cpu'),
- rule_fsts=','.join(d+'/'+x for x in ('date-zh.fst','number-zh.fst','phone-zh.fst')),silence_scale=.60)
+ rule_fsts=','.join(d+'/'+x for x in ('date-zh.fst','number-zh.fst','phone-zh.fst') if os.path.isfile(d+'/'+x)),silence_scale=.60)
 assert config.validate()
 tts=s.OfflineTts(config)
 lines=json.load(open(lines_path, encoding='utf-8'))
-for page in ['intro']+[p for p in lines if p!='intro']:
+for page in lines:
  for name,sid in [('a',52),('b',65)]:
   clip=tts.generate(lines[page],sid=sid,speed=.87)
   x=np.array(clip.samples,dtype=float);assert len(x)>clip.sample_rate and np.max(np.abs(x))>.03

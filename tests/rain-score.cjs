@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx=vm.createContext({console});
+vm.runInContext(fs.readFileSync('games/rain-score.js','utf8'),ctx);
+const evaluate=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
+assert.equal(evaluate('rainScore.instruments.length'),8);
+assert.deepEqual(evaluate("rainScore.clean(['wood','bell','wood','bad','cup','bottle','tin'])"),['wood','bell','cup','bottle']);
+assert.deepEqual(evaluate("rainScore.clean(['木盒','小铃'])"),['wood','bell']);
+const f=(order,s,cycle=0)=>evaluate('rainScore.notes('+JSON.stringify(order)+','+s+','+cycle+')');
+assert.equal(f(['wood','bell'],0)[0].instrument,'wood');
+assert.equal(f(['bell','wood'],0)[0].instrument,'bell');
+assert.equal(f(['wood','bell'],2)[0].instrument,'bell');
+assert.equal(f(['bell','wood'],2)[0].instrument,'wood');
+assert.notDeepEqual(f(['bell'],0,0),f(['bell'],0,1));
+assert.deepEqual(f([],0),[]);
+assert.equal(evaluate("rainScore.combo(['wood','bell','bottle'])"),true);
+assert.equal(evaluate("rainScore.combo(['bell','wood','bottle'])"),false);
+console.log('PASS: eight instruments, sequence, variations, combo order and empty score');

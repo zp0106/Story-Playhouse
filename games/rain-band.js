@@ -1,43 +1,51 @@
 'use strict';
 const rainBand=(()=>{
- const tracks=['瓶子','木盒','小铃','铁盆'];
- let media, timer, bandReady=false,nodes,soundSet=['瓶子'],serial=0;
- function normalize(a){return Array.isArray(a)?tracks.filter(n=>a.includes(n)):[]}
- function bandStop(){serial++;clearInterval(timer);if(media){media.onended=null;media.pause();}}
- function bandPlay(getTracks,{repeat=true,onHit=()=>{},onPhrase=()=>{},onDone=()=>{},onError=()=>{}}={}){
-  bandStop();if(typeof Audio==='undefined')return false;
-  audioEngine.setPlaybackSession();const id=serial;
-  const selected=normalize(getTracks()),mask=tracks.reduce((m,n,i)=>m+(selected.includes(n)?1<<i:0),0),combo=(mask&7)===7;
-  if(!media){media=new Audio();media.preload='auto';media.id='rain-player';media.hidden=true;document.body.append(media)}media.loop=repeat;
-  media.src='media/band-'+mask+'.mp3';media.onended=()=>{if(id===serial){bandStop();onDone()}};
-  let prev=-1;
-  media.play()?.then(()=>{if(id!==serial)return;onPhrase(combo,0);timer=setInterval(()=>{
-   if(media.paused||id!==serial)return;
-   const step=Math.floor(media.currentTime/.53),bar=Math.floor(step/4)%4;
-   if(step===prev)return;prev=step;
-   onPhrase(combo,bar);if(selected.length)onHit(selected[step%selected.length]);
-  },65)},e=>{if(id===serial&&e?.name!=='AbortError'){bandReady=false;onError()}});
-  return true;
+ const all=rainScore.instruments, get=id=>all.find(i=>i.id===id);
+ let draft=[], saved=[], seed=0, savedSeed=0,nodes;
+ const randomSeed=()=>Math.floor(Math.random()*20);
+ function chosen(){return draft.slice()}
+ function selection(){return {soundSet:saved.slice(),bandSeed:savedSeed}}
+ function select(order,initialSeed){saved=rainScore.clean(order);savedSeed=Number.isInteger(initialSeed)?initialSeed:0;draft=[];seed=randomSeed()}
+ function lockIn(){saved=draft.slice();savedSeed=seed}
+ function names(order){return order.map(id=>get(id)?.label).filter(Boolean)}
+ function markup(){return '<div class="grid band-palette" aria-label="八件乐器">'+all.map((i,n)=>'<button class="tool pictogram" aria-label="'+i.label+'" id="instrument'+n+'" type="button" data-track="'+i.id+'" aria-pressed="'+draft.includes(i.id)+'">'+playIcons.picture(i.icon)+'</button>').join('')+'</div>'}
+ function stage(){return '<div class="band-stage" aria-label="演奏顺序">'+Array.from({length:4},(_,i)=>{
+  const id=draft[i],ins=get(id);
+  return '<div class="band-slot'+(ins?' filled':'')+'" data-slot="'+i+'" data-performer="'+(id||'')+'" aria-label="第'+(i+1)+'个位置'+(ins?'：'+ins.label:'，空')+'"><div class="slot-dots" aria-hidden="true">'+('<i></i>'.repeat(i+1))+'</div>'+(ins?playIcons.picture(ins.icon):'<div class="slot-empty" aria-hidden="true"></div>')+'</div>';
+ }).join('')+'</div>'}
+ function refresh(){
+  if(!nodes)return;
+  const lineup=nodes.lineup;if(lineup){lineup.innerHTML=stage();lineup.classList.remove('full')}
+  for(const p of nodes.root?.querySelectorAll('[data-track]')||[])p.setAttribute('aria-pressed',String(draft.includes(p.dataset.track)));
+  nodes.back.disabled=nodes.storyRoute&&!draft.length;
+  nodes.notice.textContent=draft.length?'正在排队：'+names(draft).join('、'):'只有雨声。点一件乐器加入。';
  }
- function leave(){bandStop();bandReady=false;nodes=null}
- function select(a){soundSet=normalize(a);if(!soundSet.length)soundSet=['瓶子']}
- function ensure(){if(!soundSet.length)soundSet=['瓶子']}
- function chosen(){return [...soundSet]}
- function markup(){return '<div class="grid" aria-label="乐器">'+tracks.map((n,i)=>'<button class="tool pictogram" aria-label="'+n+'" id="instrument'+i+'" type="button" data-track="'+n+'" aria-pressed="'+soundSet.includes(n)+'">'+playIcons.picture(['bottle','box','bell','basin'][i])+'</button>').join('')+'</div>'}
- function mount(refs){nodes=refs}
+ function mount(refs){nodes=refs;refresh()}
  function start(){
   if(!nodes)return;
-  bandReady=bandPlay(()=>soundSet,{onHit:n=>{const x=nodes?.instrument(tracks.indexOf(n));if(x){x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit')}},onError:()=>{if(nodes)nodes.notice.textContent='声音还没播出来，请再点一次让乐队响起来。'},onPhrase:(combo,bar)=>{if(!nodes)return;nodes.art.classList.toggle('combo',combo&&bar===2);nodes.notice.textContent=!soundSet.length?'现在只有安静的雨夜。':combo?'瓶子、木盒和小铃正在一问一答！':'乐队正在演奏。你可以随时加减乐器。'}});
-  if(!bandReady)nodes.notice.textContent='浏览器暂时不能播放音乐。';
+  const c=audioEngine.musicContext();
+  if(!c){nodes.notice.textContent='声音没有启动，再点一下音符。';return}
+  if(rainMusic.running())return;
+  rainMusic.play(c,()=>draft,{seed,onStep:(hits,combo)=>{
+   if(!nodes)return;
+   for(const slot of nodes.lineup?.querySelectorAll('[data-performer]')||[])slot.classList.toggle('playing',hits.includes(slot.dataset.performer));
+   nodes.art.classList.toggle('combo',combo);
+  }});
  }
- function press(b,storyRoute){
-  if(b.id==='startBand'){start();return true}
-  const n=b.dataset.track;if(!n)return false;
-  soundSet=soundSet.includes(n)?soundSet.filter(x=>x!==n):normalize([...soundSet,n]);
-  b.setAttribute('aria-pressed',String(soundSet.includes(n)));nodes.back.disabled=storyRoute&&!soundSet.length;
-  nodes.notice.textContent=soundSet.length?'你选了：'+soundSet.join('、'):'雨声歇着，你可以再加一件乐器。';start();return true;
+ function press(button){
+  if(button.id==='startBand'){start();return true}
+  if(button.id==='resetBand'){draft=[];seed=randomSeed();refresh();nodes?.art.classList.remove('combo');start();return true}
+  const id=button.dataset.track;if(!get(id))return false;
+  if(draft.includes(id))draft=draft.filter(v=>v!==id);
+  else if(draft.length<4){draft=[...draft,id];if(rainMusic.running())rainMusic.cue(id);}
+  else{nodes?.lineup?.classList.add('full');nodes.notice.textContent='四个位置都坐满了，先点掉一件。';return true}
+  refresh();start();return true;
  }
- function replay(onDone,onError){return bandPlay(()=>soundSet,{repeat:false,onDone,onError})}
- function pause(){bandStop();bandReady=false}
- return {mount,select,chosen,markup,press,leave,ensure,replay,pause};
+ function replay(onDone,onError){
+  const c=audioEngine.musicContext();if(!c||!saved.length){onError();return false}
+  return rainMusic.play(c,()=>saved,{once:true,seed:savedSeed,onDone});
+ }
+ function pause(){rainMusic.stop()}
+ function leave(){pause();nodes=null}
+ return {mount,select,selection,lockIn,chosen,markup,stage,press,leave,replay,pause,names};
 })();

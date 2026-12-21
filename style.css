@@ -46,3 +46,36 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
  .grid .pictogram{min-width:0;padding-inline:3px}.grid .play-icon{width:min(100%,50px);height:32px}
  .panel-top .listen.pictogram{min-width:44px;min-height:44px}
 }
+
+/* Big material and instrument pictures, with no visible captions on controls. */
+.view-bridge .grid .pictogram,.view-band .grid .pictogram{padding:1px 2px;min-height:66px}
+.view-bridge .grid .play-icon,.view-band .grid .play-icon{width:min(100%,96px);height:60px}
+.view-bridge .grid .pictogram:hover,.view-band .grid .pictogram:hover{box-shadow:inset 0 0 0 1px #ad8768}
+@media (orientation:landscape) and (max-height:475px){
+ .view-bridge .grid .pictogram,.view-band .grid .pictogram{min-height:50px}
+ .view-bridge .grid .play-icon,.view-band .grid .play-icon{width:min(100%,76px);height:46px}
+}
+@media (orientation:landscape) and (max-height:245px){
+ .view-bridge .copy,.view-band .copy{display:none}
+ .view-bridge .grid .pictogram,.view-band .grid .pictogram{min-height:45px}
+ .view-bridge .grid .play-icon,.view-band .grid .play-icon{height:42px}
+}
+
+#version.version-badge{display:inline-block;font-size:clamp(.86rem,2vw,1rem);font-weight:850;background:#344a4a;color:#fff1d2;line-height:1.4;border-radius:8px;padding:4px 7px;letter-spacing:.035em;border:1px solid #f4c782}
+.view-band .art{position:relative}.view-band #lineup{position:absolute;z-index:2;inset:6px 8px auto;pointer-events:none}
+.band-stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px 8px;border-radius:10px;background:#f8ebd4f2;border:1px solid #755c48}
+.band-slot{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;height:59px;border:1px dashed #917e66;border-radius:8px;background:#f2dfc1;transition:background-color .13s,box-shadow .13s}
+.band-slot.filled{border-style:solid;background:#fff5df}.band-slot.playing{background:#f4c36c;box-shadow:inset 0 0 0 2px #916835}
+.band-slot .play-icon{width:min(96%,68px);height:43px}
+.slot-empty{height:34px;width:min(65%,46px);border-radius:7px;border:1px dashed #aa8e6d}
+.slot-dots{display:flex;gap:3px;height:9px;align-items:center;margin-top:3px}.slot-dots i{display:block;width:5px;height:5px;border-radius:50%;background:#485f58}
+#lineup.full .band-stage{outline:3px solid #d7a564}
+.view-band .band-palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+.view-band .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (orientation:landscape) and (max-height:475px){
+ .view-band .kicker,.view-band .copy,.view-band #notice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+ .view-band .band-palette .pictogram{min-height:48px}.view-band .actions .pictogram{min-width:0}
+ .band-slot{height:54px}.band-slot .play-icon{height:36px}
+ header #crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:238px){.view-band .band-palette .pictogram{min-height:43px}.view-band .band-palette .play-icon{height:39px}}

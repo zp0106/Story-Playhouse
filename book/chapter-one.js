@@ -15,7 +15,7 @@ const chapterOne={
    intro:[['gameBridge','去搭桥','primary']],
    bridge:[['test','请小车试桥','primary'],['back',route?'回故事':'回首页']],
    arrival:[['gameBand','去指挥乐队','primary'],['againBridge','再搭一种桥']],
-   band:[['startBand','让乐队响起来','primary'],['returnSong',route?'带回庆典':'回首页']],
+   band:[['startBand','让乐队响起来','primary'],['resetBand','清空演奏台'],['returnSong',route?'带回庆典':'回首页']],
    end:[['playSong','听我的庆典曲','primary'],['againBand','再摆一次'],['againHome','回首页']]
   };
   return {page:pages[page],buttons:buttons[page],art:page==='home'?scene('intro'):page==='arrival'?scene('bridge',travel,'roll'):scene(page),notice:page==='end'?'你选的乐器：'+selected.join(' · '):''}

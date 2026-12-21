@@ -77,5 +77,6 @@ const audioEngine=(()=>{
   voice.play()?.then(()=>{if(id===token)onState('正在读故事')},e=>{if(e?.name!=='AbortError')fallback()});
   return true;
  }
- return {ready,background,setMusic,needsRetry,speak,stopSpeech,voiceChoice,changeVoice,setPlaybackSession};
+ function musicContext(){ready();return context||null}
+ return {musicContext,ready,background,setMusic,needsRetry,speak,stopSpeech,voiceChoice,changeVoice,setPlaybackSession};
 })();

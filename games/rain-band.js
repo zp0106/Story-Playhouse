@@ -23,7 +23,7 @@ const rainBand=(()=>{
  function select(a){soundSet=normalize(a);if(!soundSet.length)soundSet=['瓶子']}
  function ensure(){if(!soundSet.length)soundSet=['瓶子']}
  function chosen(){return [...soundSet]}
- function markup(){return '<div class="grid" aria-label="乐器">'+tracks.map((n,i)=>'<button class="tool" id="instrument'+i+'" type="button" data-track="'+n+'" aria-pressed="'+soundSet.includes(n)+'">'+['♩','▣','♪','✦'][i]+' '+n+'</button>').join('')+'</div>'}
+ function markup(){return '<div class="grid" aria-label="乐器">'+tracks.map((n,i)=>'<button class="tool pictogram" aria-label="'+n+'" id="instrument'+i+'" type="button" data-track="'+n+'" aria-pressed="'+soundSet.includes(n)+'">'+playIcons.picture(['bottle','box','bell','basin'][i])+'</button>').join('')+'</div>'}
  function mount(refs){nodes=refs}
  function start(){
   if(!nodes)return;

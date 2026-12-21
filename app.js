@@ -8,8 +8,11 @@ window.visualViewport?.addEventListener('resize',measureViewport);window.addEven
 const canOrient=window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 680px)');
 function fit(){const turn=canOrient.matches;$('turn').hidden=!turn;$('book').hidden=turn;if(turn){rainBand.pause();audioEngine.stopSpeech();audioEngine.background('band')}else if(audioStarted)audioEngine.background(place)}
 canOrient.addEventListener?.('change',fit);window.addEventListener('resize',fit);
-const button=([id,label,cls=''])=>'<button type="button" id="'+id+'" class="'+cls+'">'+label+'</button>';
-function speech(){audioEngine.speak(place,chapterOne.pages[place].speech,msg=>{const read=$('read');if(read){read.dataset.state=msg;read.textContent=msg==='正在读故事'?'重听故事':'读给我听';if(msg.includes('没有')&&$('notice'))$('notice').textContent=msg;}$('audioStatus').textContent=msg})}
+const button=([id,label,cls=''])=>{
+ const icon=place==='band'&&id==='returnSong'&&!storyRoute?'house':playIcons.action[id];
+ return '<button type="button" id="'+id+'" class="'+cls+(icon?' pictogram':'')+'"'+(icon?' aria-label="'+label+'">'+playIcons.picture(icon):'>'+label)+'</button>';
+};
+function speech(){audioEngine.speak(place,chapterOne.pages[place].speech,msg=>{const read=$('read');if(read){read.dataset.state=msg;read.setAttribute('aria-label',msg==='正在读故事'?'重听故事':'读给我听');if(msg.includes('没有')&&$('notice'))$('notice').textContent=msg;}$('audioStatus').textContent=msg})}
 function go(to,route=storyRoute){if(!chapterOne.pages[to])return;
  bridgeGame.leave();rainBand.leave();audioEngine.stopSpeech();$('audioStatus').textContent='';
  place=to;storyRoute=route;audioEngine.background(to);

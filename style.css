@@ -34,3 +34,15 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
  .view-bridge .copy{display:none}.view-bridge .kicker{display:none}
  header{min-height:33px}.panel-top .listen{padding-inline:5px}.panel .hint{font-size:.75rem}
 }
+
+/* Large pictures are the controls. Text labels stay available to screen readers. */
+.pictogram{display:inline-grid;place-items:center;min-width:48px;min-height:44px;padding:2px 7px;position:relative;vertical-align:middle}
+.play-icon{display:block;width:clamp(40px,7vw,61px);height:35px;pointer-events:none}
+.listen.pictogram:before{content:none}
+.pictogram[aria-pressed="true"]::after{content:"";width:10px;height:6px;border-left:2px solid #204d40;border-bottom:2px solid #204d40;transform:rotate(-45deg);position:absolute;top:5px;right:6px}
+#version{font-size:.72rem;color:var(--mute);white-space:nowrap;flex:none}
+@media (orientation:landscape) and (max-height:475px) and (min-width:580px){
+ .view-bridge .grid,.view-band .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .grid .pictogram{min-width:0;padding-inline:3px}.grid .play-icon{width:min(100%,50px);height:32px}
+ .panel-top .listen.pictogram{min-width:44px;min-height:44px}
+}

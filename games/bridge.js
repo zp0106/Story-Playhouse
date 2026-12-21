@@ -1,11 +1,11 @@
 'use strict';
 const bridgeGame=(()=>{
- const boards=[['长木板',1],['放桥墩',2],['左短板',4],['右短板',8]];
+ const boards=[['长木板',1,'long'],['桥墩',2,'pier'],['左短板',4,'left'],['右短板',8,'right']];
  const crossing=mask=>mask&1?'long':(mask&14)===14?'pier':null;
  let mask=0,travelling=false,timer,art,notice,test,root;
  const leave=()=>{clearTimeout(timer);timer=null;travelling=false};
  const reset=()=>{leave();mask=0};
- function markup(){return '<div class="grid" aria-label="搭桥零件">'+boards.map(([s,b])=>'<button class="tool" type="button" data-board="'+b+'" aria-pressed="'+Boolean(mask&b)+'">'+s+'</button>').join('')+'</div>'}
+ function markup(){return '<div class="grid" aria-label="搭桥零件">'+boards.map(([s,b,icon])=>'<button class="tool pictogram" type="button" aria-label="'+s+'" data-board="'+b+'" aria-pressed="'+Boolean(mask&b)+'">'+playIcons.picture(icon)+'</button>').join('')+'</div>'}
  function draw(cls=''){if(art)art.innerHTML=scene('bridge',mask,cls)}
  function mount(nodes){({art,notice,test,root}=nodes);notice.textContent='试试长板，或试试桥墩配两块短板。';draw()}
  function press(b,onSolved){

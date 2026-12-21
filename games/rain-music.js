@@ -27,7 +27,7 @@ const rainMusic=(()=>{
    cachedRain={c,b};
   }
   const src=c.createBufferSource(), filter=c.createBiquadFilter(), level=c.createGain();
-  src.buffer=cachedRain.b;src.loop=true;filter.type='lowpass';filter.frequency.value=2600;level.gain.value=.060;
+  src.buffer=cachedRain.b;src.loop=true;filter.type='lowpass';filter.frequency.value=1700;level.gain.value=.018;
   src.connect(filter);filter.connect(level);level.connect(bus);src.start();run.rain=src;
  }
  function stop(){

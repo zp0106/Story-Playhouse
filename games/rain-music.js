@@ -1,22 +1,32 @@
 'use strict';
 // Schedule independent sounds on a continuous clock; changing the arrangement never resets it.
 const rainMusic=(()=>{
- const eighth=.265, timeToMidi=n=>440*2**((n-69)/12);
+ const eighth=.287, timeToMidi=n=>440*2**((n-69)/12);
  const colors={glass:[[1,1,.30],[2,.2,.22],[3,.07,.09]],wood:[[.5,.8,.12],[1.5,.23,.055]],bell:[[1,.8,.39],[2.32,.32,.20],[4.1,.1,.075]],metal:[[.76,.6,.21],[1.95,.32,.13],[3.6,.22,.08]],cup:[[1,.76,.22],[2.75,.20,.13]],drum:[[.25,.8,.18],[.52,.30,.105]],chimes:[[2,.67,.41],[2.99,.22,.24]],block:[[1,.85,.19],[3.98,.19,.08]]};
  let current=null, seq=0, cachedRain=null;
  const kind=Object.fromEntries(rainScore.instruments.map(v=>[v.id,v.type]));
  function tone(run,event,when){
   const {c,bus,sounds}=run;
-  for(const [ratio,amp,decay] of colors[kind[event.instrument]]||[]){
+  // Pitched phrases retain their tune even when led by a drum or metal basin.
+  const isLead=event.role==='lead';
+  const profile=kind[event.instrument];
+  const partials=isLead&&['drum','metal','wood','block'].includes(profile)
+   ? (profile==='drum'?[[1,.78,.30],[2,.10,.11]]:profile==='metal'?[[1,.88,.36],[2,.15,.18],[2.75,.04,.10]]:profile==='wood'?[[1,1,.32],[2,.14,.13],[3,.04,.07]]:[[1,.93,.34],[2.01,.12,.13],[4,.035,.06]])
+   :colors[profile];
+  for(const [ratio,amp,decay] of partials||[]){
+   const hold=event.hold||1;
+   const duration=isLead?Math.max(decay,hold*eighth*.91):Math.min(decay,hold*eighth+.08);
    const osc=c.createOscillator(), volume=c.createGain();
    osc.type='sine';osc.frequency.setValueAtTime(timeToMidi(event.note)*ratio,when);
-   if(event.instrument==='drum')osc.frequency.exponentialRampToValueAtTime(timeToMidi(event.note)*ratio*.64,when+.14);
+   if(event.instrument==='drum'&&!isLead)osc.frequency.exponentialRampToValueAtTime(timeToMidi(event.note)*ratio*.64,when+.14);
    volume.gain.setValueAtTime(.0001,when);
-   volume.gain.exponentialRampToValueAtTime(Math.max(.0002,amp*event.strength*.14),when+.011);
-   volume.gain.exponentialRampToValueAtTime(.0001,when+decay);
+   const peak=Math.max(.0002,amp*event.strength*(isLead?.105:.098));
+   volume.gain.exponentialRampToValueAtTime(peak,when+.018);
+   if(duration>.16)volume.gain.exponentialRampToValueAtTime(Math.max(.00013,peak*(ratio===1?.42:.16)),when+duration*.66);
+   volume.gain.exponentialRampToValueAtTime(.0001,when+duration);
    osc.connect(volume);volume.connect(bus);
    sounds.add(osc);osc.onended=()=>{sounds.delete(osc);osc.disconnect();volume.disconnect()};
-   osc.start(when);osc.stop(when+decay+.03);
+   osc.start(when);osc.stop(when+duration+.03);
   }
  }
  function ambience(run){
@@ -48,15 +58,15 @@ const rainMusic=(()=>{
    if(a.when<c.currentTime-.035){const n=Math.max(1,Math.ceil((c.currentTime-a.when)/eighth));a.step+=n;a.when+=n*eighth}
    while(a.when<c.currentTime+.09){
     const step=a.step, at=a.when;
-    if(once&&step>=32){clearInterval(a.timer);later(()=>{stop();onDone()},at);return}
-    const order=getOrder();const cycle=Math.floor(step/8);
+    if(once&&step>=rainScore.songSteps){clearInterval(a.timer);later(()=>{stop();onDone()},at);return}
+    const order=getOrder();const cycle=Math.floor(step/rainScore.songSteps);
     const n=rainScore.notes(order,step,cycle,seed);
     if(step%2===0&&a.pending.length){
-     for(const id of [...new Set(a.pending)])if(order.includes(id)&&!n.some(e=>e.instrument===id))n.push({instrument:id,note:64,strength:.68});
+     for(const id of [...new Set(a.pending)])if(order.includes(id)&&!n.some(e=>e.instrument===id))n.push({instrument:id,note:rainScore.cuePitch(step),strength:.29,hold:.6,role:'cue'});
      a.pending.length=0;
     }
     for(const event of n)tone(a,event,at);
-    later(()=>onStep(n.map(event=>event.instrument),rainScore.combo(order)&&(cycle+seed)%4===3),at);
+    later(()=>onStep(n.map(event=>event.instrument),rainScore.finale(order,step,cycle,seed)),at);
     a.step++;a.when+=eighth;
    }
   }

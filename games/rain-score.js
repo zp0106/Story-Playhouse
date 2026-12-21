@@ -1,5 +1,5 @@
 'use strict';
-// One 8-eighth-note phrase. Slots preserve insertion order.
+// Eight bars in 4/4; an eighth-note clock keeps auditions and replay deterministic.
 const rainScore=(()=>{
  const instruments=[
   {id:'bottle',label:'瓶子',icon:'bottle',type:'glass'},
@@ -14,18 +14,39 @@ const rainScore=(()=>{
  const ids=new Map(instruments.flatMap(v=>[[v.id,v.id],[v.label,v.id]]));
  const clean=order=>[...new Set((Array.isArray(order)?order:[]).map(v=>ids.get(v)).filter(Boolean))].slice(0,4);
  const combo=order=>order.length>=3&&['wood','bell','bottle'].every((id,i)=>order[i]===id);
- const pitches=[60,62,64,67,69,72,74,76];
- const words=[[0,2,3,2],[1,2,3,4],[2,3,4,3],[0,2,4,0],[1,2,3,2]];
- function notes(order,step,cycle=0,seed=0){
-  const time=step%8, phrase=words[((cycle+seed)%words.length+words.length)%words.length];
-  const result=[];
-  for(let slot=0;slot<order.length;slot++){
-   if(time===slot*2)result.push({instrument:order[slot],note:pitches[phrase[slot]+(slot===3?1:0)],strength:1});
-   if(time===slot*2+1 && order.length>1 && (cycle+slot+seed)%3===1)result.push({instrument:order[slot],note:pitches[phrase[slot]+1],strength:.36});
+ const songSteps=64;
+ // [eighth note in the bar, MIDI pitch, duration in eighth notes]. A motif, answer, lift, then home.
+ const tune=[
+  [[0,64,2],[2,67,1],[3,69,1],[4,67,3],[7,64,1]],
+  [[0,62,2],[2,67,2],[4,69,2],[6,67,2]],
+  [[0,64,2],[2,67,1],[3,69,1],[4,72,3],[7,69,1]],
+  [[0,67,2],[2,65,2],[4,64,3]],
+  [[0,67,2],[2,69,1],[3,72,1],[4,74,2],[6,72,2]],
+  [[0,69,2],[2,65,2],[4,67,2],[6,69,2]],
+  [[0,71,2],[2,74,2],[4,72,2],[6,71,1],[7,67,1]],
+  [[0,64,2],[2,62,2],[4,60,4]]
+ ];
+ const roomierAnswer=[[0,69,2],[2,67,1],[3,65,1],[4,64,3]];
+ // C  G/B  Am  Fmaj7  C/E  Dm7  G7sus/G  C
+ const chords=[[48,55,64],[47,55,62],[45,52,60],[41,53,60],[40,55,60],[50,57,65],[43,55,62],[48,55,64]];
+ function pos(step){const n=((step%songSteps)+songSteps)%songSteps;return [Math.floor(n/8),n%8]}
+ function cuePitch(step){return chords[pos(step)[0]][2]}
+ function finale(order,step,cycle,seed){return combo(order)&&pos(step)[0]>=6&&(cycle+seed)%2===0}
+ function notes(order,step,cycle=Math.floor(step/songSteps),seed=0){
+  if(!order.length)return [];
+  const [bar,beat]=pos(step), leader=bar%2===0||order.length===1?0:1, lead=order[leader];
+  const lines=bar===3&&(cycle+seed)%2===1?roomierAnswer:tune[bar];
+  const n=lines.find(x=>x[0]===beat), chord=chords[bar], result=[];
+  if(n)result.push({instrument:lead,note:n[1],hold:n[2],strength:beat===0?1:.86,role:'lead'});
+  if(order[1]&&(beat===0||beat===4)){
+   const reply=order[1-leader];
+   result.push({instrument:reply,note:chord[beat===0?1:2]-12,hold:beat===0?2:1.25,strength:.27,role:'support'});
   }
-  if(order.length===1&&(time===3||(time===6&&(cycle+seed)%2===1)))result.push({instrument:order[0],note:pitches[phrase[time===3?1:2]],strength:.59});
-  if(time===7&&combo(order)&&(cycle+seed)%4===3)result.push({instrument:'bottle',note:72,strength:.59},{instrument:'bell',note:76,strength:.48});
+  if(order[2]&&(beat===0||(beat===4&&bar!==7)))
+   result.push({instrument:order[2],note:chord[beat===0?0:1],hold:2.7,strength:.39,role:'bass'});
+  if(order[3]&&bar!==7&&((beat===2||beat===6)||(bar>3&&beat===4&&(cycle+seed)%2===1)))
+   result.push({instrument:order[3],note:chord[2],hold:.45,strength:.24,role:'pulse'});
   return result;
  }
- return {instruments,clean,combo,notes};
+ return {instruments,clean,combo,notes,cuePitch,songSteps,finale};
 })();

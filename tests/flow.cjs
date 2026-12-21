@@ -19,7 +19,7 @@ tap('pier',{board:'2'});tap('right',{board:'8'});tap('test');timers.shift()();as
 tap('againBridge');tap('long',{board:'1'});tap('test');timers.shift()();assert.equal(saved.mask,1);
 tap('gameBand');
 assert.equal((html().match(/data-track="[^"]+"[^>]*><svg/g)||[]).length,8);
-assert.match(read('index.html'),/id="version"[^>]*>V0\.2\.1</);
+assert.match(read('index.html'),/id="version"[^>]*>V0\.2\.2</);
 tap('wood',{track:'wood'});tap('bell',{track:'bell'});tap('bottle',{track:'bottle'});tap('returnSong');
 assert.match(html(),/这首歌是你的/);assert.deepEqual(saved.soundSet,['wood','bell','bottle']);
 tap('playSong');assert.equal(element('notice').textContent,'你的庆典曲正在响。');assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['wood','bell','bottle']);

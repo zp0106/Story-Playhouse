@@ -1,28 +1,24 @@
 'use strict';
 const rainBand=(()=>{
- const bpm=.53,tracks=['瓶子','木盒','小铃','铁盆'];
- let bandTimer,gui=[],step=0,soundSet=['瓶子'],bandReady=false,nodes;
+ const tracks=['瓶子','木盒','小铃','铁盆'];
+ let media, timer, bandReady=false,nodes,soundSet=['瓶子'],serial=0;
  function normalize(a){return Array.isArray(a)?tracks.filter(n=>a.includes(n)):[]}
- function bandStop(){clearInterval(bandTimer);bandTimer=null;for(const id of gui)clearTimeout(id);gui=[];audioEngine.stopGroup('band')}
- function bandPlay(getTracks,{repeat=true,onHit=()=>{},onPhrase=()=>{},onDone=()=>{}}={}){
-  bandStop();if(!audioEngine.ready())return false;
-  let next=audioEngine.now()+.08, end=Infinity;step=0;
-  const show=(fn,when)=>{const id=setTimeout(()=>{gui=gui.filter(a=>a!==id);fn()},Math.max(0,(when-audioEngine.now())*1000));gui.push(id)};
-  bandTimer=setInterval(()=>{if(audioEngine.now()>end){bandStop();onDone();return}while(next<audioEngine.now()+.12&&step<(repeat?Infinity:64)){
-   const i=step%16,bar=Math.floor(step/16)%4,b=normalize(getTracks()),combo=b.includes('瓶子')&&b.includes('木盒')&&b.includes('小铃');
-   if(i===0)show(()=>onPhrase(combo,bar),next);
-   const chord=[[60,64,67],[57,60,64],[53,57,60],[55,59,62]][bar],timing=(x)=>x.includes(i);
-   function strike(track,midi,dur,vol,wave){audioEngine.playTone(next,midi,dur,vol,wave);show(()=>onHit(track),next);}
-   if(b.includes('瓶子')&&timing(bar===3?[0,5,12]:[0,4,8,12]))strike('瓶子',chord[[0,2,1,2][Math.floor(i/4)]],.43,.39,[[1,1,'sine'],[2,.16,'sine'],[2.64,.08,'sine']]);
-   if(b.includes('木盒')&&timing(combo&&bar===2?[2,6,9,14]:[4,11]))strike('木盒',42,.20,.16,[[1,1,'sine'],[1.73,.36,'sine']]);
-   if(b.includes('小铃')&&timing(combo?[2,6,10,14]:[6,14]))strike('小铃',chord[[0,1,2,1][Math.floor(i/4)]]+12,.57,combo?.34:.24,[[1,1,'sine'],[2,.16,'sine'],[3.02,.08,'sine']]);
-   if(b.includes('铁盆')&&timing(bar===2?[0,13]:[8]))strike('铁盆',47,.36,.14,[[1,1,'sine'],[2.37,.38,'sine'],[4.08,.2,'sine']]);
-   step++;next+=bpm/4;
-   if(!repeat&&step===64){audioEngine.playTone(next,60,.68,.26);end=next+.76}
-  }},42);
+ function bandStop(){serial++;clearInterval(timer);if(media){media.onended=null;media.pause();}}
+ function bandPlay(getTracks,{repeat=true,onHit=()=>{},onPhrase=()=>{},onDone=()=>{},onError=()=>{}}={}){
+  bandStop();if(typeof Audio==='undefined')return false;
+  audioEngine.setPlaybackSession();const id=serial;
+  const selected=normalize(getTracks()),mask=tracks.reduce((m,n,i)=>m+(selected.includes(n)?1<<i:0),0),combo=(mask&7)===7;
+  if(!media){media=new Audio();media.preload='auto';media.id='rain-player';media.hidden=true;document.body.append(media)}media.loop=repeat;
+  media.src='media/band-'+mask+'.mp3';media.onended=()=>{if(id===serial){bandStop();onDone()}};
+  let prev=-1;
+  media.play()?.then(()=>{if(id!==serial)return;onPhrase(combo,0);timer=setInterval(()=>{
+   if(media.paused||id!==serial)return;
+   const step=Math.floor(media.currentTime/.53),bar=Math.floor(step/4)%4;
+   if(step===prev)return;prev=step;
+   onPhrase(combo,bar);if(selected.length)onHit(selected[step%selected.length]);
+  },65)},e=>{if(id===serial&&e?.name!=='AbortError'){bandReady=false;onError()}});
   return true;
  }
-
  function leave(){bandStop();bandReady=false;nodes=null}
  function select(a){soundSet=normalize(a);if(!soundSet.length)soundSet=['瓶子']}
  function ensure(){if(!soundSet.length)soundSet=['瓶子']}
@@ -30,9 +26,9 @@ const rainBand=(()=>{
  function markup(){return '<div class="grid" aria-label="乐器">'+tracks.map((n,i)=>'<button class="tool" id="instrument'+i+'" type="button" data-track="'+n+'" aria-pressed="'+soundSet.includes(n)+'">'+['♩','▣','♪','✦'][i]+' '+n+'</button>').join('')+'</div>'}
  function mount(refs){nodes=refs}
  function start(){
-  if(bandReady||!nodes)return;
-  bandReady=bandPlay(()=>soundSet,{onHit:n=>{const x=nodes?.instrument(tracks.indexOf(n));if(x){x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit')}},onPhrase:(combo,bar)=>{if(!nodes)return;nodes.art.classList.toggle('combo',combo&&bar===2);nodes.notice.textContent=!soundSet.length?'现在只有安静的雨夜。':combo?'瓶子、木盒和小铃正在一问一答！':'乐队正在演奏。你可以随时加减乐器。'}});
-  if(!bandReady)nodes.notice.textContent='浏览器暂时不能播放实时音乐。';
+  if(!nodes)return;
+  bandReady=bandPlay(()=>soundSet,{onHit:n=>{const x=nodes?.instrument(tracks.indexOf(n));if(x){x.classList.remove('hit');void x.offsetWidth;x.classList.add('hit')}},onError:()=>{if(nodes)nodes.notice.textContent='声音还没播出来，请再点一次让乐队响起来。'},onPhrase:(combo,bar)=>{if(!nodes)return;nodes.art.classList.toggle('combo',combo&&bar===2);nodes.notice.textContent=!soundSet.length?'现在只有安静的雨夜。':combo?'瓶子、木盒和小铃正在一问一答！':'乐队正在演奏。你可以随时加减乐器。'}});
+  if(!bandReady)nodes.notice.textContent='浏览器暂时不能播放音乐。';
  }
  function press(b,storyRoute){
   if(b.id==='startBand'){start();return true}
@@ -41,7 +37,7 @@ const rainBand=(()=>{
   b.setAttribute('aria-pressed',String(soundSet.includes(n)));nodes.back.disabled=storyRoute&&!soundSet.length;
   nodes.notice.textContent=soundSet.length?'你选了：'+soundSet.join('、'):'雨声歇着，你可以再加一件乐器。';start();return true;
  }
- function replay(onDone){return bandPlay(()=>soundSet,{repeat:false,onDone})}
+ function replay(onDone,onError){return bandPlay(()=>soundSet,{repeat:false,onDone,onError})}
  function pause(){bandStop();bandReady=false}
  return {mount,select,chosen,markup,press,leave,ensure,replay,pause};
 })();

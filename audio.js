@@ -27,7 +27,7 @@ const audioEngine=(()=>{
     context.onstatechange=()=>{if(context.state==='running'){retry=false;updateGain()}else if(active()&&context.state!=='closed')retry=true};
    }
    if(context.state!=='running')context.resume()?.catch(playFailure);
-   if(!loading&&!loop){
+   if(!muted&&scene!=='band'&&!loading&&!loop){
     loading=fetch(path('bg')).then(r=>{if(!r.ok)throw Error('background audio unavailable');return r.arrayBuffer()})
      .then(b=>context.decodeAudioData(b)).then(buffer=>{
       loop=context.createBufferSource();loop.buffer=buffer;loop.loop=true;loop.connect(gain);updateGain();loop.start();
@@ -38,14 +38,15 @@ const audioEngine=(()=>{
  }
  function ready(){
   if(typeof Audio==='undefined')return false;
-  if(!bg){bg=new Audio(path('bg'));bg.preload='auto';bg.loop=true;bg.volume=musicVolume;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
+  if(!bg){bg=new Audio();bg.preload='none';bg.loop=true;bg.volume=musicVolume;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
   setPlaybackSession();enabled=true;unlockMusic();return true
  }
  function background(view){
   scene=view;if(!bg)return;
-  if(context&&!webAudioFailed){updateGain();return}
+  if(context&&!webAudioFailed){if(!muted&&scene!=='band'&&!loop)unlockMusic();updateGain();return}
   if(!active()){bg.pause();return}
   if(!enabled||!bg.paused)return;
+  if(!bg.getAttribute('src'))bg.src=path('bg');
   const attempt=bg.play();attempt?.then(()=>{retry=false},playFailure)
  }
  function setVolume(v){musicVolume=Math.max(0,Math.min(1,v));if(bg)bg.volume=musicVolume;updateGain()}

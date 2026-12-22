@@ -110,11 +110,12 @@ function handleAction(b){
 }
 $('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data-world-action],[data-character]');if(!el)return;if(el.dataset?.worldAction)handleAction({id:el.dataset.worldAction,dataset:el.dataset,setAttribute:(...args)=>el.setAttribute(...args)});else handleAction(el)});
 $('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('childWardrobeDialog').open&&place!=='home'){e.preventDefault();go('home',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('childWardrobeDialog').open&&!$('restartDialog').open&&place!=='home'){e.preventDefault();go('home',true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
 function applySettings(){const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选');$('wardrobe').innerHTML=princessWardrobe.wardrobeMarkup();$('childWardrobe').innerHTML=princessWardrobe.wardrobeMarkup()}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='restartMain'){$('restartDialog').showModal?.();return}
  if(b.id==='settingsClose'){$('settingsDialog').close();return}
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
@@ -128,6 +129,7 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
   else{rainBand.select([],0);go('band',false)}
  }
 });
+$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;unlock();go('intro',true)}});
 $('childWardrobeDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='childWardrobeClose'){$('childWardrobeDialog').close();return}if(b.dataset.outfit&&princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings();fx('match')}});
 $('settingsDialog').addEventListener('input',ev=>{if(ev.target.id==='bgVolume')playSettings.patch({bg:Number(ev.target.value)});else if(ev.target.id==='bandVolume')playSettings.patch({band:Number(ev.target.value)});else return;applySettings()});
 if(storyProgress.get().stage==='end')princessWardrobe.reward('mint');

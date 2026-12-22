@@ -1,1 +1,949 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f1de"><title>翻翻游乐房 · 雨天庆典</title><link rel="stylesheet" href="style.css?v=050"><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V0.5.0">V0.5.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button></div><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><script src="settings.js?v=050"></script><script src="audio.js?v=050"></script><script src="icons.js?v=050"></script><script src="progress.js?v=050"></script><script src="princess.js?v=050"></script><script src="world.js?v=050"></script><script src="characters.js?v=050"></script><script src="art.js?v=050"></script><script src="book/guide.js?v=050"></script><script src="book/chapter-one.js?v=050"></script><script src="games/bridge.js?v=050"></script><script src="games/rain-score.js?v=050"></script><script src="games/rain-music.js?v=050"></script><script src="games/rain-band.js?v=050"></script><script src="games/music-puzzle.js?v=050"></script><script src="feedback.js?v=050"></script><script src="app.js?v=050"></script></body></html>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8f1de"><title>翻翻游乐房 · 雨天庆典</title><style>
+:root{color-scheme:light;--paper:#f8f1de;--ink:#344a4a;--mute:#725848;--gold:#f4c782;--teal:#416b65;--line:#d2bea2}*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;width:100%;min-height:100%;background:#d4bfa7;color:var(--ink);font:16px system-ui,sans-serif}body{display:grid;place-items:center}button{cursor:pointer;font:700 1rem system-ui,sans-serif;color:var(--ink);border:1px solid #a48b74;background:#fff7e7;border-radius:13px;min-height:44px;padding:8px 13px;touch-action:manipulation}button:hover{background:#ffeac4}button:focus-visible{outline:4px solid #856143;outline-offset:3px}button:disabled{opacity:.65;cursor:default}button[aria-pressed="true"].tool{color:#23443e;background:#e7c480;border-color:#785c42}.primary{background:var(--gold);border:1px solid #af8159}.quiet{border-color:transparent;background:transparent;padding-inline:8px}#book{width:min(100%,1200px);height:min(96dvh,790px);min-height:280px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;border:1px solid #b39b82;border-radius:18px;padding:clamp(7px,2vw,20px);padding-left:max(clamp(7px,2vw,20px),env(safe-area-inset-left));padding-right:max(clamp(7px,2vw,20px),env(safe-area-inset-right));box-shadow:0 12px 60px #66554b35}header{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 0 5px;border-bottom:1px solid var(--line);min-height:41px}#home{font-weight:850;letter-spacing:.03em}#crumb{font-size:.83rem;color:var(--mute);letter-spacing:.04em;text-align:center}#stage{flex:1;min-height:0;margin-top:8px;outline:none}.spread{height:100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(9px,2vw,24px);align-items:stretch}.art{min-width:0;min-height:0;overflow:hidden;border:2px solid #526763;border-radius:16px;background:#899eb2;display:grid;place-items:center;isolation:isolate}.art svg{width:100%;height:100%;display:block}.panel{min-height:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.3vh,13px);padding:clamp(4px,1.1vw,12px)}.kicker{font-size:.8rem;letter-spacing:.16em;color:var(--mute);font-weight:750;margin:0}.panel h1{font-family:"Noto Serif SC","Songti SC",STSong,serif;font-size:clamp(25px,5vw,62px);line-height:1.05;margin:0}.panel p{font-size:clamp(.9rem,2.3vw,1.3rem);line-height:1.55;margin:0}.panel .hint{font-size:clamp(.8rem,1.8vw,1rem);color:var(--mute);min-height:1.4em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.actions{display:flex;flex-wrap:wrap;gap:7px}.listen:before{content:"◖";padding-right:5px}.label{font-size:.83rem;color:var(--mute)}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}#turn{height:100dvh;width:100vw;place-content:center;text-align:center;background:#314d52;color:#fff2d6;font-size:1.5rem}#turn span{font-size:4rem;display:block}.hit{animation:bob .23s ease-out}.roll{animation:cross 1.75s cubic-bezier(.26,.59,.47,.98) forwards;transform-box:view-box}.roll-short{animation:bump .8s ease-out}.flag{transform-box:fill-box;transform-origin:center;animation:flags 2.1s ease-in-out infinite alternate}.raindrop{animation:rain 1.4s linear infinite}@keyframes cross{to{transform:translateX(359px)}}@keyframes bump{45%{transform:translateX(45px)}70%{transform:translateX(40px)}to{transform:translateX(44px)}}@keyframes bob{45%{transform:translateY(-5px);filter:brightness(1.3)}}@keyframes flags{to{transform:rotate(3deg)}}@keyframes rain{to{transform:translate(-14px,34px)}}@media(orientation:landscape) and (max-height:460px){#book{width:100%;height:100dvh;border-radius:0}.panel{gap:5px}.panel h1{font-size:clamp(22px,4vw,36px)}.panel p{font-size:.91rem;line-height:1.23}.panel button{padding:4px 8px;font-size:.89rem}.kicker{font-size:.72rem}.grid,.actions{gap:5px}.panel .hint{font-size:.81rem;min-height:0}}@media(prefers-reduced-motion:reduce){.roll,.roll-short,.hit,.raindrop,.flag{animation:none!important}.roll{transform:translateX(359px)}.roll-short{transform:translateX(44px)}}
+.art.combo{outline:4px solid #e9b96e;filter:saturate(1.20)}
+
+/* Lay out the available viewport, not the device glass. */
+html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
+#book{height:min(var(--play-height,100dvh),790px);min-height:0}
+.panel{overflow:auto;overscroll-behavior:contain;justify-content:flex-start;scrollbar-width:thin}
+.panel-top{display:flex;align-items:center;gap:8px;justify-content:space-between;flex:none}
+.panel-top h1{min-width:0}
+.panel-top .listen{flex:none;max-width:48%}
+.panel .copy{flex:none}
+.panel .hint{position:static;min-height:1em;flex:none;margin-top:0;overflow-wrap:anywhere}
+.panel .hint:empty{display:none}
+.panel .grid,.panel .actions{flex:none}
+.view-band .actions{display:grid;grid-template-columns:1fr 1fr}
+.view-band .actions button{width:100%}
+.install-link{font-size:.84rem;align-self:start;min-height:26px;padding:3px 4px}
+#installDialog{width:min(90vw,450px);border:1px solid #a48b74;border-radius:14px;background:#fff5e2;color:#344a4a;padding:16px}
+#installDialog::backdrop{background:#263a3cc7}
+#installDialog h2{margin:0;font-size:1.2rem}
+#installDialog p{line-height:1.5}
+@media (orientation:landscape) and (max-height:475px){
+ #book{height:var(--play-height,100dvh);padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom));border:0}
+ header{min-height:36px;padding:0}header button{min-height:35px;padding-block:2px}
+ #stage{margin-top:4px}.spread{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ .panel{padding:1px 2px;gap:4px}.panel-top h1{font-size:clamp(20px,4vw,29px)}.panel-top .listen{min-height:36px;padding:4px 6px}
+ .view-band .kicker,.view-band .copy{display:none}
+ .panel .hint{font-size:.79rem;line-height:1.2}
+ .panel button{min-height:42px}.panel-top .listen{min-height:38px}
+ .view-band .grid{gap:4px}.view-band .actions{gap:4px}
+ .view-band .notice{order:0}
+}
+@media (orientation:landscape) and (max-height:270px){
+ .view-bridge .copy{display:none}.view-bridge .kicker{display:none}
+ header{min-height:33px}.panel-top .listen{padding-inline:5px}.panel .hint{font-size:.75rem}
+}
+
+/* Large pictures are the controls. Text labels stay available to screen readers. */
+.pictogram{display:inline-grid;place-items:center;min-width:48px;min-height:44px;padding:2px 7px;position:relative;vertical-align:middle}
+.play-icon{display:block;width:clamp(40px,7vw,61px);height:35px;pointer-events:none}
+.listen.pictogram:before{content:none}
+.pictogram[aria-pressed="true"]::after{content:"";width:10px;height:6px;border-left:2px solid #204d40;border-bottom:2px solid #204d40;transform:rotate(-45deg);position:absolute;top:5px;right:6px}
+#version{font-size:.72rem;color:var(--mute);white-space:nowrap;flex:none}
+@media (orientation:landscape) and (max-height:475px) and (min-width:580px){
+ .view-bridge .grid,.view-band .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .grid .pictogram{min-width:0;padding-inline:3px}.grid .play-icon{width:min(100%,50px);height:32px}
+ .panel-top .listen.pictogram{min-width:44px;min-height:44px}
+}
+
+/* Big material and instrument pictures, with no visible captions on controls. */
+.view-bridge .grid .pictogram,.view-band .grid .pictogram{padding:1px 2px;min-height:66px}
+.view-bridge .grid .play-icon,.view-band .grid .play-icon{width:min(100%,96px);height:60px}
+.view-bridge .grid .pictogram:hover,.view-band .grid .pictogram:hover{box-shadow:inset 0 0 0 1px #ad8768}
+@media (orientation:landscape) and (max-height:475px){
+ .view-bridge .grid .pictogram,.view-band .grid .pictogram{min-height:50px}
+ .view-bridge .grid .play-icon,.view-band .grid .play-icon{width:min(100%,76px);height:46px}
+}
+@media (orientation:landscape) and (max-height:245px){
+ .view-bridge .copy,.view-band .copy{display:none}
+ .view-bridge .grid .pictogram,.view-band .grid .pictogram{min-height:45px}
+ .view-bridge .grid .play-icon,.view-band .grid .play-icon{height:42px}
+}
+
+#version.version-badge{display:inline-block;font-size:clamp(.86rem,2vw,1rem);font-weight:850;background:#344a4a;color:#fff1d2;line-height:1.4;border-radius:8px;padding:4px 7px;letter-spacing:.035em;border:1px solid #f4c782}
+.view-band .art{position:relative}.view-band #lineup{position:absolute;z-index:2;inset:6px 8px auto;pointer-events:none}
+.band-stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:5px 8px;border-radius:10px;background:#f8ebd4f2;border:1px solid #755c48}
+.band-slot{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0;height:59px;border:1px dashed #917e66;border-radius:8px;background:#f2dfc1;transition:background-color .13s,box-shadow .13s}
+.band-slot.filled{border-style:solid;background:#fff5df}.band-slot.playing{background:#f4c36c;box-shadow:inset 0 0 0 2px #916835}
+.band-slot .play-icon{width:min(96%,68px);height:43px}
+.slot-empty{height:34px;width:min(65%,46px);border-radius:7px;border:1px dashed #aa8e6d}
+.slot-dots{display:flex;gap:3px;height:9px;align-items:center;margin-top:3px}.slot-dots i{display:block;width:5px;height:5px;border-radius:50%;background:#485f58}
+#lineup.full .band-stage{outline:3px solid #d7a564}
+.view-band .band-palette{grid-template-columns:repeat(4,minmax(0,1fr))}
+.view-band .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (orientation:landscape) and (max-height:475px){
+ .view-band .kicker,.view-band .copy,.view-band #notice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+ .view-band .band-palette .pictogram{min-height:48px}.view-band .actions .pictogram{min-width:0}
+ .band-slot{height:54px}.band-slot .play-icon{height:36px}
+ header #crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (orientation:landscape) and (max-height:238px){.view-band .band-palette .pictogram{min-height:43px}.view-band .band-palette .play-icon{height:39px}}
+
+
+/* V0.2.3: full scene on all displays; adult controls in one dialog. */
+.header-controls{display:flex;gap:8px;align-items:center;flex:none}
+#settings{font-size:1.5rem;line-height:1;width:46px;padding:3px;min-height:38px;border:1px solid var(--line);background:#fff7e7}
+#settingsDialog{width:min(92vw,500px);max-height:calc(var(--play-height,100dvh) - 16px);overflow:auto;border:1px solid #a48b74;border-radius:16px;background:var(--paper);color:var(--ink);padding:16px}
+#settingsDialog::backdrop{background:#263a3cc7}
+.settings-head,.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-head h2{margin:0;font-size:1.3rem}
+.setting-row{border-bottom:1px solid var(--line);padding:10px 0;font-size:.95rem}
+.setting-row span{flex:1}.setting-row input{width:38%;accent-color:#416b65}.setting-row output{width:3em;text-align:right;font-size:.85rem}
+#settingsDialog #install{margin-top:12px;width:100%}
+.art{background:linear-gradient(#a6abc7,#eec0ae 60%,#75988a 60%);grid-template-rows:minmax(0,1fr);align-content:stretch}
+.art>svg{width:100%;height:100%;min-width:0;min-height:0;display:block}
+.view-band .art{grid-template-rows:auto minmax(0,1fr)}
+.view-band #lineup{position:static;grid-row:1;align-self:start;width:100%;padding:4px;pointer-events:none}
+.view-band .art>svg{grid-row:2}
+@media (min-height:476px) and (min-width:800px){
+ body{background:var(--paper)}
+ #book{width:100%;height:var(--play-height,100dvh);border:0;border-radius:0;box-shadow:none;padding:clamp(10px,1.2vw,24px)}
+ .spread{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(12px,1.5vw,26px)}
+ .panel{justify-content:safe center;padding:clamp(8px,1.3vw,22px);gap:clamp(8px,1.8vh,18px)}
+ .panel h1{font-size:clamp(29px,3.3vw,62px)}
+ .panel .grid .pictogram{min-height:clamp(66px,10vh,110px)}
+ .panel .grid .play-icon{height:clamp(54px,8.5vh,90px);width:min(100%,140px)}
+ .panel .actions .pictogram{min-height:55px;flex:1}
+ .panel .actions .play-icon{height:45px;width:80px}
+}
+@media (max-height:475px){
+ #settings{font-size:1.35rem;min-height:33px;width:40px}
+ .header-controls{gap:4px}
+ .view-band #lineup{padding:2px}
+ .view-band .band-stage{padding:2px 4px}
+ #settingsDialog{padding:10px}
+ .setting-row{padding:4px 0}
+}
+
+/* V0.3.0: true illustrated bounds, not a blanket of fake background beyond the river. */
+.art{background:transparent;border:0;border-radius:0;isolation:isolate;overflow:visible}
+.art>svg.scene-svg{width:100%;height:100%;max-height:100%;min-height:0;overflow:hidden;filter:drop-shadow(0 2px 2px #5a6c6736)}
+.view-band #lineup{background:transparent;padding:2px 0;align-self:stretch}
+.world-action,.world-character{cursor:pointer;outline:none;touch-action:manipulation}
+.world-action:focus-visible .world-target,.world-character:focus-visible .character-touch,.world-action:hover .world-target{fill:#fff0b9;fill-opacity:.25;stroke:#fff2c7;stroke-width:3;stroke-dasharray:5 4}
+.world-action .world-object{transform-box:fill-box;transform-origin:center;animation:object-breathe 3s ease-in-out infinite}
+.world-action[aria-disabled=true]{opacity:.5;cursor:default}.world-action[aria-disabled=true] .world-object{animation:none}
+.world-character .character-body{transform-box:fill-box;transform-origin:center bottom;animation:actor-idle 3.7s ease-in-out infinite}
+.world-character[data-character=rabbit] .character-body{animation-delay:-.7s}.world-character[data-character=monkey] .character-body{animation-delay:-1.2s}
+.world-character.talking .character-body{animation:talk-hop .48s ease-in-out infinite}
+.world-character.dancing .character-rabbit{animation:rabbit-beat .46s ease-out}
+.world-character.dancing .character-tiger{animation:tiger-beat .46s ease-out}
+.world-character.dancing .character-monkey{animation:monkey-beat .46s ease-out}
+.world-character.dancing .character-dog{animation:dog-beat .46s ease-out}
+.hero-hand{transform-box:fill-box;transform-origin:left bottom;animation:hero-wave 2.4s ease-in-out infinite}
+.cloud-drift{animation:cloud-drift 32s ease-in-out infinite alternate}.cloud-far{animation-duration:50s;animation-direction:alternate-reverse}
+.sun-disc{animation:sunset 50s ease-in-out forwards}.moon-disc{animation:moonrise 5s ease-out both}
+.star-twinkle{animation:twinkle 4s ease-in-out infinite}
+.river-flow{animation:stream-flow 2.9s ease-in-out infinite}
+.river-ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.8s ease-out infinite}
+.bird-fly{animation:bird-flight 12s ease-in-out infinite alternate}
+.butterfly-flight{animation:flutter 5s ease-in-out infinite alternate}
+.butterfly-wing{transform-box:fill-box;transform-origin:center;animation:wings .37s ease-in-out infinite alternate}
+.ladybug-walk{animation:bug-walk 7s ease-in-out infinite alternate}
+.game-tools{display:grid;gap:clamp(6px,1vh,13px);min-width:0}
+.story-nav{display:flex;gap:8px;flex:none;border-top:2px dashed #c6b79f;padding-top:10px;margin-top:8px;justify-content:flex-end}
+.story-nav .pictogram{background:#e0e8de;border-color:#7e9b88;min-width:56px}
+@keyframes object-breathe{50%{transform:scale(1.06)}}
+@keyframes actor-idle{50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes talk-hop{45%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes rabbit-beat{40%{transform:translateY(-16px)}}
+@keyframes tiger-beat{35%{transform:rotate(-8deg)}70%{transform:rotate(6deg)}}
+@keyframes monkey-beat{35%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes dog-beat{40%{transform:translateX(6px) rotate(5deg)}}
+@keyframes hero-wave{40%,70%{transform:rotate(-13deg)}55%{transform:rotate(14deg)}}
+@keyframes cloud-drift{to{transform:translateX(38px)}}
+@keyframes sunset{to{transform:translateY(20px)}}
+@keyframes moonrise{from{opacity:.5;transform:translate(572px,91px)}to{opacity:1;transform:translate(572px,78px)}}
+@keyframes twinkle{50%{opacity:.38}}
+@keyframes stream-flow{50%{transform:translateY(9px);opacity:.4}100%{opacity:.65}}
+@keyframes ripple{from{transform:scale(.35);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@keyframes bird-flight{to{transform:translate(120px,-20px)}}
+@keyframes flutter{to{transform:translate(45px,-26px) rotate(12deg)}}
+@keyframes wings{to{transform:scaleX(.36)}}
+@keyframes bug-walk{to{transform:translate(-28px,12px) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.world-object,.character-body,.hero-hand,.cloud-drift,.sun-disc,.moon-disc,.star-twinkle,.river-flow,.river-ripple,.bird-fly,.butterfly-flight,.butterfly-wing,.ladybug-walk{animation:none!important}}
+@media (orientation:landscape) and (max-height:475px){.story-nav{padding-top:4px;margin-top:3px}.game-tools{gap:4px}.story-nav .pictogram{min-height:40px}.view-band .game-tools .actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hero-cross{animation:hero-cross 1.75s cubic-bezier(.26,.59,.47,.98) forwards;transform-box:view-box}
+.hero-arrived{transform:translateX(445px)}
+.arrived{transform:translateX(359px)}
+@keyframes hero-cross{to{transform:translateX(445px)}}
+.view-arrival .character-rabbit{animation:welcome-hop 1.6s ease-in-out 3}
+@keyframes welcome-hop{25%,70%{transform:translateY(-12px)}45%,95%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-cross{animation:none;transform:translateX(445px)}.view-arrival .character-rabbit{animation:none}}
+
+/* V0.4.0: character layers and gentle discovery feedback */
+.car-action[aria-disabled=true],.car-action.travelling{opacity:1!important}
+.car-action.roll .wheel-spokes,.car-action.roll-short .wheel-spokes{transform-box:fill-box;transform-origin:center;animation:wheel-roll .28s linear infinite}
+@keyframes wheel-roll{to{transform:rotate(360deg)}}
+.world-character.seeking .character-touch{fill:#ffe6a0;fill-opacity:.28;stroke:#f5d183;stroke-width:3;stroke-dasharray:6 4}
+.world-character.matched .character-touch{fill:#d9edd2;fill-opacity:.16;stroke:#b5d9a3;stroke-width:2}
+.puzzle-progress{display:flex;gap:10px;justify-content:center;padding:6px}
+.puzzle-progress i{height:16px;width:16px;border-radius:50%;background:#ded2bb;border:2px solid #a4977e}
+.puzzle-progress i.found{background:#7ab69a;border-color:#527a63}
+.puzzle-palette .pictogram:disabled{opacity:.38;filter:saturate(.45)}
+.wardrobe-grid,.level-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.wardrobe-choice{display:grid;justify-items:center;font-size:.85rem;gap:4px}
+.wardrobe-choice svg{width:56px;height:84px;pointer-events:none}
+.wardrobe-choice[aria-pressed=true]{background:#efce94;border:2px solid #a9865d}
+.wardrobe-choice:disabled{opacity:.5}
+#settingsDialog .section-label{font-weight:700;margin:12px 0 4px}
+.view-puzzle .puzzle-palette .pictogram{min-height:66px}
+.view-puzzle .puzzle-palette .play-icon{width:min(95%,116px);height:52px}
+@media(orientation:landscape) and (max-height:475px){.view-puzzle .puzzle-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.view-puzzle .puzzle-palette .pictogram{min-height:48px}.view-puzzle .puzzle-palette .play-icon{height:42px}.view-puzzle .copy{display:none}}
+
+/* V0.5.0 sample room polish: grounded cast and purposeful in-scene affordances. */
+.world-character .character-body{animation:grounded-idle 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes grounded-idle{50%{transform:scaleY(.985) rotate(.9deg)}}
+.world-character.talking .character-body{animation:grounded-talk .7s ease-in-out infinite}
+@keyframes grounded-talk{50%{transform:scaleY(1.035) rotate(-2deg)}}
+.world-character.dancing .character-body{transform-origin:center bottom}
+.ground-shadow{pointer-events:none}
+.start-object .world-object{animation:start-bob 2.1s ease-in-out infinite}
+.start-object .start-glow{animation:glow 2s ease-in-out infinite}
+.start-arrow{animation:arrow-down 1.1s ease-in-out infinite}
+@keyframes start-bob{50%{transform:scale(1.055)}}@keyframes glow{50%{opacity:.66}}@keyframes arrow-down{50%{transform:translateY(8px)}}
+.bridge-gap{animation:gap-highlight 1.45s ease-in-out infinite}
+@keyframes gap-highlight{50%{stroke-opacity:.42;fill-opacity:.26}}
+.puzzle-confirm-row{display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
+.puzzle-confirm-row .pictogram{min-height:52px;background:#edf5de;border-color:#87ab94}
+.puzzle-confirm-row .confirm-match:not(:disabled){background:#d4e7b8;box-shadow:0 0 0 2px #7fa98c;animation:confirm-pulse 1.5s ease-in-out infinite}
+.puzzle-confirm-row button:disabled{opacity:.33}
+@keyframes confirm-pulse{50%{box-shadow:0 0 0 4px #a4c9a480}}
+.puzzle-palette .pictogram.hinted{animation:hint-glow .85s ease-in-out infinite alternate;border-color:#d0a257}
+@keyframes hint-glow{to{background:#ffe0a5;box-shadow:0 0 0 3px #f8cd87}}
+.held-instrument{filter:drop-shadow(0 2px 1px #5b624b55)}.trial-instrument{opacity:.58}
+.gift-glimmer{animation:twinkle 1.3s infinite alternate}
+.reward-toast{display:flex;align-items:center;gap:10px;background:#fff0c8;border:1px solid #d4ad66;border-radius:12px;padding:12px;color:#87683e;font-weight:800}.reward-toast span{font-size:1.5rem;color:#c8954e}
+#childWardrobeDialog{background:#fff3d9;border:2px solid #bcaa7c;border-radius:18px;max-height:calc(var(--play-height,100dvh) - 14px);width:min(86vw,520px);padding:16px;color:#435b55}
+#childWardrobeDialog::backdrop{background:#304945b5}
+.child-wardrobe .wardrobe-choice svg{width:min(100%,128px);height:148px}.child-wardrobe .wardrobe-choice span{display:none}.wardrobe-star{font-size:2rem;color:#c8a15c}
+@media(min-height:476px) and (min-width:800px){.spread{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.view-puzzle .grid .pictogram{min-height:clamp(75px,11vh,116px)}.view-puzzle .grid .play-icon{height:clamp(60px,9vh,94px)}}
+@media(orientation:landscape) and (max-height:475px){.puzzle-confirm-row .pictogram{min-height:42px;padding:0}.puzzle-confirm-row .play-icon{height:34px}.puzzle-progress{padding:2px}.puzzle-progress i{height:12px;width:12px}.child-wardrobe .wardrobe-choice svg{height:100px}.reward-toast{padding:4px;font-size:.75rem}.view-puzzle .panel{gap:3px}.view-puzzle .game-tools{gap:4px}}
+@media(prefers-reduced-motion:reduce){.world-character .character-body,.start-object .world-object,.start-glow,.start-arrow,.bridge-gap,.confirm-match,.puzzle-palette .hinted,.gift-glimmer{animation:none!important}}
+
+.restart-main{width:100%;color:#86614d;border-color:#c9af8b;background:#fbecce}
+#restartDialog{width:min(90vw,420px);max-height:calc(var(--play-height,100dvh) - 16px);overflow:auto;background:var(--paper);border:1px solid #a48b74;border-radius:14px;padding:16px;color:var(--ink)}
+#restartDialog::backdrop{background:#263a3cc7}.restart-actions{display:flex;justify-content:flex-end;gap:8px}#restartDialog h2{margin:0;font-size:1.25rem}#restartDialog p{line-height:1.5}
+
+</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V0.5.1">V0.5.1</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p>清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><script>
+/* settings.js */
+'use strict';
+const playSettings=(()=>{
+ const defaults={music:true,bg:100,band:100},key='playhouse-settings-v1';
+ const clamp=(v,d)=>typeof v==='number'&&Number.isFinite(v)?Math.round(Math.max(0,Math.min(100,v))):d;
+ function normalize(v){return {music:typeof v?.music==='boolean'?v.music:defaults.music,bg:clamp(v?.bg,defaults.bg),band:clamp(v?.band,defaults.band)}}
+ let value=defaults;try{value=normalize(JSON.parse(localStorage.getItem(key)||'null'))}catch{}
+ return {get:()=>({...value}),patch(part){value=normalize({...value,...part});try{localStorage.setItem(key,JSON.stringify(value))}catch{}return {...value}}};
+})();
+
+</script><script>
+/* audio.js */
+'use strict';
+const audioEngine=(()=>{
+ let bg,voice,muted=false,scene='home',enabled=false,speaking=false,retry=false,token=0,storedVoice='a', musicVolume=1;
+ let context,gain,loop,loading,webAudioFailed=false;
+ const path=(asset)=>'media/'+asset+'.mp3';
+ function setPlaybackSession(){
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch{}
+ }
+ function active(){return !muted&&scene!=='band'&&!speaking&&!document.hidden}
+ function playFailure(e){
+  if(e?.name==='AbortError')return;
+  retry=true;
+  const status=document.getElementById('audioStatus');
+  if(status&&!speaking)status.textContent='配乐未启动，可再点配乐按钮。';
+ }
+ function updateGain(){
+  if(gain&&context)gain.gain.setTargetAtTime(active()?musicVolume:0,context.currentTime,.035);
+ }
+ function unlockMusic(){
+  if(webAudioFailed)return;
+  try{
+   const Context=window.AudioContext||window.webkitAudioContext;
+   if(!Context){webAudioFailed=true;return}
+   if(!context){
+    context=new Context();
+    gain=context.createGain();gain.gain.value=0;gain.connect(context.destination);
+    context.onstatechange=()=>{if(context.state==='running'){retry=false;updateGain()}else if(active()&&context.state!=='closed')retry=true};
+   }
+   if(context.state!=='running')context.resume()?.catch(playFailure);
+   if(!muted&&scene!=='band'&&!loading&&!loop){
+    loading=fetch(path('bg')).then(r=>{if(!r.ok)throw Error('background audio unavailable');return r.arrayBuffer()})
+     .then(b=>context.decodeAudioData(b)).then(buffer=>{
+      loop=context.createBufferSource();loop.buffer=buffer;loop.loop=true;loop.connect(gain);updateGain();loop.start();
+      if(context.state==='running')retry=false;
+     }).catch(e=>{webAudioFailed=true;playFailure(e)}).finally(()=>{loading=null});
+   }
+  }catch(e){webAudioFailed=true;playFailure(e)}
+ }
+ function ready(){
+  if(typeof Audio==='undefined')return false;
+  if(!bg){bg=new Audio();bg.preload='none';bg.loop=true;bg.volume=musicVolume;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
+  setPlaybackSession();enabled=true;unlockMusic();return true
+ }
+ function background(view){
+  scene=view;if(!bg)return;
+  if(context&&!webAudioFailed){if(!muted&&scene!=='band'&&!loop)unlockMusic();updateGain();return}
+  if(!active()){bg.pause();return}
+  if(!enabled||!bg.paused)return;
+  if(!bg.getAttribute('src'))bg.src=path('bg');
+  const attempt=bg.play();attempt?.then(()=>{retry=false},playFailure)
+ }
+ function setVolume(v){musicVolume=Math.max(0,Math.min(1,v));if(bg)bg.volume=musicVolume;updateGain()}
+ function setMusic(on){muted=!on;retry=false;background(scene)}
+ function needsRetry(){return retry}
+ function stopSpeech(){
+  token++;speaking=false;
+  if(voice){voice.onended=null;voice.onerror=null;voice.pause();try{voice.currentTime=0}catch{}}
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+ }
+ function voiceChoice(){
+  try{return localStorage.getItem('playhouse-voice')==='b'?'b':storedVoice}catch{return storedVoice}
+ }
+ function changeVoice(){
+  const next=voiceChoice()==='a'?'b':'a';storedVoice=next;try{localStorage.setItem('playhouse-voice',next)}catch{}return next;
+ }
+ function speak(page,text,onState,options={}){
+  stopSpeech();
+  if(!ready()){onState('这台浏览器没有音频播放功能');return false}
+  speaking=true;background(scene);const id=token;
+  const finish=msg=>{if(id!==token)return;speaking=false;onState(msg);background(scene)};
+  const fallback=()=>{
+   if(id!==token)return;
+   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){finish('朗读没有播出来，可以再点一次');return;}
+   const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.9;
+   const zh=window.speechSynthesis.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang));if(zh.length)u.voice=zh.find(v=>/natural|premium|enhanced/i.test(v.name))||zh[0];
+   u.onstart=()=>{if(id===token)onState('正在读故事')};u.onend=()=>finish('朗读结束');u.onerror=()=>finish('朗读没有播出来，可以再点一次');window.speechSynthesis.speak(u);
+  };
+  voice.onended=()=>finish('朗读结束');voice.onerror=null;voice.src=path('voice/'+page+'-'+(options.voice||voiceChoice()));
+  voice.play()?.then(()=>{if(id===token)onState('正在读故事')},e=>{if(e?.name!=='AbortError')fallback()});
+  return true;
+ }
+ function musicContext(){ready();return context||null}
+ return {musicContext,ready,background,setMusic,setVolume,needsRetry,speak,stopSpeech,voiceChoice,changeVoice,setPlaybackSession};
+})();
+
+
+</script><script>
+/* icons.js */
+'use strict';
+const playIcons=(()=>{
+ const shapes={
+  "long": "<rect x=\"4\" y=\"12\" width=\"56\" height=\"16\" rx=\"4\" fill=\"#e5ac68\"/><path d=\"M9 17h23m8 0h15M12 23h36\" stroke=\"#a36a43\"/><path d=\"M8 9v22m48-22v22\" stroke=\"#57726d\" stroke-dasharray=\"2 4\" opacity=\".55\"/>",
+  "pier": "<path d=\"M22 7h20l4 24H18z\" fill=\"#a9a79b\"/><path d=\"M20 19h24M31 8v11m5 0v11\" stroke=\"#f4e7d3\"/><path d=\"M11 36q6-4 12 0t12 0t12 0t9 0\" stroke=\"#6899ab\" fill=\"none\"/>",
+  "left": "<rect x=\"5\" y=\"12\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#e5ac68\"/><path d=\"M9 17h17m-14 6h14\" stroke=\"#a36a43\"/><rect x=\"34\" y=\"13\" width=\"25\" height=\"14\" rx=\"3\" fill=\"none\" stroke=\"#846f5a\" stroke-dasharray=\"3 4\"/>",
+  "right": "<rect x=\"5\" y=\"13\" width=\"25\" height=\"14\" rx=\"3\" fill=\"none\" stroke=\"#846f5a\" stroke-dasharray=\"3 4\"/><rect x=\"33\" y=\"12\" width=\"26\" height=\"16\" rx=\"3\" fill=\"#e5ac68\"/><path d=\"M39 17h15m-12 6h12\" stroke=\"#a36a43\"/>",
+  "car": "<path d=\"M7 24v-8h13l6-8h20l8 10 5 2v9H7z\" fill=\"#e6ac56\"/><path d=\"M28 12h15l5 7H24z\" fill=\"#dce8dd\"/><circle cx=\"18\" cy=\"30\" r=\"6\" fill=\"#42625d\"/><circle cx=\"48\" cy=\"30\" r=\"6\" fill=\"#42625d\"/>",
+  "bottle": "<path d=\"M26 4h12v10l7 8v12q0 3-4 3H23q-4 0-4-3V22l7-8z\" fill=\"#77af99\"/><path d=\"M22 27q10-4 20 0v6H22z\" fill=\"#c9e4cf\" stroke=\"none\"/><path d=\"M25 5h14\" stroke=\"#ce8f61\" stroke-width=\"4\"/>",
+  "box": "<rect x=\"12\" y=\"12\" width=\"40\" height=\"24\" rx=\"3\" fill=\"#cc9258\"/><path d=\"M12 18h40m-34 6h19m-16 6h22\" fill=\"none\" stroke=\"#805437\"/><path d=\"M44 4L31 16\" stroke=\"#efd18c\" stroke-width=\"4\"/>",
+  "bell": "<path d=\"M19 28l4-5V15a9 9 0 0118 0v8l4 5z\" fill=\"#f8cb65\"/><path d=\"M17 28h30\" stroke=\"#a96c43\"/><circle cx=\"32\" cy=\"33\" r=\"4\" fill=\"#bd7760\"/><path d=\"M14 16l-5-4m41 4l5-4\" fill=\"none\" stroke=\"#b87958\"/>",
+  "basin": "<ellipse cx=\"32\" cy=\"14\" rx=\"23\" ry=\"7\" fill=\"#bfd1d7\"/><path d=\"M9 14l8 17q2 4 15 4t15-4l8-17q-4 7-23 7T9 14z\" fill=\"#829da8\"/><path d=\"M20 26q6 4 17 3\" fill=\"none\" stroke=\"#d4e3dc\"/>",
+  "book": "<path d=\"M32 14q-11-8-25-6v23q15-2 25 6 10-8 25-6V8q-14-2-25 6z\" fill=\"#f5d39a\"/><path d=\"M32 14v23M12 16l12 2m-12 5l12 2m16-7l12-2m-12 9l12-2\" fill=\"none\" stroke=\"#976a4c\"/>",
+  "back": "<path d=\"M29 7L12 21l17 14v-9h23V16H29z\" fill=\"#78a291\"/>",
+  "house": "<path d=\"M11 19L32 5l21 14-5 6-16-11-16 11z\" fill=\"#cf8d77\"/><path d=\"M17 24l15-10 15 10v12H17z\" fill=\"#f7d493\"/><path d=\"M28 35V24h8v11\" fill=\"#a97459\"/>",
+  "speaker": "<path d=\"M12 15h11l11-8v27l-11-8H12z\" fill=\"#f0c175\"/><path d=\"M41 13q11 8 0 16m5-23q18 15 0 30\" fill=\"none\" stroke=\"#54756a\"/>",
+  "music": "<path d=\"M27 29V10l19-5v19m-19-6l19-5\" fill=\"none\" stroke=\"#47786f\" stroke-width=\"4\"/><ellipse cx=\"21\" cy=\"30\" rx=\"7\" ry=\"5\" fill=\"#db9d64\"/><ellipse cx=\"40\" cy=\"25\" rx=\"7\" ry=\"5\" fill=\"#db9d64\"/>",
+  "party": "<path d=\"M8 8q24 15 48 0M13 11l8 18 11-14 11 14 8-18\" fill=\"none\" stroke=\"#9d7255\"/><path d=\"M13 11l8 18 9-13z\" fill=\"#e8a37d\"/><path d=\"M34 16l9 13 8-18z\" fill=\"#77aa91\"/><path d=\"M24 34h16\" stroke=\"#edc274\" stroke-width=\"4\"/>",
+  "cup": "<path d='M16 12h27l-4 20H21z' fill='#b2cdc1'/><path d='M43 16q15-4 11 6-2 5-12 4M18 30q14 6 24 0' fill='none' stroke='#577971' stroke-width='3'/><path d='M18 15h23' stroke='#fff1d5' stroke-width='3'/>",
+ "drum": "<ellipse cx='32' cy='12' rx='20' ry='8' fill='#f6d79c'/><path d='M12 12v17q20 16 40 0V12q-20 16-40 0z' fill='#d88f76'/><path d='M13 20l9 13 10-12 10 12 9-13' fill='none' stroke='#f6dbad' stroke-width='3'/>",
+ "chimes": "<path d='M32 4v5M13 12h38M18 13v13m9-13v18m10-18v14m9-14v20' fill='none' stroke='#7d7965' stroke-width='2'/><path d='M18 24v9m9-7v11m10-15v10m9-4v10' fill='none' stroke='#78a69e' stroke-width='5'/>",
+ "block": "<path d='M10 24l45 1-2 8-42-1z' fill='#96624b'/><path d='M15 12v18m9-15v15m9-13v13m9-11v11m9-9v9' fill='none' stroke='#d6a56e' stroke-width='6'/><path d='M49 5l-11 12' stroke='#626c53' stroke-width='3'/>",
+ "again": "<path d=\"M49 15a17 17 0 10-1 14\" fill=\"none\" stroke=\"#628d7e\" stroke-width=\"5\"/><path d=\"M49 4v13H36z\" fill=\"#dba169\"/>"
+};
+ const action={begin:'book',resume:'car',directBand:'music',gameBridge:'car',test:'car',back:'back',gameBand:'music',againBridge:'again',startBand:'music',returnSong:'party',resetBand:'again',playSong:'speaker',againBand:'again',againHome:'house',read:'speaker'};
+ const picture=id=>'<svg class="play-icon" viewBox="0 0 64 42" aria-hidden="true" focusable="false"><g stroke="#435b55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(shapes[id]||'')+'</g></svg>';
+ return {picture,action};
+})();
+
+
+</script><script>
+/* progress.js */
+'use strict';
+// Canonical chapter progress. Replay routes never call these mutations.
+const storyProgress=(()=>{
+ const key='playhouse-progress-v040',stages=['intro','bridge','puzzle','end'];
+ let v={stage:'intro',bridge:0,matches:{},soundSet:[],bandSeed:0};
+ const targets={rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'};
+ try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d&&stages.includes(d.stage)){v.stage=d.stage;v.bridge=Number(d.bridge)&15;for(const [k,id] of Object.entries(d.matches||{}))if(targets[k]===id)v.matches[k]=id;v.soundSet=Object.values(v.matches);v.bandSeed=Number.isInteger(d.bandSeed)?d.bandSeed:0}}catch{}
+ function save(){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+ function get(){return {...v,matches:{...v.matches},soundSet:v.soundSet.slice()}}
+ function advance(stage){if(stages.includes(stage)&&stages.indexOf(stage)>stages.indexOf(v.stage)){v.stage=stage;save()}return get()}
+ function bridge(mask){v.bridge=mask&15;advance('puzzle');save();return get()}
+ function match(animal,id){if(targets[animal]!==id||v.matches[animal])return false;v.matches[animal]=id;v.soundSet=Object.values(v.matches);if(v.soundSet.length===4)v.stage='end';save();return true}
+ function reset(){v={stage:'intro',bridge:0,matches:{},soundSet:[],bandSeed:0};save();return get()}
+ return {get,advance,bridge,match,reset};
+})();
+
+</script><script>
+/* princess.js */
+'use strict';
+// Stable anchors and interchangeable paper-doll layers; no scene-specific costume copies.
+const princessWardrobe=(()=>{
+ const key='playhouse-princess-v1';
+ const outfits={
+  rose:{name:'日常玫瑰裙',dress:'#e597aa',shade:'#c56f91',collar:'#f9e5c5',shoe:'#ad6c90',gem:'#ca7695'},
+  mint:{name:'雨后公主裙',dress:'#80bca8',shade:'#559c8c',collar:'#f9ebc7',shoe:'#547c7e',gem:'#6eaa96'}
+ };
+ let v={outfit:'rose',unlocked:['rose']};try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d){v.unlocked=['rose',...Array.from(new Set((d.unlocked||[]).filter(k=>k!=='rose'&&outfits[k])))];if(v.unlocked.includes(d.outfit))v.outfit=d.outfit}}catch{}
+ function save(){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+ function get(){return {outfit:v.outfit,unlocked:v.unlocked.slice()}}
+ function equip(id){if(!v.unlocked.includes(id)||!outfits[id])return false;v.outfit=id;save();return true}
+ function reward(id){if(outfits[id]&&!v.unlocked.includes(id)){v.unlocked.push(id);save();return true}return false}
+ // Feet near baseline Y=55, torso/neck fixed. Every layer shares anchors and inherits actor movement.
+ function render(x,y,s=1,id=v.outfit){
+  const o=outfits[id]||outfits.rose;
+  const S='#4e5960',skin='#f5d7b7',hair='#936a59';
+  const body='<g stroke="'+S+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+
+  '<g data-layer="hair-back"><path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-11Q24 2 15-9L-15-9Q-40 4-33-12Z" fill="'+hair+'"/></g>'+
+  '<g data-layer="legs" fill="'+skin+'"><path d="M-14 20l-2 27h12l5-26M5 21l5 26h12l-4-27"/></g>'+
+  '<g data-layer="shoes" fill="'+o.shoe+'"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/></g>'+
+  '<g data-layer="arms" fill="'+skin+'"><path d="M-17-10q-12 1-17 14l-6 10q-4 7 3 10 5 2 9-5l12-15M16-10q12-1 17 11l6 10q4 7-2 10-5 3-9-4L16 4"/></g>'+
+  '<g data-layer="outfit"><path d="M-16-14Q0-20 16-14L23 8L31 28Q2 42-31 28L-23 8Z" fill="'+o.dress+'"/><path d="M-17 8Q0 14 17 8L31 28Q0 39-31 28Z" fill="'+o.shade+'"/><path d="M-13-13Q0 0 13-13L9-2H-9Z" fill="'+o.collar+'"/><path d="M-21 12Q0 18 21 12" fill="none" stroke="'+o.collar+'" stroke-width="4"/><circle cy="6" r="4" fill="'+o.gem+'"/></g>'+
+  '<g data-layer="head"><ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="-10" cy="-40" rx="3.2" ry="4.6" fill="'+S+'" stroke="none"/><ellipse cx="10" cy="-40" rx="3.2" ry="4.6" fill="'+S+'" stroke="none"/><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/></g>'+
+  '<g data-layer="hair-front"><path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/></g>'+
+  (id==='mint'?'<g data-layer="accessory"><path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="'+o.gem+'"/><circle cx="-28" cy="-31" r="3" fill="#efc779"/><circle cx="28" cy="-31" r="3" fill="#efc779"/></g>':'<g data-layer="accessory"><path d="M19-65l8 3-8 5-6-5Z" fill="#e8b778" stroke="#b18c6b" stroke-width="1.6"/></g>')+'</g>';
+  return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character princess" data-character="hero" role="button" tabindex="0" aria-label="小姑娘，点我说话"><ellipse class="ground-shadow" cy="56" rx="29" ry="7" fill="#435c55" opacity=".26"/><rect class="character-touch" x="-46" y="-98" width="92" height="157" fill="#fff" fill-opacity="0" rx="18"/><g class="character-body character-hero">'+body+'</g></g>';
+ }
+ function wardrobeMarkup(){return Object.entries(outfits).map(([k,o])=>'<button type="button" class="wardrobe-choice" data-outfit="'+k+'" aria-label="'+o.name+(v.unlocked.includes(k)?'':'，庆典后解锁')+'" aria-pressed="'+(v.outfit===k)+'" '+(v.unlocked.includes(k)?'':'disabled')+'><svg viewBox="-48 -100 96 160" aria-hidden="true">'+render(0,0,1,k).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg><span>'+o.name+(v.unlocked.includes(k)?'':' 🔒')+'</span></button>').join('')}
+ return {get,reward,equip,render,wardrobeMarkup,outfits};
+})();
+
+</script><script>
+/* world.js */
+'use strict';
+// SVG environment layers stay in the actual viewBox: never fake missing scenery with a flat outside fill.
+const worldScenery=(()=>{
+ const defs=(night)=>'<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="'+(night?'#55638d':'#9faecb')+'"/><stop offset=".68" stop-color="'+(night?'#9b8caa':'#f0cbb6')+'"/><stop offset="1" stop-color="#ecd6b6"/></linearGradient><linearGradient id="grass" x2=".18" y2="1"><stop stop-color="#a7bd92"/><stop offset="1" stop-color="#648b73"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#8bc3c6"/><stop offset=".55" stop-color="#559da9"/><stop offset="1" stop-color="#487e95"/></linearGradient><radialGradient id="sunlight"><stop stop-color="#fff1b1" stop-opacity=".9"/><stop offset="1" stop-color="#ffe4aa" stop-opacity="0"/></radialGradient></defs>';
+ function sky(night){return '<path d="M0 0H700V520H0Z" fill="url(#s)"/>'+ (night?'<g class="moon-disc" transform="translate(572 78)"><circle r="57" fill="url(#sunlight)" opacity=".5"/><path d="M14-33A36 36 0 1 0 26 29A30 30 0 0 1 14-33Z" fill="#fff0c9" stroke="#dbc6a4" stroke-width="2"/></g>'+Array.from({length:15},(_,i)=>'<path class="star-twinkle" style="animation-delay:-'+i*.4+'s" transform="translate('+(29+i*101%642)+' '+(20+i*37%123)+')" d="M0-5L1.4-1.4L5 0L1.4 1.4L0 5L-1.4 1.4L-5 0L-1.4-1.4Z" fill="#fff0d1"/>').join(''):'<g class="sun-disc"><circle cx="575" cy="93" r="78" fill="url(#sunlight)"/><circle cx="575" cy="93" r="44" fill="#fbd583" stroke="#f5b975" stroke-width="3"/><g stroke="#f7c477" stroke-width="3" stroke-linecap="round"><path d="M575 33v-12m0 132v12m60-72h12m-132 0h-12m115-43l9-9m-95 95-9 9m95-9 9 9m-95-95-9-9"/></g></g>')+'<g class="cloud-drift" fill="#f5e2d3" opacity=".86"><path d="M24 105q22-20 53-11 14-49 58-17 15-3 25 14 63-2 68 17-100 23-204-3"/><path d="M420 117q22-22 57-10 23-31 64 4 68-10 84 11-93 25-205-5"/></g><g class="cloud-drift cloud-far" opacity=".46" fill="#eae0d8"><path d="M234 56q30-12 52 0 19-26 46-8 24-3 39 10-65 14-137-2"/></g>'}
+ function hills(){return '<path d="M0 242Q104 145 223 218Q342 261 468 193Q549 144 700 221V520H0Z" fill="#a5b098"/><path d="M0 284Q175 209 323 273T700 242V520H0Z" fill="#8da990"/><path d="M0 317Q194 270 346 310T700 283V520H0Z" fill="url(#grass)"/><path d="M0 381Q183 330 320 379T700 363" fill="none" stroke="#b7c4a0" stroke-width="8" opacity=".32"/>'}
+ function details(night){
+  const tree=(x,y,s,tone)=>'<g transform="translate('+x+' '+y+') scale('+s+')" stroke="#67836b" stroke-width="2.6"><ellipse cy="3" rx="43" ry="9" fill="#56785f" opacity=".19" stroke="none"/><path d="M-8 0L-5-68H7L10 0Z" fill="#a08064" stroke="#7f7058"/><path d="M-1-38l-15-17m17 10 15-24" fill="none" stroke="#7f7058" stroke-width="4"/><g fill="'+tone+'"><circle cx="-23" cy="-63" r="26"/><circle cx="23" cy="-63" r="27"/><circle cy="-90" r="31"/></g><path d="M-36-69q12-15 25-4m6-22q10-13 22 1m8 23q11-8 18 4" stroke="#c5c79c" stroke-width="3" opacity=".8" fill="none" stroke-linecap="round"/></g>';
+  return tree(20,297,.68,night?'#73988a':'#8eaf82')+tree(684,296,.91,night?'#668f88':'#92b486')+tree(224,258,.50,night?'#75978a':'#a9bd91')+tree(465,247,.48,night?'#74938b':'#a3b991')+
+  '<g fill="#c8d3b4" opacity=".38"><path d="M12 350q14-5 28 0t30 0l-5 2q-29 4-53-2zM620 393q17-5 35 0t31 0l-5 2q-35 4-61-2z"/></g><g fill="#8a8d79" stroke="#687f70" stroke-width="1.5"><path d="M18 427q10-14 23-1l5 6H13Z"/><path d="M660 375q9-11 19-1l4 4h-28Z"/></g>';
+ }
+ function flora(bridge){let s='',seed=357;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};for(let i=0;i<70;i++){let x=16+Math.floor(rand()*665),y=337+Math.floor(rand()*172);if(bridge&&x>117-(y-350)*.35&&x<583+(y-350)*.35)continue;if(!bridge&&x>213&&x<558&&y<470)continue;const c=['#f9d58a','#edb0b5','#fbecd0','#b6b2d9'][i%4];s+='<g class="wildflower" transform="translate('+x+' '+y+')"><path d="M-6 0q5-11 6 0m0 0q5-11 7-5M0 1v-13" fill="none" stroke="#527958" stroke-width="2" stroke-linecap="round"/><g fill="'+c+'"><circle cy="-14" r="3.8"/><circle cx="4" cy="-11" r="3.8"/><circle cx="-4" cy="-11" r="3.8"/><circle cy="-7" r="3.8"/></g><circle cy="-11" r="2.1" fill="#e0aa65"/></g>'}for(let i=0;i<25;i++){let x=11+Math.floor(rand()*680),y=360+Math.floor(rand()*151);if(bridge&&x>100&&x<600)continue;s+='<path d="M'+x+' '+y+'q-6-5-6-12m6 12q0-13 8-18m-8 18q5-7 12-7" fill="none" stroke="#487b63" stroke-width="2" opacity=".8" stroke-linecap="round"/>'}
+ return s+'<g class="bird-fly" fill="none" stroke="#596e76" stroke-width="2.5" stroke-linecap="round"><path d="M78 147q10-10 20 1 11-10 21-1M132 155q7-7 14 0 8-7 15-1"/></g><g transform="translate(59 407)"><g class="butterfly-flight"><path class="butterfly-wing" d="M0 0Q-18-19-18-4Q-18 6 0 0M0 0Q17-19 17-4Q17 7 0 0" fill="#efc578" stroke="#95765d" stroke-width="1.6"/><path d="M0-5v10" stroke="#5a5556" stroke-width="2"/></g></g><g transform="translate(642 455)"><g class="ladybug-walk"><ellipse rx="6" ry="8" fill="#c96b62" stroke="#6b5550" stroke-width="1.6"/><path d="M0-7V7M-3-2h-1m8 4h-1" stroke="#574e4d" stroke-width="2.4" stroke-linecap="round"/></g></g>'}
+ function river(bits){const waves=Array.from({length:13},(_,i)=>{let y=273+i*18,w=28+i*5,x=350-w/2+(i%3-1)*(11+i*3);return '<path class="river-flow" style="animation-delay:-'+i*.27+'s" d="M'+x+' '+y+'q'+w/4+' -4 '+w/2+' 0t'+w/2+' 0" fill="none" stroke="#d8ecd8" stroke-width="'+(i<4?1.7:3)+'" stroke-linecap="round" opacity=".65"/>'}).join('');
+ return '<path d="M283 234Q353 248 419 237Q448 276 470 306Q536 394 630 520H71Q159 394 228 306Z" fill="#587b75" opacity=".45"/><path d="M289 238Q357 253 415 240Q450 281 471 306Q530 388 618 520H83Q168 394 229 306Z" fill="url(#water)" stroke="#84b7af" stroke-width="4"/>'+'<path d="M332 275q18 4 31 0m-22 17q24 6 39 1m-53 20q16 4 38 1m-14 23q27 6 41 1m-100 134q42-8 80-2" stroke="#f1dca5" stroke-width="5" stroke-linecap="round" opacity=".23" fill="none"/>'+waves+Array.from({length:8},(_,i)=>'<ellipse class="river-ripple" style="animation-delay:-'+i*.46+'s" cx="'+(300+i*37%110)+'" cy="'+(298+i*53%196)+'" rx="'+(11+i%3*6)+'" ry="4" stroke="#c6e4d5" stroke-width="1.2" fill="none"/>').join('')+'<path d="M0 295H229L197 327H0M471 295H700V328H497" fill="#c3ad80" stroke="#8f8066" stroke-width="4"/><path d="M12 307H208M493 307H685" stroke="#e0cba0" stroke-width="2" stroke-dasharray="8 9"/>'+bridgeSVG(bits)}
+ return {defs,sky,hills,flora,river,details};
+})();
+
+</script><script>
+/* characters.js */
+'use strict';
+const worldActors=(()=>{
+ const names={rabbit:'小兔',hero:'小姑娘',tiger:'小虎',monkey:'小猴',dog:'小狗'};
+ const lines={
+ 'rabbit-wait':'你好呀！我在对岸等你。帮小车搭座桥吧！',
+ hero:'你好！我是小小探险家，一起帮小兔搭桥吧！',
+ 'rabbit-arrive':'太棒啦！你把乐器送过来了。谢谢你！',
+ 'rabbit-band':'我喜欢亮晶晶的小铃铛。我们一起跳舞吧！',
+ tiger:'吼！小小指挥家，给乐队加个鼓声吧！',
+ monkey:'嘿嘿，换个顺序试一试，听听音乐有什么变化！',
+ dog:'汪汪！好听的曲子可以带到庆典，大家一起听！'
+ };
+ const roleCues={
+ 'princess':'你好！我是小小探险家，一起帮小兔搭桥吧！',
+ 'princess-puzzle':'先点一个小伙伴，听它想要什么，再选乐器。别着急，慢慢来。',
+ 'princess-end':'我们一起完成了音乐会！你想再编一首新曲子吗？',
+ 'rabbit-wait-v040':'你好呀，小姑娘！我在对岸等你，帮小车过河吧！',
+ 'rabbit-arrive-v040':'欢迎你，小姑娘！谢谢你把乐器送过来。',
+ 'rabbit-clue-v050':'我想要叮叮响、亮晶晶的声音。听听看！',
+ 'tiger-clue-v050':'吼！我想要咚咚响的声音。仔细听！',
+ 'monkey-clue-v050':'我喜欢清脆的哒哒声。听听看！',
+ 'dog-clue-v050':'汪汪！我喜欢像水滴一样清脆的声音。听听看！'
+ };
+ const key=(kind,page)=>kind==='hero'?(page==='puzzle'?'princess-puzzle':page==='band'||page==='end'?'princess-end':'princess'):page==='puzzle'?kind+'-clue-v050':kind==='rabbit'?(page==='arrival'?'rabbit-arrive-v040':page==='band'||page==='end'?'rabbit-band':'rabbit-wait-v040'):kind;
+ const cue=(kind,page)=>{const k=key(kind,page),text=roleCues[k]||lines[k];return text?{asset:'character-'+k,text,name:names[kind]}:null};
+ function wrap(kind,x,y,s,content){return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character" data-character="'+kind+'" role="button" tabindex="0" aria-label="'+names[kind]+'，点我说话"><ellipse class="ground-shadow" cy="59" rx="32" ry="7" fill="#435c55" opacity=".22"/><rect class="character-touch" x="-56" y="-83" width="112" height="139" rx="18" fill="#fff" fill-opacity="0"/><g class="character-body character-'+kind+'">'+content+'</g><g class="match-medallion" transform="translate(0 19)" pointer-events="none"></g></g>'}
+ function react(root,kind){const el=root?.querySelector?.('[data-character="'+kind+'"]');if(!el)return;el.classList.remove('talking');void el.getBoundingClientRect?.();el.classList.add('talking')}
+ function stop(root){root?.querySelectorAll?.('.world-character')?.forEach(el=>el.classList.remove('talking','dancing'))}
+ function beat(root,step,hits){if(!root)return;const active=hits.length>0;root.querySelectorAll?.('.world-character')?.forEach((el,i)=>{el.classList.remove('dancing');if(active&&((step+i)%2===0||step%4===0)){void el.getBoundingClientRect?.();el.classList.add('dancing')}})}
+ function voiceEnd(root,kind){root?.querySelector?.('[data-character="'+kind+'"]')?.classList.remove('talking')}
+ return {cue,wrap,react,stop,beat,voiceEnd,names};
+})();
+
+</script><script>
+/* art.js */
+'use strict';
+const outline='#405459';
+function animal(kind,x,y,s=1){const c={rabbit:'#fff0d7',tiger:'#eab478',monkey:'#a68070',dog:'#c7a388'}[kind];const ears={rabbit:'<path d="M-21-19Q-37-75-21-76Q-9-78-7-30M2-31Q-3-80 14-77Q28-74 17-18" fill="#fff0d7"/><path d="M-21-60l8 28m26-27-2 25" stroke="#d99999" fill="none"/>',tiger:'<circle cx="-22" cy="-21" r="13"/><circle cx="22" cy="-21" r="13"/>',monkey:'<circle cx="-33" cy="-4" r="14"/><circle cx="33" cy="-4" r="14"/>',dog:'<path d="M-19-25Q-48-30-45 9Q-38 22-25 8M18-25Q48-30 45 9Q39 21 25 8" fill="#8d6c61"/>'}[kind];return worldActors.wrap(kind,x,y,s,'<g fill="'+c+'" stroke="'+outline+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">'+(kind==='monkey'?'<path d="M25 29q27 11 28-14q0-12-11-6" fill="none" stroke-width="6"/><path class="monkey-baton" d="M-24 29l-15-12-13-27" fill="none" stroke="#755e4c" stroke-width="4"/>':kind==='dog'?'<path d="M23 35q18-3 24-20" fill="none" stroke-width="7"/>':'')+ears+'<g class="animal-feet"><ellipse cx="-14" cy="52" rx="12" ry="7"/><ellipse cx="14" cy="52" rx="12" ry="7"/></g><path d="M-21 23Q-27 35-24 47H24Q28 32 19 23Z"/><ellipse rx="33" ry="28"/>'+ (kind==='tiger'?'<path d="M-21-16l8 5m34-5-8 5m-13-16v9" fill="none" stroke="#825c53"/>':'')+'<ellipse cy="9" rx="16" ry="10" fill="#fff0d7" stroke="none"/><circle cx="-10" cy="-3" r="2.9" fill="'+outline+'" stroke="none"/><circle cx="10" cy="-3" r="2.9" fill="'+outline+'" stroke="none"/><path d="M-4 6Q0 12 5 6" fill="none"/><path d="M-18 30q18 13 36 0" fill="none" stroke="#cc766e" stroke-width="7"/></g>')}
+function house(x,y,s,lit=true){return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+outline+'" stroke-width="4" stroke-linejoin="round"><path d="M-59 5v83H54V4" fill="#e6b68f"/><path d="M-69 6L-3-43L64 6L54 17L-3-24L-59 16Z" fill="#ac6e79"/><rect x="-10" y="46" width="30" height="42" rx="12" fill="#67928a"/><rect x="-44" y="34" width="22" height="23" rx="4" fill="'+(lit?'#ffe3a3':'#aa9690')+'"/><rect x="29" y="33" width="17" height="21" rx="4" fill="#ffe3a3"/><g stroke="#a87b61" stroke-width="2"><path d="M-33 36v20m-10-10h20m71-10v19m-10-10h20" opacity=".72"/><path d="M-49 70h24m53-5h19M-9-19l-39 31m51-31 37 27" opacity=".62"/></g><path d="M-59 86H54" stroke="#9c795f" stroke-width="3"/></g>'}
+function bridgeSVG(bits){const panel=(x,w)=>'<g><path d="M'+x+' 296h'+w+'v13h-'+w+'Z" fill="#d79e69" stroke="#495650" stroke-width="3"/><path d="M'+(x+5)+' 302h'+(w-10)+'" stroke="#9e7051" stroke-width="2"/></g>';return (bits&2?'<path d="M340 300h20l13 82h-46Z" fill="#947167" stroke="#4b5856" stroke-width="4"/>':'')+(bits&1?panel(229,243):((bits&4?panel(229,121):'')+(bits&8?panel(350,122):'')))}
+
+function sceneHotspot(id,label,x,y,body){return '<g class="world-action" id="world-'+id+'" data-world-action="'+id+'" role="button" tabindex="0" aria-label="'+label+'" transform="translate('+x+' '+y+')"><rect class="world-target" x="-52" y="-45" width="104" height="90" rx="16" fill="#fff" fill-opacity="0" stroke="none"/><g class="world-object">'+body+'</g></g>'}
+function storyBook(id,label,x,y){return sceneHotspot(id,label,x,y,'<path d="M0-17Q-19-29-37-17V19Q-17 9 0 24Q17 9 37 19V-17Q19-29 0-17Z" fill="#fff0cc" stroke="#5f796d" stroke-width="3"/><path d="M0-17V24M-28-9l18 1m-18 8 18 1M11-8l18-1M11 1l18-1" stroke="#ad8e6f" stroke-width="2.5" stroke-linecap="round"/>')}
+function startBook(){return '<g class="world-action start-object" id="world-begin" data-world-action="begin" role="button" tabindex="0" aria-label="开始冒险" transform="translate(350 430)"><ellipse class="start-glow" rx="91" ry="76" fill="#f5d798" opacity=".35"/><rect x="-70" y="-65" width="140" height="132" rx="25" fill="#fff" fill-opacity="0" class="world-target"/><g class="world-object"><path d="M-22 32l-23 28m68-28 23 28" stroke="#81644c" stroke-width="9" stroke-linecap="round"/><rect x="-65" y="24" width="130" height="18" rx="7" fill="#bd9269" stroke="#655d4c" stroke-width="4"/><path d="M0-20Q-24-40-61-26V24Q-22 11 0 35Q22 11 61 24V-26Q24-40 0-20Z" fill="#fff1ce" stroke="#54796f" stroke-width="4"/><path d="M0-20V35M-49-17l30 5m-30 8 30 5M19-12l30-5M19 1l30-5" stroke="#ad8e6f" stroke-width="3" stroke-linecap="round"/><circle cy="4" r="15" fill="#6eab8b" stroke="#f8eac5" stroke-width="3"/><path d="M-5-4L9 4-5 12Z" fill="#fff2bd"/></g><g class="start-arrow"><path d="M0-92V-71m-11-11L0-70 11-81" stroke="#e8b465" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>'}
+function rewardChest(){return sceneHotspot('wardrobe','打开礼物衣柜',642,440,'<g class="gift-glimmer"><path d="M-37-27Q-31-19-29-28Q-26-18-17-15Q-28-13-30-3Q-32-15-42-15Z" fill="#fff1b9"/><path d="M32-40l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#fff0b1"/></g><rect x="-34" y="-11" width="68" height="47" rx="8" fill="#dcae78" stroke="#725f4d" stroke-width="3"/><path d="M-34-11q34-37 68 0V1H-34Z" fill="#e8c08b" stroke="#725f4d" stroke-width="3"/><path d="M0-23v59" stroke="#f2d18c" stroke-width="8"/><rect x="-7" y="2" width="14" height="17" rx="4" fill="#fce6a5" stroke="#8d795a" stroke-width="2"/><path d="M-23 26H23" stroke="#bc9268" stroke-width="2"/>')}
+function musicStand(id,label,x,y){return sceneHotspot(id,label,x,y,'<ellipse cx="0" cy="24" rx="39" ry="7" fill="#786755" opacity=".26"/><rect x="-37" y="-6" width="74" height="12" rx="4" fill="#bd8d62" stroke="#6b6251" stroke-width="3"/><path d="M-27 6v20m54-20v20" stroke="#80644f" stroke-width="5" stroke-linecap="round"/><g fill="#e6c68b" stroke="#50675c" stroke-width="2.8"><path d="M-26-11q-6-19 0-21h11q6 10 0 21Z" fill="#8eb3a4"/><path d="M0-12Q7-37 16-12Z" fill="#f3c775"/><circle cx="8" cy="-9" r="3" fill="#ba9463"/><rect x="20" y="-30" width="15" height="19" rx="3" fill="#d6a56c"/></g><path d="M11-38v-14l13-4v13M11-38q-10-4-10 3t10-3m13-5q-10-4-10 3t10-3" fill="#577b73" stroke="#577b73" stroke-width="2"/>')}
+function flagAction(id,label,x,y){return sceneHotspot(id,label,x,y,'<path d="M-19 29V-27L23-13L-19 2" fill="#eac77d" stroke="#6b7963" stroke-width="4" stroke-linejoin="round"/><path d="M-19 29v-4M-32 29h28" stroke="#7d6e50" stroke-width="4" stroke-linecap="round"/><path d="M-12-18l16 5-16 5Z" fill="#fff0c8"/>')}
+function scene(kind,bits=0,moving='',route=true){
+ const bridge=['intro','bridge','arrival'].includes(kind),night=['puzzle','band','end'].includes(kind);
+ const hero=kind==='arrival'?princessWardrobe.render(640,251,.73):bridge?princessWardrobe.render(78,254,.74):princessWardrobe.render(129,340,.83);
+ const carBody='<g transform="translate(145 270)"><ellipse cx="0" cy="32" rx="48" ry="7" fill="#53685b" opacity=".24"/><g stroke="'+outline+'" stroke-width="4" stroke-linejoin="round"><path d="M-34-8h55l22 15v16h-79Z" fill="#b77d79"/><path d="M-29-8v-22H0v22m6 0v-40h13v40" fill="#eec383"/><g class="cart-wheel" transform="translate(-19 26)"><circle r="8" fill="#4d615d"/><path class="wheel-spokes" d="M-5 0H5M0-5V5" stroke="#c6bb9d" stroke-width="2"/></g><g class="cart-wheel" transform="translate(30 26)"><circle r="8" fill="#4d615d"/><path class="wheel-spokes" d="M-5 0H5M0-5V5" stroke="#c6bb9d" stroke-width="2"/></g></g></g>';
+ const carAction=kind==='home'?'begin':kind==='intro'?'gameBridge':kind==='bridge'?'test':'gameBand';
+ const car=kind==='arrival'?'<g class="arrived">'+carBody+'</g>':'<g class="'+moving+' world-action car-action" id="world-'+carAction+'" data-world-action="'+carAction+'" role="button" tabindex="0" aria-label="'+(kind==='bridge'?'请小车试桥':kind==='arrival'?'去指挥乐队':'去搭桥')+'"><rect x="100" y="214" width="103" height="91" rx="18" fill="#fff" fill-opacity="0"/>'+carBody+'</g>';
+ const plaza='<path d="M0 328Q179 365 313 328Q529 295 700 351V520H0Z" fill="#a9ae83"/><path d="M65 520Q276 413 291 330H498Q479 402 626 520" fill="#d4b891"/><path d="M162 520Q315 438 334 365M571 481Q476 424 472 382" fill="none" stroke="#efcfaa" stroke-width="4" opacity=".5"/><g class="flag" stroke="#5b5b66" stroke-width="3"><path d="M103 306v-97q250 77 484-16v115" fill="none"/><path d="M143 221l36 7-30 27z" fill="#ce7a74"/><path d="M210 238l40 4-28 25z" fill="#edc87f"/><path d="M288 247l47 0-25 28z" fill="#749d93"/><path d="M377 246l45-5-20 28z" fill="#ce7a74"/><path d="M464 231l42-10-15 30z" fill="#edc87f"/></g>';
+ const friends=animal('rabbit',238,353,.9)+animal('tiger',331,381,1)+animal('monkey',437,354,1)+animal('dog',534,378,.94);
+ const rabbit=animal('rabbit',575,322,.84);
+ function gramophone(){return sceneHotspot('playSong','听我的庆典曲',354,455,'<rect x="-32" y="8" width="64" height="23" rx="5" fill="#b58561" stroke="#6d6651" stroke-width="3"/><ellipse cy="8" rx="24" ry="5" fill="#567169"/><path d="M-8 8q4-20 22-24l-3-12 30-8-1 33-26-9" fill="#eec87d" stroke="#6b6953" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="-19" r="11" fill="#fbe5a1" stroke="#ac8b57" stroke-width="2"/><path d="M48 -27q10-6 17 0m-17 15q10-6 17 0" stroke="#edcd87" stroke-width="3" fill="none" stroke-linecap="round"/>')}
+ const props=(kind==='home'?startBook():storyBook('read','读给我听',52,48))+(kind==='home'?'':kind==='arrival'?'':kind==='band'?flagAction('returnSong','带回庆典',648,421):kind==='end'?gramophone()+rewardChest():'');
+ const gap=kind==='bridge'&&!(bits&1)&&(bits&14)!==14?'<g class="bridge-gap" fill="#fff3c0" fill-opacity=".13" stroke="#fff2b9" stroke-width="3" stroke-dasharray="9 7" pointer-events="none">'+(!(bits&4)?'<rect x="231" y="294" width="117" height="17" rx="5"/>':'')+(!(bits&8)?'<rect x="351" y="294" width="117" height="17" rx="5"/>':'')+'</g>':'';
+ const sceneActors=kind==='home'?hero+rabbit:bridge?((moving==='roll'||moving==='roll-short'?'':hero)+rabbit+(kind==='arrival'?animal('dog',640,363,.65)+animal('monkey',570,395,.65):'')):hero+friends;
+ return '<svg class="scene-svg" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet" aria-label="'+(kind==='home'?'小镇冒险入口':bridge?'雨后小河和小动物':'夜晚小镇庆典')+'" role="group">'+worldScenery.defs(night)+worldScenery.sky(night)+worldScenery.hills()+worldScenery.details(night)+house(81,225,.64)+house(564,224,.85)+house(641,236,.7)+(bridge?worldScenery.river(bits):plaza)+worldScenery.flora(bridge)+gap+(bridge&&kind!=='home'?car:'')+sceneActors+props+Array.from({length:26},(_,i)=>'<path class="raindrop" style="animation-delay:-'+(i%7)*.15+'s;opacity:'+(night?.18:.3)+'" d="M'+(20+i*43%662)+' '+(18+i*31%290)+'l-7 13" stroke="#d9efeb" stroke-width="1.5" stroke-linecap="round" pointer-events="none"/>').join('')+'</svg>';
+}
+
+</script><script>
+/* book/guide.js */
+'use strict';
+const narrationGuide=(()=>{
+ const lines={
+ home:'欢迎来到翻翻游乐房！点开故事书，跟小姑娘一起去冒险。',
+ intro:'桥被雨水冲走了。小兔正在对岸等小姑娘。点小车，看看怎么安全过河。',
+ bridge:'点那块大木板，再点小车试试。也可以用桥墩和左右两块短木板。别着急，小车会等你。',
+ arrival:'到对岸啦！小姑娘，快来帮伙伴们找乐器吧！',
+ puzzle:'点一个小动物，先听它发出的声音。再点右边的乐器试听。找到了，就点绿色的勾送给它。我们一起组成乐队！',
+ band:'音乐会开始啦！随意点乐器来组乐队。点的顺序会改变音乐。转圈箭头可以清空，小旗子带你回庆典。',
+ end:'音乐会开场啦！听听伙伴们的合奏。闪亮的礼物盒里有新衣服，点开它就能试穿。'
+ };
+ return {forPage(page){return {asset:'guide-'+page+(page==='puzzle'||page==='end'?'-v050':'-v040'),text:lines[page]}}};
+})();
+
+</script><script>
+/* book/chapter-one.js */
+'use strict';
+const chapterOne={
+ pages:{
+ home:{k:'绘本游戏合集',title:'翻翻游乐房',text:'跟小姑娘一起去雨天庆典。'},
+ intro:{k:'第一关 · 过不去的小车',title:'桥不见了',text:'小兔正在对岸等着小姑娘，小车上还载着乐器。'},
+ bridge:{k:'第一关 · 小小工程队',title:'让小车过河',text:'帮小姑娘搭好桥，再点小车。'},
+ arrival:{k:'第一关 · 乐器到站',title:'小姑娘到啦！',text:'小兔来迎接小姑娘。接下来去帮伙伴们找乐器。'},
+ puzzle:{k:'第二关 · 乐器去哪了',title:'帮伙伴找乐器',text:'听伙伴的声音，试听乐器，再点绿色勾送给它。'},
+ band:{k:'庆典 · 自由乐队',title:'你来指挥',text:'点一下加入，再点一次拿走。'},
+ end:{k:'第一章 · 庆典开始',title:'音乐会开始啦',text:'小姑娘和四位伙伴都准备好了。'}
+ },
+ view(page,route,travel,selected){
+  const buttons={
+   home:[],intro:[],bridge:[['back','回故事']],arrival:[],puzzle:[],
+   band:[['startBand','让乐队响起来','primary'],['resetBand','清空演奏台']],
+   end:[['againBand','自由组乐队'],['againHome','回首页']]
+  };
+  return {page:this.pages[page],buttons:buttons[page],art:scene(page,page==='arrival'?travel:0,page==='arrival'?'arrived':'',route),notice:page==='end'?'你选的乐器：'+selected.join(' · '):''};
+ },
+ routeFor:{gameBridge:['bridge',true],againHome:['home']},
+};
+
+</script><script>
+/* games/bridge.js */
+'use strict';
+const bridgeGame=(()=>{
+ const boards=[['长木板',1,'long'],['桥墩',2,'pier'],['左短板',4,'left'],['右短板',8,'right']];
+ const crossing=mask=>mask&1?'long':(mask&14)===14?'pier':null;
+ let mask=0,travelling=false,timer,art,notice,test,root;
+ const leave=()=>{clearTimeout(timer);timer=null;travelling=false};
+ const reset=()=>{leave();mask=0};
+ function markup(){return '<div class="grid" aria-label="搭桥零件">'+boards.map(([s,b,icon])=>'<button class="tool pictogram" type="button" aria-label="'+s+'" data-board="'+b+'" aria-pressed="'+Boolean(mask&b)+'">'+playIcons.picture(icon)+'</button>').join('')+'</div>'}
+ function draw(cls=''){if(art){art.innerHTML=scene('bridge',mask,cls);test=art.querySelector?.('#world-test')||test}}
+ function mount(nodes){({art,notice,test,root}=nodes);notice.textContent='试试长板，或试试桥墩配两块短板。';draw()}
+ function press(b,onSolved,onFeedback=()=>{}){
+  if(b.dataset.board){
+   if(travelling)return true;
+   clearTimeout(timer);timer=null;
+   const bit=Number(b.dataset.board);mask^=bit;if(bit===1&&(mask&1))mask&=~12;
+   if((bit===4||bit===8)&&(mask&bit))mask&=~1;
+   for(const p of root.querySelectorAll('[data-board]'))p.setAttribute('aria-pressed',String(Boolean(mask&Number(p.dataset.board))));
+   draw();onFeedback('board');notice.textContent=crossing(mask)?'看起来搭好了，试车吧。':'看看哪一段还没有接上。';return true;
+  }
+  if(b.id!=='test')return false;
+  if(travelling)return true;
+  if(!crossing(mask)){clearTimeout(timer);draw('roll-short');onFeedback('retry');notice.textContent='小车先停在这里，你可以继续搭。';timer=setTimeout(()=>{if(!travelling)draw()},850);return true}
+  travelling=true;draw('roll');onFeedback('solved');notice.textContent='小车过桥啦！';if(test){test.disabled=true;test.setAttribute('aria-disabled','true');test.classList?.add('travelling')}
+  timer=setTimeout(()=>{if(travelling)onSolved(mask)},window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:2550);return true;
+ }
+ return {mount,press,markup,leave,reset,crossing};
+})();
+
+
+</script><script>
+/* games/rain-score.js */
+'use strict';
+// Eight bars in 4/4; an eighth-note clock keeps auditions and replay deterministic.
+const rainScore=(()=>{
+ const instruments=[
+  {id:'bottle',label:'瓶子',icon:'bottle',type:'glass'},
+  {id:'wood',label:'木盒',icon:'box',type:'wood'},
+  {id:'bell',label:'小铃',icon:'bell',type:'bell'},
+  {id:'tin',label:'铁盆',icon:'basin',type:'metal'},
+  {id:'cup',label:'瓷杯',icon:'cup',type:'cup'},
+  {id:'drum',label:'手鼓',icon:'drum',type:'drum'},
+  {id:'chimes',label:'风铃',icon:'chimes',type:'chimes'},
+  {id:'block',label:'木琴',icon:'block',type:'block'}
+ ];
+ const ids=new Map(instruments.flatMap(v=>[[v.id,v.id],[v.label,v.id]]));
+ const clean=order=>[...new Set((Array.isArray(order)?order:[]).map(v=>ids.get(v)).filter(Boolean))].slice(0,4);
+ const combo=order=>order.length>=3&&['wood','bell','bottle'].every((id,i)=>order[i]===id);
+ const songSteps=64;
+ // [eighth note in the bar, MIDI pitch, duration in eighth notes]. A motif, answer, lift, then home.
+ const tune=[
+  [[0,64,2],[2,67,1],[3,69,1],[4,67,3],[7,64,1]],
+  [[0,62,2],[2,67,2],[4,69,2],[6,67,2]],
+  [[0,64,2],[2,67,1],[3,69,1],[4,72,3],[7,69,1]],
+  [[0,67,2],[2,65,2],[4,64,3]],
+  [[0,67,2],[2,69,1],[3,72,1],[4,74,2],[6,72,2]],
+  [[0,69,2],[2,65,2],[4,67,2],[6,69,2]],
+  [[0,71,2],[2,74,2],[4,72,2],[6,71,1],[7,67,1]],
+  [[0,64,2],[2,62,2],[4,60,4]]
+ ];
+ const roomierAnswer=[[0,69,2],[2,67,1],[3,65,1],[4,64,3]];
+ // C  G/B  Am  Fmaj7  C/E  Dm7  G7sus/G  C
+ const chords=[[48,55,64],[47,55,62],[45,52,60],[41,53,60],[40,55,60],[50,57,65],[43,55,62],[48,55,64]];
+ function pos(step){const n=((step%songSteps)+songSteps)%songSteps;return [Math.floor(n/8),n%8]}
+ function cuePitch(step){return chords[pos(step)[0]][2]}
+ function finale(order,step,cycle,seed){return combo(order)&&pos(step)[0]>=6&&(cycle+seed)%2===0}
+ function notes(order,step,cycle=Math.floor(step/songSteps),seed=0){
+  if(!order.length)return [];
+  const [bar,beat]=pos(step), leader=bar%2===0||order.length===1?0:1, lead=order[leader];
+  const lines=bar===3&&(cycle+seed)%2===1?roomierAnswer:tune[bar];
+  const n=lines.find(x=>x[0]===beat), chord=chords[bar], result=[];
+  if(n)result.push({instrument:lead,note:n[1],hold:n[2],strength:beat===0?1:.86,role:'lead'});
+  if(order[1]&&(beat===0||beat===4)){
+   const reply=order[1-leader];
+   result.push({instrument:reply,note:chord[beat===0?1:2]-12,hold:beat===0?2:1.25,strength:.27,role:'support'});
+  }
+  if(order[2]&&(beat===0||(beat===4&&bar!==7)))
+   result.push({instrument:order[2],note:chord[beat===0?0:1],hold:2.7,strength:.39,role:'bass'});
+  if(order[3]&&bar!==7&&((beat===2||beat===6)||(bar>3&&beat===4&&(cycle+seed)%2===1)))
+   result.push({instrument:order[3],note:chord[2],hold:.45,strength:.24,role:'pulse'});
+  return result;
+ }
+ return {instruments,clean,combo,notes,cuePitch,songSteps,finale};
+})();
+
+
+</script><script>
+/* games/rain-music.js */
+'use strict';
+// Schedule independent sounds on a continuous clock; changing the arrangement never resets it.
+const rainMusic=(()=>{
+ const eighth=.287, timeToMidi=n=>440*2**((n-69)/12);
+ const colors={glass:[[1,1,.30],[2,.2,.22],[3,.07,.09]],wood:[[.5,.8,.12],[1.5,.23,.055]],bell:[[1,.8,.39],[2.32,.32,.20],[4.1,.1,.075]],metal:[[.76,.6,.21],[1.95,.32,.13],[3.6,.22,.08]],cup:[[1,.76,.22],[2.75,.20,.13]],drum:[[.25,.8,.18],[.52,.30,.105]],chimes:[[2,.67,.41],[2.99,.22,.24]],block:[[1,.85,.19],[3.98,.19,.08]]};
+ let current=null, seq=0, cachedRain=null, volume=1, duck=1;
+ const kind=Object.fromEntries(rainScore.instruments.map(v=>[v.id,v.type]));
+ function tone(run,event,when){
+  const {c,instruments,sounds}=run;
+  // Pitched phrases retain their tune even when led by a drum or metal basin.
+  const isLead=event.role==='lead';
+  const profile=kind[event.instrument];
+  const partials=isLead&&['drum','metal','wood','block'].includes(profile)
+   ? (profile==='drum'?[[1,.78,.30],[2,.10,.11]]:profile==='metal'?[[1,.88,.36],[2,.15,.18],[2.75,.04,.10]]:profile==='wood'?[[1,1,.32],[2,.14,.13],[3,.04,.07]]:[[1,.93,.34],[2.01,.12,.13],[4,.035,.06]])
+   :colors[profile];
+  for(const [ratio,amp,decay] of partials||[]){
+   const hold=event.hold||1;
+   const duration=isLead?Math.max(decay,hold*eighth*.91):Math.min(decay,hold*eighth+.08);
+   const osc=c.createOscillator(), volume=c.createGain();
+   osc.type='sine';osc.frequency.setValueAtTime(timeToMidi(event.note)*ratio,when);
+   if(event.instrument==='drum'&&!isLead)osc.frequency.exponentialRampToValueAtTime(timeToMidi(event.note)*ratio*.64,when+.14);
+   volume.gain.setValueAtTime(.0001,when);
+   const peak=Math.max(.0002,amp*event.strength*(isLead?.105:.098));
+   volume.gain.exponentialRampToValueAtTime(peak,when+.018);
+   if(duration>.16)volume.gain.exponentialRampToValueAtTime(Math.max(.00013,peak*(ratio===1?.42:.16)),when+duration*.66);
+   volume.gain.exponentialRampToValueAtTime(.0001,when+duration);
+   osc.connect(volume);volume.connect(instruments);
+   sounds.add(osc);osc.onended=()=>{sounds.delete(osc);osc.disconnect();volume.disconnect()};
+   osc.start(when);osc.stop(when+duration+.03);
+  }
+ }
+ function ambience(run){
+  const {c,bus}=run;
+  if(!cachedRain||cachedRain.c!==c){
+   const b=c.createBuffer(1,Math.floor(2*c.sampleRate),c.sampleRate), v=b.getChannelData(0);
+   let s=17,p=0;for(let i=0;i<v.length;i++){s=(1664525*s+1013904223)>>>0;p=.68*p+.32*(s/4294967296*2-1);v[i]=p}
+   cachedRain={c,b};
+  }
+  const src=c.createBufferSource(), filter=c.createBiquadFilter(), level=c.createGain();
+  src.buffer=cachedRain.b;src.loop=true;filter.type='lowpass';filter.frequency.value=1700;level.gain.value=.018;
+  src.connect(filter);filter.connect(level);level.connect(bus);src.start();run.rain=src;
+ }
+ function stop(){
+  const a=current;current=null;
+  if(!a)return;clearInterval(a.timer);for(const id of a.ui)clearTimeout(id);
+  try{const t=a.c.currentTime;a.bus.gain.cancelScheduledValues(t);a.bus.gain.setTargetAtTime(.0001,t,.018)}catch{}
+  for(const osc of a.sounds){try{osc.stop()}catch{}}try{a.rain?.stop()}catch{};setTimeout(()=>{try{a.bus.disconnect()}catch{}},60)
+ }
+ function running(){return Boolean(current)}
+ function play(c,getOrder,{once=false,seed=0,onStep=()=>{},onDone=()=>{}}={}){
+  if(!c)return false;
+  stop();const bus=c.createGain();bus.gain.value=.83;bus.connect(c.destination);
+  const instruments=c.createGain();instruments.gain.value=2.8*volume*duck;
+  if(typeof c.createDynamicsCompressor==='function'){const limiter=c.createDynamicsCompressor();limiter.threshold.value=-10;limiter.knee.value=12;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.18;instruments.connect(limiter);limiter.connect(bus)}else instruments.connect(bus);
+  const a={c,bus,instruments,step:0,when:c.currentTime+.04,ui:new Set(),sounds:new Set(),rain:null,seq:++seq,pending:[]};
+  current=a;ambience(a);
+  function later(fn,time){const id=setTimeout(()=>{a.ui.delete(id);if(current===a)fn()},Math.max(0,1000*(time-c.currentTime)));a.ui.add(id)}
+  function pump(){
+   if(current!==a||c.state!=='running')return;
+   if(a.when<c.currentTime-.035){const n=Math.max(1,Math.ceil((c.currentTime-a.when)/eighth));a.step+=n;a.when+=n*eighth}
+   while(a.when<c.currentTime+.09){
+    const step=a.step, at=a.when;
+    if(once&&step>=rainScore.songSteps){clearInterval(a.timer);later(()=>{stop();onDone()},at);return}
+    const order=getOrder();const cycle=Math.floor(step/rainScore.songSteps);
+    const n=rainScore.notes(order,step,cycle,seed);
+    if(step%2===0&&a.pending.length){
+     for(const id of [...new Set(a.pending)])if(order.includes(id)&&!n.some(e=>e.instrument===id))n.push({instrument:id,note:rainScore.cuePitch(step),strength:.29,hold:.6,role:'cue'});
+     a.pending.length=0;
+    }
+    for(const event of n)tone(a,event,at);
+    later(()=>onStep(n.map(event=>event.instrument),rainScore.finale(order,step,cycle,seed),step),at);
+    a.step++;a.when+=eighth;
+   }
+  }
+  a.timer=setInterval(pump,25);pump();return true;
+ }
+ function cue(id){if(current)current.pending.push(id)}
+ function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
+ function setDucking(on){duck=on ? .22 : 1;if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
+ const signatures={bell:[[79,0,1],[76,2,2],[79,4,2]],drum:[[45,0,.7],[45,2,.7],[48,3,1]],block:[[60,0,.8],[64,1,.8],[67,3,1.2]],bottle:[[67,0,1],[71,2,1],[74,4,1]],wood:[[60,0,1],[62,2,1],[64,4,1]]};
+ let previews=new Set();
+ function stopPreview(){for(const run of previews){for(const osc of run.sounds)try{osc.stop()}catch{};try{run.instruments.disconnect()}catch{}}previews.clear()}
+ function preview(c,id,onDone=()=>{}){if(!c||!kind[id])return false;stopPreview();const instruments=c.createGain();instruments.gain.value=1.95*volume;instruments.connect(c.destination);const run={c,instruments,sounds:new Set()};previews.add(run);const when=c.currentTime+.035;
+ const phrase=signatures[id]||[[60,0,1],[64,2,1],[67,4,1]];
+ phrase.forEach(([n,beat,hold])=>tone(run,{instrument:id,note:n,strength:.8,hold,role:'cue'},when+beat*.205));
+ setTimeout(()=>{if(previews.delete(run)){try{instruments.disconnect()}catch{};onDone()}},1450);return true}
+ return {play,stop,running,cue,setVolume,setDucking,preview,stopPreview};
+})();
+
+
+</script><script>
+/* games/rain-band.js */
+'use strict';
+const rainBand=(()=>{
+ const all=rainScore.instruments, get=id=>all.find(i=>i.id===id);
+ let draft=[], saved=[], seed=0, savedSeed=0,nodes;
+ const randomSeed=()=>Math.floor(Math.random()*20);
+ function chosen(){return draft.slice()}
+ function selection(){return {soundSet:saved.slice(),bandSeed:savedSeed}}
+ function select(order,initialSeed){saved=rainScore.clean(order);savedSeed=Number.isInteger(initialSeed)?initialSeed:0;draft=[];seed=randomSeed()}
+ function lockIn(){saved=draft.slice();savedSeed=seed}
+ function names(order){return order.map(id=>get(id)?.label).filter(Boolean)}
+ function markup(){return '<div class="grid band-palette" aria-label="八件乐器">'+all.map((i,n)=>'<button class="tool pictogram" aria-label="'+i.label+'" id="instrument'+n+'" type="button" data-track="'+i.id+'" aria-pressed="'+draft.includes(i.id)+'">'+playIcons.picture(i.icon)+'</button>').join('')+'</div>'}
+ function stage(){return '<div class="band-stage" aria-label="演奏顺序">'+Array.from({length:4},(_,i)=>{
+  const id=draft[i],ins=get(id);
+  return '<div class="band-slot'+(ins?' filled':'')+'" data-slot="'+i+'" data-performer="'+(id||'')+'" aria-label="第'+(i+1)+'个位置'+(ins?'：'+ins.label:'，空')+'"><div class="slot-dots" aria-hidden="true">'+('<i></i>'.repeat(i+1))+'</div>'+(ins?playIcons.picture(ins.icon):'<div class="slot-empty" aria-hidden="true"></div>')+'</div>';
+ }).join('')+'</div>'}
+ function refresh(){
+  if(!nodes)return;
+  const lineup=nodes.lineup;if(lineup){lineup.innerHTML=stage();lineup.classList.remove('full')}
+  for(const p of nodes.root?.querySelectorAll('[data-track]')||[])p.setAttribute('aria-pressed',String(draft.includes(p.dataset.track)));
+  if(nodes.back){nodes.back.disabled=!draft.length;nodes.back.setAttribute('aria-disabled',String(nodes.back.disabled));}
+  nodes.notice.textContent=draft.length?'正在排队：'+names(draft).join('、'):'只有雨声。点一件乐器加入。';
+ }
+ function mount(refs){nodes=refs;refresh()}
+ function start(){
+  if(!nodes)return;
+  const c=audioEngine.musicContext();
+  if(!c){nodes.notice.textContent='声音没有启动，再点一下音符。';return}
+  if(rainMusic.running())return;
+  rainMusic.play(c,()=>draft,{seed,onStep:(hits,combo,step)=>{
+   if(!nodes)return;
+   for(const slot of nodes.lineup?.querySelectorAll('[data-performer]')||[])slot.classList.toggle('playing',hits.includes(slot.dataset.performer));
+   nodes.art.classList.toggle('combo',combo);worldActors.beat(nodes.art,step||0,hits);
+  }});
+ }
+ function press(button){
+  if(button.id==='startBand'){start();return true}
+  if(button.id==='resetBand'){draft=[];seed=randomSeed();refresh();nodes?.art.classList.remove('combo');start();return true}
+  const id=button.dataset.track;if(!get(id))return false;
+  if(draft.includes(id))draft=draft.filter(v=>v!==id);
+  else if(draft.length<4){draft=[...draft,id];if(rainMusic.running())rainMusic.cue(id);}
+  else{nodes?.lineup?.classList.add('full');nodes.notice.textContent='四个位置都坐满了，先点掉一件。';return true}
+  refresh();start();return true;
+ }
+ function replay(onDone,onError,art){
+  const c=audioEngine.musicContext();if(!c||!saved.length){onError();return false}
+  return rainMusic.play(c,()=>saved,{once:true,seed:savedSeed,onDone:()=>{worldActors.stop(art);onDone()},onStep:(hits,combo,step)=>worldActors.beat(art,step||0,hits)});
+ }
+ function pause(){rainMusic.stop();worldActors.stop(nodes?.art||document.getElementById('art'))}
+ function leave(){pause();nodes=null}
+ return {mount,select,selection,lockIn,chosen,markup,stage,press,leave,replay,pause,names};
+})();
+
+
+</script><script>
+/* games/music-puzzle.js */
+'use strict';
+// The same signature is heard from an animal and its instrument. Preview never consumes a guess.
+const musicPuzzle=(()=>{
+ const targets={rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'};
+ const names={rabbit:'小兔',tiger:'小虎',monkey:'小猴',dog:'小狗'};
+ const icons=['bottle','bell','drum','block'];
+ let matches={},selected=null,candidate=null,attempts=0,assist=null,nodes=null;
+ const correct=(animal,id)=>targets[animal]===id;
+ const complete=(m)=>Object.entries(targets).every(([a,id])=>m[a]===id);
+ function reset(initial={}){matches={};for(const [a,id] of Object.entries(initial||{}))if(correct(a,id))matches[a]=id;selected=null;candidate=null;attempts=0;assist=null;nodes=null}
+ function chosen(){return Object.values(matches)}
+ function markup(){return '<div class="grid puzzle-palette" aria-label="试听乐器">'+icons.map(id=>{const it=rainScore.instruments.find(x=>x.id===id);return '<button type="button" class="tool pictogram" data-match="'+id+'" aria-label="'+it.label+'，试听" aria-pressed="false" '+(chosen().includes(id)?'disabled':'')+'>'+playIcons.picture(it.icon)+'</button>'}).join('')+'</div><div class="puzzle-confirm-row"><button class="pictogram replay-clue" id="replayClue" aria-label="重听线索" disabled><svg class="play-icon" viewBox="0 0 64 42"><path d="M33 5a16 16 0 1 1-15 22" fill="none" stroke="#537c73" stroke-width="5" stroke-linecap="round"/><path d="M13 10v15h16Z" fill="#7ba69a"/><path d="M37 14v12" stroke="#65867b" stroke-width="4" stroke-linecap="round"/></svg></button><button class="pictogram confirm-match" id="confirmMatch" aria-label="送给伙伴" disabled><svg class="play-icon" viewBox="0 0 64 42"><circle cx="32" cy="21" r="18" fill="#72b397"/><path d="M22 22l7 7 14-17" fill="none" stroke="#fffce9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="puzzle-progress" aria-label="找到的乐器">'+Array.from({length:4},(_,i)=>'<i class="'+(i<chosen().length?'found':'')+'"></i>').join('')+'</div>'}
+ function refresh(){if(!nodes)return;const root=nodes.root;for(const el of root.querySelectorAll?.('[data-character]')||[]){const a=el.getAttribute('data-character');el.classList.toggle('seeking',a===selected&&!matches[a]);el.classList.toggle('matched',!!matches[a]);const slot=el.querySelector?.('.match-medallion');if(slot){const id=matches[a]||(a===selected?candidate:null);const item=rainScore.instruments.find(x=>x.id===id);slot.innerHTML=item?'<svg class="'+(matches[a]?'held-instrument':'trial-instrument')+'" x="-23" y="-2" width="46" height="35" viewBox="0 0 64 42">'+playIcons.picture(item.icon).replace(/<svg[^>]*>|<\/svg>/g,'')+'</svg>'+(matches[a]?'<ellipse cx="-23" cy="14" rx="6" ry="8" fill="#eee0bc" stroke="#536960" stroke-width="2"/><ellipse cx="23" cy="14" rx="6" ry="8" fill="#eee0bc" stroke="#536960" stroke-width="2"/>':''):''}}
+  for(const b of root.querySelectorAll?.('[data-match]')||[]){b.disabled=chosen().includes(b.dataset.match);b.classList.toggle('hinted',assist===b.dataset.match);b.setAttribute('aria-pressed',String(candidate===b.dataset.match))}
+  const confirm=root.querySelector?.('#confirmMatch'),replay=root.querySelector?.('#replayClue');if(confirm)confirm.disabled=!selected||!candidate;if(replay)replay.disabled=!selected;
+  root.querySelectorAll?.('.puzzle-progress i')?.forEach((x,i)=>x.classList.toggle('found',i<chosen().length));
+  nodes.notice.textContent=complete(matches)?'四个伙伴都拿到乐器啦！':candidate?'试听过了？点绿色勾送给伙伴。':selected?'帮'+names[selected]+'找出一样的声音。':'点一个小动物，听听它的线索。';
+ }
+ function mount(refs){nodes=refs;refresh()}
+ function choose(a){if(!targets[a])return null;if(selected!==a){attempts=0;assist=null}selected=matches[a]?null:a;candidate=null;refresh();return {kind:matches[a]?'solved':'clue',animal:a,id:targets[a]}}
+ function clue(){return selected?{animal:selected,id:targets[selected]}:null}
+ function preview(id){if(!icons.includes(id)||chosen().includes(id))return {kind:'unavailable'};if(!selected)return {kind:'need-animal'};candidate=id;refresh();return {kind:'preview',animal:selected,id}}
+ function confirm(){if(!selected)return {kind:'need-animal'};if(!candidate)return {kind:'need-instrument'};const a=selected,id=candidate;if(!correct(a,id)){attempts++;candidate=null;if(attempts>=2)assist=targets[a];refresh();return {kind:'retry',animal:a,id,hint:assist}}matches[a]=id;selected=null;candidate=null;attempts=0;assist=null;refresh();return {kind:complete(matches)?'complete':'correct',animal:a,id}}
+ return {targets,names,reset,chosen,markup,mount,choose,clue,preview,confirm,correct,complete};
+})();
+
+</script><script>
+/* feedback.js */
+'use strict';
+const playFeedback=(()=>{
+ const patterns={board:[[72,0,.10,.065]],retry:[[62,0,.15,.035],[65,.13,.17,.035]],solved:[[60,0,.22,.11],[64,.13,.24,.09],[67,.26,.35,.085],[72,.42,.45,.09]],match:[[67,0,.14,.06],[72,.12,.25,.07]],reward:[[60,0,.18,.09],[64,.12,.18,.08],[67,.24,.22,.08],[72,.36,.5,.1]]};
+ function play(context,type,level=1){if(!context||!patterns[type])return;for(const [n,start,duration,amp] of patterns[type]){const osc=context.createOscillator(),g=context.createGain(),t=context.currentTime+.02+start;osc.type='sine';osc.frequency.value=440*Math.pow(2,(n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp*level),t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(g);g.connect(context.destination);osc.start(t);osc.stop(t+duration+.01);osc.onended=()=>{osc.disconnect();g.disconnect()}}}
+ return {play};
+})();
+
+</script><script>
+/* app.js */
+'use strict';
+const $=id=>document.getElementById(id),stage=$('stage');
+let place='home',storyRoute=true,travel=storyProgress.get().bridge,bgmOn=playSettings.get().music,audioStarted=false,pageTimer=null,activeCharacter=null,playAfterNarration=false,rewardFresh=false,candidatePrompt=false;
+function measureViewport(){const vv=window.visualViewport,h=Math.min(window.innerHeight,vv?.height||Infinity);if(Number.isFinite(h))document.documentElement.style.setProperty('--play-height',Math.floor(h)+'px')}
+window.visualViewport?.addEventListener('resize',measureViewport);window.addEventListener('resize',measureViewport);measureViewport();
+const canOrient=window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 680px)');
+function fit(){const turn=canOrient.matches;$('turn').hidden=!turn;$('book').hidden=turn;if(turn){rainBand.pause();stopVoice();audioEngine.background('band')}else if(audioStarted)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)}
+canOrient.addEventListener?.('change',fit);window.addEventListener('resize',fit);
+const button=([id,label,cls=''])=>'<button type="button" id="'+id+'" class="'+cls+' pictogram" aria-label="'+label+'">'+playIcons.picture(playIcons.action[id])+'</button>';
+function unlock(){if(!audioStarted){audioStarted=audioEngine.ready();audioEngine.background(place)}}
+function stopVoice(){audioEngine.stopSpeech();rainMusic.stopPreview?.();rainMusic.setDucking?.(false);if(activeCharacter){worldActors.voiceEnd($('art'),activeCharacter);activeCharacter=null}$('audioStatus').textContent=''}
+function say(cue,after,kind){
+ stopVoice();if(kind){activeCharacter=kind;worldActors.react($('art'),kind)}
+ rainMusic.setDucking?.(true);
+ audioEngine.speak(cue.asset,cue.text,msg=>{
+  $('audioStatus').textContent=(cue.name?cue.name+'：':'')+msg;
+  if(msg!=='正在读故事'){
+   if(kind)worldActors.voiceEnd($('art'),kind);activeCharacter=null;rainMusic.setDucking?.(false);after?.();
+  }
+ },kind||cue.fixed?{voice:'a'}:{});
+}
+function speech(after){const cue=place==='end'&&!princessWardrobe.get().unlocked.includes('mint')?{asset:'guide-end-v040',text:'音乐会开始啦！听听小姑娘和伙伴们的合奏吧！'}:narrationGuide.forPage(place);say(cue,after)}
+function preview(id,after){rainMusic.setDucking?.(true);audioEngine.background('band');const done=()=>{rainMusic.setDucking?.(false);if(place==='puzzle'&&!rainMusic.running())audioEngine.background('puzzle');after?.()};const ok=rainMusic.preview?.(audioEngine.musicContext(),id,done);if(!ok)done()}
+function fx(kind){playFeedback.play(audioEngine.musicContext(),kind,playSettings.get().band/100)}
+function bridgeFeedback(kind){fx(kind);if(kind==='retry')say({asset:'character-bridge-retry-v050',text:'小车还过不去。看看河上亮起来的缺口，再试一试！',fixed:true});if(kind==='solved')say({asset:'character-bridge-good-v050',text:'搭好了！我们坐车出发吧！',fixed:true});}
+function puzzleJam(){audioEngine.background('band');if(!rainMusic.running())rainMusic.play(audioEngine.musicContext(),()=>musicPuzzle.chosen(),{seed:0,onStep:(hits,combo,step)=>{if(place==='puzzle')worldActors.beat($('art'),step||0,hits)}})}
+function clueAgain(){const clue=musicPuzzle.clue();if(clue)say(worldActors.cue(clue.animal,place),()=>{if(place==='puzzle')preview(clue.id)},clue.animal)}
+
+function characterSpeech(kind){
+ if(place==='puzzle'&&kind!=='hero'){
+  const pick=musicPuzzle.choose(kind);if(!pick)return;
+  const cue=worldActors.cue(kind,place);say(cue,()=>{if(place==='puzzle')preview(pick.id)},kind);return;
+ }
+ const cue=worldActors.cue(kind,place);if(cue)say(cue,null,kind)
+}
+function playCelebration(){
+ stopVoice();audioEngine.background('band');
+ if(rainBand.replay(()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='谢幕啦！还可以自己编一首新曲。'},()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='声音没播出来，再点一次试试。'},$('art')))$('notice').textContent='你的庆典曲正在响。';
+}
+function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed)}
+function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
+function finishPuzzle(){
+ const route=storyRoute,order=musicPuzzle.chosen();
+ if(route){rewardFresh=princessWardrobe.reward('mint');applySettings()}
+ rainBand.select(order,0);playAfterNarration=true;
+ go('end',route);
+}
+function go(to,route=storyRoute){
+ if(!chapterOne.pages[to])return;
+ clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();stopVoice();
+ place=to;storyRoute=route;audioEngine.background(to);
+ if(to==='puzzle'){candidatePrompt=false;musicPuzzle.reset(route?storyProgress.get().matches:{})}
+ if(route&&to==='bridge')storyProgress.advance('bridge');
+ const v=chapterOne.view(to,route,travel,rainBand.names(rainBand.selection().soundSet)),p=v.page;
+ $('crumb').textContent=to==='home'?'第一章 · 雨天庆典':p.k;
+ const module=to==='bridge'?bridgeGame.markup():to==='puzzle'?musicPuzzle.markup():to==='band'?rainBand.markup():'';
+ const gameButtons=to==='band'?v.buttons:[];
+ const navButtons=to==='bridge'||to==='end'?v.buttons:[];
+ stage.className='view-'+to;
+ stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='end'&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
+ if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
+ if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
+ if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
+ stage.focus({preventScroll:true});
+ if(audioStarted&&to!=='home'){
+  if(to==='arrival'){pageTimer=setTimeout(()=>arrivalNext(route),12500);speech(()=>arrivalNext(route))}
+  else if(to==='end'&&playAfterNarration){playAfterNarration=false;pageTimer=setTimeout(()=>{if(place==='end')playCelebration()},14000);const done=()=>{if(place==='end'){clearTimeout(pageTimer);playCelebration()}};if(rewardFresh){fx('reward');say({asset:'character-reward-v050',text:'恭喜你！这是送给你的新公主裙。点开礼物盒就能试穿啦！',fixed:true},done)}else speech(done)}
+  else speech();
+ }
+}
+function solveBridge(bits){travel=bits;if(storyRoute)storyProgress.bridge(bits);go('arrival',storyRoute)}
+function audition(id){
+ const result=musicPuzzle.preview(id);
+ if(result.kind==='need-animal'){say({asset:'character-match-need-v050',text:'先找一个小伙伴，听听它的声音吧。',fixed:true});return}
+ if(result.kind!=='preview')return;
+ stopVoice();preview(id,()=>{if(place==='puzzle'&&!candidatePrompt){candidatePrompt=true;say({asset:'character-match-preview-v050',text:'听听这个声音，选好了就点绿色的勾。',fixed:true})}});
+}
+function handleMatch(){
+ const result=musicPuzzle.confirm();
+ if(result.kind==='need-animal'){characterSpeech('hero');return}
+ if(result.kind==='need-instrument')return;
+ if(result.kind==='retry'){
+  fx('retry');const cue=result.hint?{asset:'character-hint-v050',text:'这个声音不太一样。没关系，试试正在发光的乐器。',fixed:true}:{asset:'character-match-retry',text:'再听听我的声音，换一个试试吧。',fixed:true};
+  say(cue,()=>{if(place==='puzzle')preview(musicPuzzle.targets[result.animal])},result.animal);return;
+ }
+ if(storyRoute)storyProgress.match(result.animal,result.id);
+ fx('match');puzzleJam();
+ if(result.kind==='complete'){say({asset:'character-match-good',text:'找到了，谢谢你！',fixed:true},()=>{if(place==='puzzle')finishPuzzle()},result.animal);pageTimer=setTimeout(()=>{if(place==='puzzle')finishPuzzle()},2300);return}
+ say({asset:'character-match-good',text:'找到了，谢谢你！',fixed:true},null,result.animal);
+}
+function showWardrobe(){applySettings();$('childWardrobeDialog').showModal?.()}
+function handleAction(b){
+ unlock();
+ if(b.id==='settings'){applySettings();$('settingsDialog').showModal?.();return}
+ if(b.dataset.character){characterSpeech(b.dataset.character);return}
+ if(b.id==='wardrobe'){showWardrobe();return}
+ if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
+ if(b.id==='begin'){rewardFresh=false;restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true);return}
+ if(b.id==='gameBridge'){bridgeGame.reset();go('bridge',storyRoute);bridgeGame.press({id:'test',dataset:{}},solveBridge);return}
+ if(place==='bridge'&&(b.dataset.board||b.id==='test')){stopVoice();audioEngine.background(place);if(bridgeGame.press(b,solveBridge,bridgeFeedback))return}
+ if(place==='puzzle'&&b.dataset.match){audition(b.dataset.match);return}
+ if(place==='puzzle'&&b.id==='confirmMatch'){handleMatch();return}
+ if(place==='puzzle'&&b.id==='replayClue'){clueAgain();return}
+ if(place==='band'&&(b.dataset.track||b.id==='startBand'||b.id==='resetBand')){stopVoice();if(rainBand.press(b))return}
+ if(b.id==='home'||b.id==='againHome'){rewardFresh=false;go('home',true);return}
+ if(b.id==='back'){go(storyRoute?'intro':'home',storyRoute);return}
+ if(b.id==='againBand'){rewardFresh=false;rainBand.select(rainBand.selection().soundSet,rainBand.selection().bandSeed);go('band',false);return}
+ if(b.id==='returnSong'&&rainBand.chosen().length){rainBand.lockIn();playAfterNarration=true;go('end',false);return}
+ if(b.id==='playSong'){clearTimeout(pageTimer);playCelebration()}
+}
+$('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data-world-action],[data-character]');if(!el)return;if(el.dataset?.worldAction)handleAction({id:el.dataset.worldAction,dataset:el.dataset,setAttribute:(...args)=>el.setAttribute(...args)});else handleAction(el)});
+$('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('childWardrobeDialog').open&&!$('restartDialog').open&&place!=='home'){e.preventDefault();go('home',true)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
+function applySettings(){const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选');$('wardrobe').innerHTML=princessWardrobe.wardrobeMarkup();$('childWardrobe').innerHTML=princessWardrobe.wardrobeMarkup()}
+function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
+$('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='restartMain'){$('restartDialog').showModal?.();return}
+ if(b.id==='settingsClose'){$('settingsDialog').close();return}
+ if(b.id==='install'){$('installDialog').showModal?.();return}
+ if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
+ if(b.id==='narrator'){stopVoice();audioEngine.changeVoice();applySettings();return}
+ if(b.dataset.outfit){if(princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings()}return}
+ if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'){
+  $('settingsDialog').close();unlock();
+  if(b.id==='resumeMain'){restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true)}
+  else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
+  else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
+  else{rainBand.select([],0);go('band',false)}
+ }
+});
+$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;unlock();go('intro',true)}});
+$('childWardrobeDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='childWardrobeClose'){$('childWardrobeDialog').close();return}if(b.dataset.outfit&&princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings();fx('match')}});
+$('settingsDialog').addEventListener('input',ev=>{if(ev.target.id==='bgVolume')playSettings.patch({bg:Number(ev.target.value)});else if(ev.target.id==='bandVolume')playSettings.patch({band:Number(ev.target.value)});else return;applySettings()});
+if(storyProgress.get().stage==='end')princessWardrobe.reward('mint');
+applySettings();fit();go('home');
+
+</script><script>window.addEventListener("load",()=>{if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});},{once:true});</script></body></html>

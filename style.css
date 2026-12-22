@@ -222,3 +222,7 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 @media(min-height:476px) and (min-width:800px){.spread{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.view-puzzle .grid .pictogram{min-height:clamp(75px,11vh,116px)}.view-puzzle .grid .play-icon{height:clamp(60px,9vh,94px)}}
 @media(orientation:landscape) and (max-height:475px){.puzzle-confirm-row .pictogram{min-height:42px;padding:0}.puzzle-confirm-row .play-icon{height:34px}.puzzle-progress{padding:2px}.puzzle-progress i{height:12px;width:12px}.child-wardrobe .wardrobe-choice svg{height:100px}.reward-toast{padding:4px;font-size:.75rem}.view-puzzle .panel{gap:3px}.view-puzzle .game-tools{gap:4px}}
 @media(prefers-reduced-motion:reduce){.world-character .character-body,.start-object .world-object,.start-glow,.start-arrow,.bridge-gap,.confirm-match,.puzzle-palette .hinted,.gift-glimmer{animation:none!important}}
+
+.restart-main{width:100%;color:#86614d;border-color:#c9af8b;background:#fbecce}
+#restartDialog{width:min(90vw,420px);max-height:calc(var(--play-height,100dvh) - 16px);overflow:auto;background:var(--paper);border:1px solid #a48b74;border-radius:14px;padding:16px;color:var(--ink)}
+#restartDialog::backdrop{background:#263a3cc7}.restart-actions{display:flex;justify-content:flex-end;gap:8px}#restartDialog h2{margin:0;font-size:1.25rem}#restartDialog p{line-height:1.5}

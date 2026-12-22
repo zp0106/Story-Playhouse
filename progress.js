@@ -10,5 +10,6 @@ const storyProgress=(()=>{
  function advance(stage){if(stages.includes(stage)&&stages.indexOf(stage)>stages.indexOf(v.stage)){v.stage=stage;save()}return get()}
  function bridge(mask){v.bridge=mask&15;advance('puzzle');save();return get()}
  function match(animal,id){if(targets[animal]!==id||v.matches[animal])return false;v.matches[animal]=id;v.soundSet=Object.values(v.matches);if(v.soundSet.length===4)v.stage='end';save();return true}
- return {get,advance,bridge,match};
+ function reset(){v={stage:'intro',bridge:0,matches:{},soundSet:[],bandSeed:0};save();return get()}
+ return {get,advance,bridge,match,reset};
 })();

@@ -17,7 +17,7 @@ const rainBand=(()=>{
   if(!nodes)return;
   const lineup=nodes.lineup;if(lineup){lineup.innerHTML=stage();lineup.classList.remove('full')}
   for(const p of nodes.root?.querySelectorAll('[data-track]')||[])p.setAttribute('aria-pressed',String(draft.includes(p.dataset.track)));
-  if(nodes.back){nodes.back.disabled=nodes.storyRoute&&!draft.length;nodes.back.setAttribute('aria-disabled',String(nodes.back.disabled));}
+  if(nodes.back){nodes.back.disabled=!draft.length;nodes.back.setAttribute('aria-disabled',String(nodes.back.disabled));}
   nodes.notice.textContent=draft.length?'正在排队：'+names(draft).join('、'):'只有雨声。点一件乐器加入。';
  }
  function mount(refs){nodes=refs;refresh()}

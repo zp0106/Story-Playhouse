@@ -172,3 +172,23 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 .view-arrival .character-rabbit{animation:welcome-hop 1.6s ease-in-out 3}
 @keyframes welcome-hop{25%,70%{transform:translateY(-12px)}45%,95%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.hero-cross{animation:none;transform:translateX(445px)}.view-arrival .character-rabbit{animation:none}}
+
+/* V0.4.0: character layers and gentle discovery feedback */
+.car-action[aria-disabled=true],.car-action.travelling{opacity:1!important}
+.car-action.roll .wheel-spokes,.car-action.roll-short .wheel-spokes{transform-box:fill-box;transform-origin:center;animation:wheel-roll .28s linear infinite}
+@keyframes wheel-roll{to{transform:rotate(360deg)}}
+.world-character.seeking .character-touch{fill:#ffe6a0;fill-opacity:.28;stroke:#f5d183;stroke-width:3;stroke-dasharray:6 4}
+.world-character.matched .character-touch{fill:#d9edd2;fill-opacity:.16;stroke:#b5d9a3;stroke-width:2}
+.puzzle-progress{display:flex;gap:10px;justify-content:center;padding:6px}
+.puzzle-progress i{height:16px;width:16px;border-radius:50%;background:#ded2bb;border:2px solid #a4977e}
+.puzzle-progress i.found{background:#7ab69a;border-color:#527a63}
+.puzzle-palette .pictogram:disabled{opacity:.38;filter:saturate(.45)}
+.wardrobe-grid,.level-select{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.wardrobe-choice{display:grid;justify-items:center;font-size:.85rem;gap:4px}
+.wardrobe-choice svg{width:56px;height:84px;pointer-events:none}
+.wardrobe-choice[aria-pressed=true]{background:#efce94;border:2px solid #a9865d}
+.wardrobe-choice:disabled{opacity:.5}
+#settingsDialog .section-label{font-weight:700;margin:12px 0 4px}
+.view-puzzle .puzzle-palette .pictogram{min-height:66px}
+.view-puzzle .puzzle-palette .play-icon{width:min(95%,116px);height:52px}
+@media(orientation:landscape) and (max-height:475px){.view-puzzle .puzzle-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.view-puzzle .puzzle-palette .pictogram{min-height:48px}.view-puzzle .puzzle-palette .play-icon{height:42px}.view-puzzle .copy{display:none}}

@@ -77,6 +77,7 @@ const rainMusic=(()=>{
  function cue(id){if(current)current.pending.push(id)}
  function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
  function setDucking(on){duck=on ? .22 : 1;if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
- return {play,stop,running,cue,setVolume,setDucking};
+ function preview(c,id){if(!c||!kind[id])return false;const instruments=c.createGain();instruments.gain.value=1.65*volume;instruments.connect(c.destination);const run={c,instruments,sounds:new Set()};const when=c.currentTime+.035;[0,4,7].forEach((n,i)=>tone(run,{instrument:id,note:60+n,strength:.7,hold:1,role:'cue'},when+i*.21));setTimeout(()=>{try{instruments.disconnect()}catch{}},1300);return true}
+ return {play,stop,running,cue,setVolume,setDucking,preview};
 })();
 

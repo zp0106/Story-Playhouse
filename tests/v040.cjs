@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+let store={};const storage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
+const ctx=vm.createContext({localStorage:storage});for(const p of ['progress.js','princess.js','games/music-puzzle.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx);const run=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
+assert.equal(run('storyProgress.get().stage'),'intro');
+run("storyProgress.advance('bridge')");run("storyProgress.bridge(1)");assert.equal(run('storyProgress.get().stage'),'puzzle');
+run("storyProgress.match('rabbit','bell')");assert.deepEqual(run('storyProgress.get().matches'),{rabbit:'bell'});assert.equal(run('storyProgress.get().stage'),'puzzle');
+assert.equal(run('princessWardrobe.get().outfit'),'rose');assert.equal(run("princessWardrobe.equip('mint')"),false);
+run("princessWardrobe.reward('mint')");assert.equal(run("princessWardrobe.equip('mint')"),true);assert.match(run('princessWardrobe.render(0,0,1)'),/data-layer="outfit"/);assert.match(run('princessWardrobe.render(0,0,1)'),/data-layer="legs"/);
+assert.deepEqual(run('musicPuzzle.targets'),{rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'});
+assert.equal(run("musicPuzzle.correct('rabbit','drum')"),false);assert.equal(run("musicPuzzle.correct('rabbit','bell')"),true);assert.equal(run('musicPuzzle.complete({rabbit:"bell",tiger:"drum",monkey:"block",dog:"bottle"})'),true);
+console.log('PASS: progress stages, puzzle matches, wardrobe lock/unlock and layer contract');

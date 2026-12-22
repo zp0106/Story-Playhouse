@@ -11,6 +11,7 @@ const bridgeGame=(()=>{
  function press(b,onSolved){
   if(b.dataset.board){
    if(travelling)return true;
+   clearTimeout(timer);timer=null;
    const bit=Number(b.dataset.board);mask^=bit;if(bit===1&&(mask&1))mask&=~12;
    if((bit===4||bit===8)&&(mask&bit))mask&=~1;
    for(const p of root.querySelectorAll('[data-board]'))p.setAttribute('aria-pressed',String(Boolean(mask&Number(p.dataset.board))));
@@ -18,8 +19,8 @@ const bridgeGame=(()=>{
   }
   if(b.id!=='test')return false;
   if(travelling)return true;
-  if(!crossing(mask)){draw('roll-short');notice.textContent='小车先停在这里，你可以继续搭。';return true}
-  travelling=true;draw('roll');notice.textContent='小车过桥啦！';if(test){test.disabled=true;test.setAttribute('aria-disabled','true')}
+  if(!crossing(mask)){clearTimeout(timer);draw('roll-short');notice.textContent='小车先停在这里，你可以继续搭。';timer=setTimeout(()=>{if(!travelling)draw()},850);return true}
+  travelling=true;draw('roll');notice.textContent='小车过桥啦！';if(test){test.disabled=true;test.setAttribute('aria-disabled','true');test.classList?.add('travelling')}
   timer=setTimeout(()=>{if(travelling)onSolved(mask)},window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:1850);return true;
  }
  return {mount,press,markup,leave,reset,crossing};

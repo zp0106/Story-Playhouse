@@ -1,0 +1,57 @@
+{
+  "princess": {
+    "text": "你好！我是小小探险家，一起帮小兔搭桥吧！",
+    "sid": 52,
+    "speed": 0.98
+  },
+  "princess-puzzle": {
+    "text": "先点一个小伙伴，听它想要什么，再选乐器。别着急，慢慢来。",
+    "sid": 52,
+    "speed": 0.97
+  },
+  "rabbit-wait-v040": {
+    "text": "你好呀，小姑娘！我在对岸等你，帮小车过河吧！",
+    "sid": 52,
+    "speed": 1.0
+  },
+  "rabbit-arrive-v040": {
+    "text": "欢迎你，小姑娘！谢谢你把乐器送过来。",
+    "sid": 52,
+    "speed": 1.0
+  },
+  "rabbit-clue": {
+    "text": "我想要那个叮叮响的小铃铛。你能帮我找到吗？",
+    "sid": 52,
+    "speed": 0.99
+  },
+  "tiger-clue": {
+    "text": "吼！我要咚咚响的小手鼓。",
+    "sid": 65,
+    "speed": 0.98
+  },
+  "monkey-clue": {
+    "text": "我要敲起来哒哒响的木琴！",
+    "sid": 52,
+    "speed": 1.02
+  },
+  "dog-clue": {
+    "text": "汪汪！我想要清脆的玻璃瓶。",
+    "sid": 65,
+    "speed": 1.0
+  },
+  "match-good": {
+    "text": "找到了，谢谢你！",
+    "sid": 52,
+    "speed": 1.03
+  },
+  "match-retry": {
+    "text": "再听听我的声音，换一个试试吧。",
+    "sid": 52,
+    "speed": 0.99
+  },
+  "princess-end": {
+    "text": "我们一起完成了音乐会！你想再编一首新曲子吗？",
+    "sid": 52,
+    "speed": 1.0
+  }
+}

@@ -1,31 +1,22 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const els=new Map(), element=id=>{if(!els.has(id))els.set(id,{id,innerHTML:'',textContent:'',dataset:{},classList:{remove(){},add(){},toggle(){}},setAttribute(k,v){this[k]=v},focus(){},querySelectorAll(){return []}});return els.get(id)};
-const listeners={};let timers=[];const plays=[],speeches=[];let saved;let playing=false,lastReplay;const rainMusic={cue(){},running:()=>playing,stop(){playing=false},play(c,order,o){playing=true;if(o.once)lastReplay=order();return true;}};
-const tracks=['瓶子','木盒','小铃','铁盆'];const media=[];class FakeAudio{constructor(){media.push(this);this.paused=true;this.currentTime=0}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}
-const audioEngine={ready:()=>true,background(){},stopSpeech(){},speak:(page,t)=>speeches.push(t),setPlaybackSession(){},voiceChoice:()=>'a',changeVoice:()=>'b',needsRetry:()=>false,setMusic(){},setVolume(){},musicContext:()=>({})};
-const ctx=vm.createContext({Audio:FakeAudio,rainMusic,document:{hidden:false,documentElement:{style:{setProperty(){}}},body:{append(){}},getElementById:id=>{const el=element(id);el.addEventListener=(k,f)=>{listeners[id==='settingsDialog'?'settings-'+k:k]=f};return el},addEventListener(k,f){listeners[k]=f}},window:{matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){}},localStorage:{getItem:()=>null,setItem:(k,s)=>{saved=JSON.parse(s)}},clearTimeout(){},clearInterval(){},setInterval(){return 1},setTimeout:fn=>timers.push(fn),audioEngine,console});
-const path=require('node:path');const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
-for(const p of ['audio.js','world.js','characters.js','art.js','settings.js','icons.js','book/guide.js','book/chapter-one.js','games/bridge.js','games/rain-score.js','games/rain-music.js','games/rain-band.js','app.js'])new vm.Script(read(p));
-for(const p of ['world.js','characters.js','art.js','settings.js','icons.js','book/guide.js','book/chapter-one.js','games/bridge.js','games/rain-score.js','games/rain-band.js','app.js'])vm.runInContext(read(p),ctx);
-function tap(id,dataset={}){listeners.click({target:{closest:()=>({...element(id),dataset})}})}
-const html=()=>element('stage').innerHTML;
-assert.match(html(),/翻翻游乐房/);
-tap('world-begin',{worldAction:'begin'});assert.match(speeches[0],/点小车图标/);tap('rabbit',{character:'rabbit'});assert.match(speeches.at(-1),/对岸等你/);tap('world-read',{worldAction:'read'});
-tap('world-gameBridge',{worldAction:'gameBridge'});
-for(const value of ['1','2','4','8'])assert.match(html(),new RegExp('data-board="'+value+'"[^>]*><svg'));
-assert.match(html(),/data-world-action="test"/);
-tap('left',{board:'4'});tap('test');assert.match(element('notice').textContent,/先停/);assert.equal(timers.length,0);
-tap('pier',{board:'2'});tap('right',{board:'8'});tap('test');timers.shift()();assert.match(html(),/小车过来了/);assert.equal(saved.mask,14);
-tap('againBridge');tap('long',{board:'1'});tap('test');timers.shift()();assert.equal(saved.mask,1);
-tap('world-gameBand',{worldAction:'gameBand'});
-assert.equal((html().match(/data-track="[^"]+"[^>]*><svg/g)||[]).length,8);
-assert.match(read('index.html'),/id="version"[^>]*>V0\.3\.0</);
-tap('wood',{track:'wood'});tap('bell',{track:'bell'});tap('bottle',{track:'bottle'});tap('world-returnSong',{worldAction:'returnSong'});
-assert.match(html(),/这首歌是你的/);assert.deepEqual(saved.soundSet,['wood','bell','bottle']);
-tap('world-playSong',{worldAction:'playSong'});assert.equal(element('notice').textContent,'你的庆典曲正在响。');assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['wood','bell','bottle']);
-tap('againBand');tap('resetBand');assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(rainBand.chosen())',ctx)),[]);assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(rainBand.selection().soundSet)',ctx)),['wood','bell','bottle']);
-tap('bell',{track:'bell'});tap('wood',{track:'wood'});assert.deepEqual(JSON.parse(vm.runInContext('JSON.stringify(rainBand.chosen())',ctx)),['bell','wood']);
-tap('home');tap('directBand');assert.match(html(),/你来指挥/);tap('read');assert.match(speeches.at(-1),/反过来点/);assert.match(speeches.at(-1),/小房子/);tap('world-returnSong',{worldAction:'returnSong'});assert.match(html(),/翻翻游乐房/);
-for(const id of ['intro','bridge','arrival','band','end']){vm.runInContext("go('"+id+"',true)",ctx);assert.match(html(),/读给我听/)}
-console.log('PASS: intro/read, incomplete bridge, both complete bridges, story returns, selected-mix replay, direct access, all narration controls');
-
+const els=new Map(),el=id=>{if(!els.has(id))els.set(id,{id,innerHTML:'',textContent:'',dataset:{},classList:{remove(){},add(){},toggle(){}},setAttribute(k,v){this[k]=v},focus(){},querySelectorAll(){return []},showModal(){this.open=true},close(){this.open=false}});return els.get(id)};
+let timers=new Map(),next=0,listeners={},speechDone=null,playing=false,lastReplay,speeches=[],stored={};
+const rainMusic={cue(){},preview(){},setDucking(){},setVolume(){},running:()=>playing,stop(){playing=false},play(c,order,o){playing=true;if(o.once)lastReplay=order();return true}};
+const audioEngine={ready:()=>true,background(){},stopSpeech(){speechDone=null},speak:(page,t,cb)=>{speeches.push([page,t]);speechDone=cb;cb('正在读故事')},voiceChoice:()=>'a',changeVoice:()=>'b',setMusic(){},setVolume(){},musicContext:()=>({})};
+const ctx=vm.createContext({rainMusic,document:{hidden:false,documentElement:{style:{setProperty(){}}},body:{append(){}},getElementById:id=>{const e=el(id);e.addEventListener=(k,f)=>{listeners[id+':'+k]=f};return e},addEventListener(k,f){listeners[k]=f}},window:{matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){}},localStorage:{getItem:k=>stored[k]||null,setItem:(k,s)=>{stored[k]=s}},clearTimeout:id=>timers.delete(id),setTimeout:fn=>{timers.set(++next,fn);return next},audioEngine,console});
+const paths=['progress.js','princess.js','world.js','characters.js','art.js','settings.js','icons.js','book/guide.js','book/chapter-one.js','games/bridge.js','games/rain-score.js','games/rain-band.js','games/music-puzzle.js','app.js'];for(const f of paths)vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+const tap=(id,dataset={})=>listeners['book:click']({target:{closest:()=>({...el(id),dataset})}}),settings=(id,dataset={})=>listeners['settingsDialog:click']({target:{closest:()=>({...el(id),dataset})}});
+const finish=()=>{const f=speechDone;speechDone=null;f?.('朗读结束')};
+const fire=()=>{const [id,f]=[...timers][0]||[];if(f){timers.delete(id);f()}};
+const html=()=>el('stage').innerHTML;const state=()=>JSON.parse(stored['playhouse-progress-v040']);const value=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
+tap('world-begin',{worldAction:'begin'});assert.match(html(),/桥不见了/);assert.match(html(),/小姑娘，点我说话/);tap('world-gameBridge',{worldAction:'gameBridge'});assert.match(html(),/让小车过河/);fire();
+tap('left',{board:'4'});tap('world-test',{worldAction:'test'});assert.match(el('notice').textContent,/先停/);fire();
+tap('pier',{board:'2'});tap('right',{board:'8'});tap('world-test',{worldAction:'test'});fire();assert.match(html(),/小姑娘到啦/);assert.equal(state().stage,'puzzle');assert.equal(state().bridge,14);finish();assert.match(html(),/帮伙伴找乐器/);
+assert.equal((html().match(/data-match=/g)||[]).length,4);tap('rabbit',{character:'rabbit'});assert.match(speeches.at(-1)[1],/铃铛/);tap('wrong',{match:'drum'});assert.equal(Object.keys(state().matches).length,0);
+for(const [animal,id] of Object.entries({rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'})){tap(animal,{character:animal});tap(id,{match:id});finish();}
+assert.equal(state().stage,'end');assert.match(html(),/音乐会开始啦/);finish();assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['bell','drum','block','bottle']);
+const before=JSON.stringify(state());settings('replayBridge');assert.match(html(),/让小车过河/);tap('long',{board:'1'});tap('world-test',{worldAction:'test'});fire();finish();assert.match(html(),/帮伙伴找乐器/);assert.equal(JSON.stringify(state()),before);
+settings('resumeMain');assert.match(html(),/音乐会开始啦/);settings('freeMusic');assert.match(html(),/你来指挥/);assert.equal((html().match(/data-track=/g)||[]).length,8);
+tap('wood',{track:'wood'});tap('bell',{track:'bell'});tap('world-returnSong',{worldAction:'returnSong'});finish();assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['wood','bell']);assert.equal(JSON.stringify(state()),before);
+assert.ok(value("princessWardrobe.get().unlocked").includes('mint'));settings('outfit',{outfit:'mint'});assert.equal(value("princessWardrobe.get().outfit"),'mint');settings('resumeMain');assert.match(html(),/#80bca8/);
+console.log('PASS: nonpunitive bridge, automatic transitions, four matches, celebration autoplay, isolated replays, free music, outfit reward and continuity');

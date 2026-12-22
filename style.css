@@ -294,3 +294,37 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 .child-wardrobe .doll-preview>svg{height:275px}.child-wardrobe .wardrobe-choice{flex:1 1 28%}
 @media(orientation:landscape) and (max-height:475px){#collectionDialog{padding:7px}.collect-card svg{height:65px}.collection-item svg{height:35px}.collection-items{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:5px}.collection-item{min-height:36px}.child-wardrobe .wardrobe-panel{grid-template-columns:110px minmax(0,1fr)}.child-wardrobe .doll-preview>svg{height:157px}.child-wardrobe .wardrobe-choice{flex:1 1 22%}}
 @media(prefers-reduced-motion:reduce){.cute-eye,.scene-surprise .surprise-stars,.scene-surprise .surprise-bird,.scene-surprise .surprise-wing,.scene-surprise .surprise-flower,.idle-nudge{animation:none!important}.scene-surprise.surprised .surprise-bird,.scene-surprise.surprised .surprise-stars{opacity:1}}
+
+/* V0.8: a discovery is a physical collectible, not a repeating button effect. */
+.collection-open{display:flex;align-items:center;gap:3px}
+.collection-open small{font-size:.68rem;font-weight:800;color:#806a50}
+.discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.discovery-card{position:relative;display:grid;place-items:center;min-height:78px;border:2px solid #c7b08b;border-radius:12px;background:#f5e7cf}
+.discovery-card>svg{width:100%;height:70px;pointer-events:none}
+.discovery-card>span{position:absolute;right:5px;top:2px;color:#916c40;font-weight:900}
+.discovery-locked>svg{filter:grayscale(1) brightness(.55);opacity:.24}
+.discovery-owned{border-color:#d3aa58;background:#fff4d8;box-shadow:inset 0 0 0 2px #f0dca2}
+.discovery-object{transform-box:fill-box;transform-origin:center;transition:opacity .15s}
+.discovery-fish .discovery-object{animation:fish-swim 3s ease-in-out infinite}
+.discovery-hollow .discovery-object{transform:translateY(8px) scale(.82);opacity:.9}
+.discovery-chime .discovery-object{transform-origin:center top;animation:chime-sway 3s ease-in-out infinite}
+.discovery-songbird .discovery-object{animation:bird-bob 3.5s ease-in-out infinite}
+.discovery-ripple{opacity:0}
+.discovery-caught .discovery-object{animation:discovery-leap .53s ease-out forwards!important}
+.discovery-caught.discovery-fish .discovery-ripple{animation:water-splash .6s ease-out}
+.discovery-caught.discovery-hollow .discovery-object{animation:bird-leap .53s ease-out forwards!important}
+.discovery-caught .surprise-stars{animation:happy-stars .8s ease-out}
+.discovery-gone{visibility:hidden}
+.discovery-flight{position:fixed;width:64px;height:64px;z-index:9998;pointer-events:none;filter:drop-shadow(0 3px 6px #edc777);animation:collect-fly .9s cubic-bezier(.17,.62,.37,1) forwards}
+.discovery-flight svg{width:100%;height:100%;display:block}
+.collection-arrival{animation:collection-shine 1s ease-out}
+@keyframes fish-swim{50%{transform:translateX(8px) translateY(2px)}}
+@keyframes chime-sway{50%{transform:rotate(8deg)}}
+@keyframes bird-bob{50%{transform:translateY(-3px)}}
+@keyframes discovery-leap{45%{transform:translateY(-30px) rotate(-9deg) scale(1.12)}100%{transform:translateY(-16px) scale(1.04)}}
+@keyframes bird-leap{0%{transform:translateY(8px) scale(.82)}55%{transform:translateY(-34px) scale(1.12)}100%{transform:translateY(-18px)}}
+@keyframes water-splash{0%{opacity:0;transform:scale(.5)}35%{opacity:1}100%{opacity:0;transform:scale(1.45)}}
+@keyframes collect-fly{0%{transform:translate(0,0) scale(1)}30%{transform:translate(calc(var(--fly-x)*.25),calc(var(--fly-y)*.40 - 32px)) scale(1.12)}100%{transform:translate(var(--fly-x),var(--fly-y)) scale(.32);opacity:.85}}
+@keyframes collection-shine{25%{box-shadow:0 0 0 5px #ffdf8c,0 0 18px #ffdf8c;transform:scale(1.12)}100%{box-shadow:none;transform:none}}
+@media(orientation:landscape) and (max-height:475px){.discovery-card{min-height:42px}.discovery-card>svg{height:42px}.discovery-grid{margin-bottom:5px}.collection-open small{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){.discovery-object,.discovery-caught .discovery-object,.discovery-ripple,.discovery-flight,.collection-arrival{animation:none!important}}

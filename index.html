@@ -296,7 +296,41 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 @media(orientation:landscape) and (max-height:475px){#collectionDialog{padding:7px}.collect-card svg{height:65px}.collection-item svg{height:35px}.collection-items{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:5px}.collection-item{min-height:36px}.child-wardrobe .wardrobe-panel{grid-template-columns:110px minmax(0,1fr)}.child-wardrobe .doll-preview>svg{height:157px}.child-wardrobe .wardrobe-choice{flex:1 1 22%}}
 @media(prefers-reduced-motion:reduce){.cute-eye,.scene-surprise .surprise-stars,.scene-surprise .surprise-bird,.scene-surprise .surprise-wing,.scene-surprise .surprise-flower,.idle-nudge{animation:none!important}.scene-surprise.surprised .surprise-bird,.scene-surprise.surprised .surprise-stars{opacity:1}}
 
-</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴和服饰图鉴">★</button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V0.7.0">V0.7.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><script>
+/* V0.8: a discovery is a physical collectible, not a repeating button effect. */
+.collection-open{display:flex;align-items:center;gap:3px}
+.collection-open small{font-size:.68rem;font-weight:800;color:#806a50}
+.discovery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.discovery-card{position:relative;display:grid;place-items:center;min-height:78px;border:2px solid #c7b08b;border-radius:12px;background:#f5e7cf}
+.discovery-card>svg{width:100%;height:70px;pointer-events:none}
+.discovery-card>span{position:absolute;right:5px;top:2px;color:#916c40;font-weight:900}
+.discovery-locked>svg{filter:grayscale(1) brightness(.55);opacity:.24}
+.discovery-owned{border-color:#d3aa58;background:#fff4d8;box-shadow:inset 0 0 0 2px #f0dca2}
+.discovery-object{transform-box:fill-box;transform-origin:center;transition:opacity .15s}
+.discovery-fish .discovery-object{animation:fish-swim 3s ease-in-out infinite}
+.discovery-hollow .discovery-object{transform:translateY(8px) scale(.82);opacity:.9}
+.discovery-chime .discovery-object{transform-origin:center top;animation:chime-sway 3s ease-in-out infinite}
+.discovery-songbird .discovery-object{animation:bird-bob 3.5s ease-in-out infinite}
+.discovery-ripple{opacity:0}
+.discovery-caught .discovery-object{animation:discovery-leap .53s ease-out forwards!important}
+.discovery-caught.discovery-fish .discovery-ripple{animation:water-splash .6s ease-out}
+.discovery-caught.discovery-hollow .discovery-object{animation:bird-leap .53s ease-out forwards!important}
+.discovery-caught .surprise-stars{animation:happy-stars .8s ease-out}
+.discovery-gone{visibility:hidden}
+.discovery-flight{position:fixed;width:64px;height:64px;z-index:9998;pointer-events:none;filter:drop-shadow(0 3px 6px #edc777);animation:collect-fly .9s cubic-bezier(.17,.62,.37,1) forwards}
+.discovery-flight svg{width:100%;height:100%;display:block}
+.collection-arrival{animation:collection-shine 1s ease-out}
+@keyframes fish-swim{50%{transform:translateX(8px) translateY(2px)}}
+@keyframes chime-sway{50%{transform:rotate(8deg)}}
+@keyframes bird-bob{50%{transform:translateY(-3px)}}
+@keyframes discovery-leap{45%{transform:translateY(-30px) rotate(-9deg) scale(1.12)}100%{transform:translateY(-16px) scale(1.04)}}
+@keyframes bird-leap{0%{transform:translateY(8px) scale(.82)}55%{transform:translateY(-34px) scale(1.12)}100%{transform:translateY(-18px)}}
+@keyframes water-splash{0%{opacity:0;transform:scale(.5)}35%{opacity:1}100%{opacity:0;transform:scale(1.45)}}
+@keyframes collect-fly{0%{transform:translate(0,0) scale(1)}30%{transform:translate(calc(var(--fly-x)*.25),calc(var(--fly-y)*.40 - 32px)) scale(1.12)}100%{transform:translate(var(--fly-x),var(--fly-y)) scale(.32);opacity:.85}}
+@keyframes collection-shine{25%{box-shadow:0 0 0 5px #ffdf8c,0 0 18px #ffdf8c;transform:scale(1.12)}100%{box-shadow:none;transform:none}}
+@media(orientation:landscape) and (max-height:475px){.discovery-card{min-height:42px}.discovery-card>svg{height:42px}.discovery-grid{margin-bottom:5px}.collection-open small{font-size:.6rem}}
+@media(prefers-reduced-motion:reduce){.discovery-object,.discovery-caught .discovery-object,.discovery-ripple,.discovery-flight,.collection-arrival{animation:none!important}}
+
+</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴、服饰和隐藏发现图鉴">★ <small id="discoveryCount" aria-hidden="true">0/4</small></button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V0.8.0">V0.8.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><script>
 /* settings.js */
 'use strict';
 const playSettings=(()=>{
@@ -494,17 +528,31 @@ const princessWardrobe=(()=>{
  function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:[];let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
  function reset(){v=defaults();save();try{localStorage.setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
+ function dressArt(id){
+  switch(id){
+   case 'sky': return '<g data-style="sailor"><path d="M-16-14Q0-19 16-14L24-7 23 3 15 4 16 10 31 30Q0 39-31 30L-16 10-15 4-23 3-24-7Z" fill="#a3c6da"/><path d="M-16 10H16L31 30Q0 39-31 30Z" fill="#759ebc"/><path d="M-18-14L-8 2Q0 8 8 2L18-14 10-15Q0-8-10-15Z" fill="#fff2d0"/><path d="M-7 1L0 5 7 1 4 10H-4Z" fill="#e9aa83"/><path d="M-26 26Q0 34 26 26M-14 14L-21 27M14 14L21 27" stroke="#e9f0e5" stroke-width="2" fill="none"/></g>';
+   case 'mint': return '<g data-style="ballgown"><path d="M-15-14q-13-4-17 8-2 8 10 10l6-6M15-14q13-4 17 8 2 8-10 10l-6-6" fill="#b3dcc7"/><path d="M-16-14Q0-8 16-14L13 9Q27 11 29 18Q38 22 35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Q-38 22-29 18Q-27 11-13 9Z" fill="#80bca8"/><path d="M-13 9Q0 14 13 9L20 16Q4 22-20 16Z" fill="#559c8c"/><path d="M-28 23Q-16 31 0 25Q16 31 28 23L35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Z" fill="#b4dec9"/><path d="M-14-13Q0 1 14-13" fill="none" stroke="#f9ebc7" stroke-width="3"/><path d="M-6 9q-11-8-11 0t11 1Q0 9 6 10q11 7 11-1T6 9Z" fill="#f7d699"/><circle cy="9" r="3.5" fill="#f3c478"/><g fill="#f9ebc7" stroke="none"><circle cx="-17" cy="29" r="2"/><circle cy="32" r="2"/><circle cx="17" cy="29" r="2"/></g></g>';
+   default: return '<g data-style="pinafore"><path d="M-16-14Q0-19 16-14L24-6 21 5H-21L-24-6Z" fill="#f9e5c5"/><path d="M-13-14h5V0H8v-14h5l5 23 9 20Q0 35-27 29L-18 9Z" fill="#e597aa"/><path d="M-19 11Q0 17 19 11L27 29Q0 35-27 29Z" fill="#c56f91"/><path d="M-14 15h9v10q-5 5-9 0ZM5 15h9v10q-4 5-9 0Z" fill="#e9a4b6" stroke="#b87890" stroke-width="1.7"/><path d="M-8-1H8V10H-8Z" fill="#f0bbca" stroke="#be7890" stroke-width="1.5"/><circle cx="-10.5" cy="-8" r="2.4" fill="#e9c78a"/><circle cx="10.5" cy="-8" r="2.4" fill="#e9c78a"/><path d="M-22 28Q0 32 22 28" fill="none" stroke="#f6c8cd" stroke-width="2.1"/></g>';
+  }
+ }
+ function shoeArt(id){
+  switch(id){
+   case 'cream-shoes': return '<g data-style="boots" fill="#d5b78c"><path d="M-18 35h14l1 15q1 5-4 5H-26q-1-7 8-11ZM8 35h14l2 14q3 6-3 6H5q-4-3 3-13Z"/><path d="M-18 39H-4M8 39h14" stroke="#f9ebc7" stroke-width="4"/><path d="M-16 45l9 3m-9-3 9-3M9 45l9 3m-9-3 9-3" stroke="#a38568" stroke-width="1.4" fill="none"/></g>';
+   case 'mint-shoes': return '<g data-style="ballet" fill="#547c9a"><path d="M-17 47q7-2 14 1v6q-9 3-22 0-2-5 8-7ZM8 48q7-3 14-1l3 7q-9 3-20 0-2-4 3-6Z"/><path d="M-16 38l11 9m-11 0 11-9M10 38l11 9m-11 0 11-9" stroke="#88afc7" stroke-width="2.5"/><path d="M-21 50l-4-3m4 3 4-3M19 50l-4-3m4 3 4-3" stroke="#e8d3a4" stroke-width="1.7"/></g>';
+   default: return '<g data-style="maryjane" fill="#ad6c90"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/><path d="M-16 44l13 4M9 44l13 4" stroke="#774f70" stroke-width="3"/><circle cx="-4" cy="48" r="2" fill="#f0d7b3"/><circle cx="21" cy="48" r="2" fill="#f0d7b3"/></g>';
+  }
+ }
  function layers(e=v.equipped){
   const o=items[e.dress]||items.rose,shoe=items[e.shoes]||items['rose-shoes'],bob=e.hair==='bob-hair';
   return {
-   'hair-back':bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-15Q18-10 13-16H-13Q-31-9-33-20Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-11Q24 2 15-9L-15-9Q-40 4-33-12Z" fill="'+hair+'"/>',
+   'hair-back':bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-27Q18-21 13-29H-13Q-31-21-33-30Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-8Q39 7 27 14Q15 13 13 5L-13 5Q-24 15-36 9Q-43 2-33-12Z" fill="'+hair+'"/>',
    legs:'<g fill="'+skin+'"><path d="M-14 20l-2 27h12l5-26M5 21l5 26h12l-4-27"/></g>',
-   shoes:'<g fill="'+shoe.color+'"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/><path d="M-22 49h15M9 49h13" stroke="#f0d7b3" stroke-width="1.8"/></g>',
+   shoes:shoeArt(e.shoes),
    arms:'<g fill="'+skin+'"><path d="M-17-10q-12 1-17 14l-6 10q-4 7 3 10 5 2 9-5l12-15M16-10q12-1 17 11l6 10q4 7-2 10-5 3-9-4L16 4"/></g>',
-   outfit:'<path d="M-16-14Q0-20 16-14L23 8L31 28Q2 42-31 28L-23 8Z" fill="'+o.dress+'"/><path d="M-17 8Q0 14 17 8L31 28Q0 39-31 28Z" fill="'+o.shade+'"/><path d="M-13-13Q0 0 13-13L9-2H-9Z" fill="'+o.collar+'"/><path d="M-21 12Q0 18 21 12" fill="none" stroke="'+o.collar+'" stroke-width="4"/><circle cy="6" r="4" fill="'+o.gem+'"/>'+(e.dress==='mint'?'<path d="M-22 23Q0 32 22 23" fill="none" stroke="#eee4c6" stroke-width="2.3"/><path d="M-12 18l3 4 3-4m15 1 3 4 3-4" fill="none" stroke="#eee4c6" stroke-width="1.5"/>':''),
+   outfit:dressArt(e.dress),
    head:'<ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><g class="cute-eye"><ellipse cx="-10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><ellipse cx="10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><circle cx="-11.2" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/><circle cx="8.8" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/></g><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/>',
    'hair-front':bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>',
-   accessory:e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M19-65l8 3-8 5-6-5Z" fill="#e8b778" stroke="#b18c6b" stroke-width="1.6"/>':''
+   accessory:e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
  const gStyle='stroke="'+S+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -515,8 +563,8 @@ const princessWardrobe=(()=>{
  }
  function thumbnail(id){
   const slot=items[id].slot,e={...v.equipped,[slot]:id},l=layers(e);let box='',body='';
-  if(slot==='dress'){box='-36 -22 72 64';body=l.outfit}
-  else if(slot==='shoes'){box='-32 38 64 22';body=l.shoes}
+  if(slot==='dress'){box='-40 -23 80 68';body=l.outfit}
+  else if(slot==='shoes'){box='-32 31 64 29';body=l.shoes}
   else if(slot==='hair'){box='-41 -91 82 81';body=l['hair-back']+l.head+l['hair-front']}
   else {box='-39 -101 78 82';body=l['hair-back']+l.head+l['hair-front']+l.accessory}
   if(id==='none')body+='<circle cx="26" cy="-86" r="9" fill="#f3ead5" stroke="#688d83"/><path d="M21-91l10 10m-10 0 10-10" stroke="#688d83" stroke-width="2.5"/>';
@@ -603,15 +651,15 @@ function animal(kind,x,y,s=1){
  dog:'<path d="M-26-34Q-52-40-49-5Q-46 10-34 2L-22-17Z" fill="'+p.ear+'"/><path d="M26-34Q52-40 49-5Q46 10 34 2L22-17Z" fill="'+p.ear+'"/>'
  }[kind];
  const tail={rabbit:'<circle cx="28" cy="37" r="10" fill="'+p.light+'"/>',tiger:'<path d="M24 42Q58 48 48 24" fill="none" stroke="'+p.dark+'" stroke-width="12"/><path d="M24 42Q58 48 48 24" fill="none" stroke="'+p.main+'" stroke-width="8"/><path d="M41 42l2 5m5-15 6-2" stroke="'+p.dark+'" stroke-width="3"/>',monkey:'<path d="M26 43Q64 48 54 21Q46 8 38 21" fill="none" stroke="'+p.dark+'" stroke-width="10"/><path d="M26 43Q64 48 54 21Q46 8 38 21" fill="none" stroke="'+p.main+'" stroke-width="6"/>',dog:'<path d="M25 43Q49 46 54 25Q43 18 35 31L23 34Z" fill="'+p.ear+'"/>'}[kind];
- const arm=side=>{const flip=side==='left'?-1:1;return '<g data-anatomy="'+side+'-arm" transform="scale('+flip+' 1)"><g class="animal-arm '+side+'"><path d="M20 16Q35 16 37 29Q35 39 26 35Q19 31 19 21Z" fill="'+p.main+'"/><path d="M31 29q3-2 4-5" fill="none" stroke="'+p.dark+'" stroke-width="1.3" opacity=".7"/></g></g>'};
- const foot=side=>{const cx=side==='left'?-16:16;return g(side+'-foot','<ellipse cx="'+cx+'" cy="50" rx="13" ry="9" fill="'+p.main+'"/><path d="M'+(cx-4)+' 53q2-2 4 0" stroke="'+p.dark+'" stroke-width="1.5" fill="none" opacity=".55"/>')};
+ const arm=side=>{const flip=side==='left'?-1:1;return '<g data-anatomy="'+side+'-arm" transform="scale('+flip+' 1)"><g class="animal-arm '+side+'"><path d="M19 12Q31 14 34 24L35 32Q35 42 26 42Q19 39 19 31Z" fill="'+p.main+'"/><path d="M31 29q3-2 4-5" fill="none" stroke="'+p.dark+'" stroke-width="1.3" opacity=".7"/></g></g>'};
+ const foot=side=>{const cx=side==='left'?-16:16;return g(side+'-foot','<ellipse cx="'+cx+'" cy="52" rx="13" ry="8" fill="'+p.main+'"/><path d="M'+(cx-4)+' 53q2-2 4 0" stroke="'+p.dark+'" stroke-width="1.5" fill="none" opacity=".55"/>')};
  const eyes=[-13,13].map(cx=>'<g class="cute-eye" transform="translate('+cx+' -9)"><ellipse rx="4.8" ry="6.9" fill="#574b51" stroke="none"/><circle cx="-1.3" cy="-2.6" r="1.65" fill="#fffaf2" stroke="none"/></g>').join('');
  const cheeks='<g class="cheek" fill="#ed9e9e" opacity=".64" stroke="none"><ellipse cx="-23" cy="3" rx="7.5" ry="4"/><ellipse cx="23" cy="3" rx="7.5" ry="4"/></g>';
  const markings=kind==='monkey'?'<path d="M0-21Q-31-36-31-4Q-28 23 0 22Q28 23 31-4Q31-36 0-21Z" fill="'+p.light+'" stroke="none"/>':kind==='dog'?'<path d="M-22-33Q-42-25-38-7Q-29 4-19-3Q-11-15-22-33Z" fill="'+p.ear+'" stroke="none"/>':kind==='tiger'?'<g stroke="'+p.dark+'" fill="none" stroke-width="4"><path d="M-11-35l5 9m17-9-5 9M-35-17l10 5m60-5-10 5M-36-1l7 4m65-4-7 4"/></g>':'';
  const muzzle=kind==='monkey'?'': '<ellipse cy="8" rx="16" ry="12" fill="'+p.light+'" stroke="none"/>';
  const nose='<path d="M-4 3Q0 0 4 3Q4 7 0 8Q-4 7-4 3Z" fill="#996b70" stroke="none"/>';
  const scarf=kind==='rabbit'?'<path d="M-18 19q18 9 36 0l-3 9Q0 35-15 27Z" fill="#e7a3ac" stroke="none"/>':kind==='tiger'?'<path d="M-17 21q17 8 34 0" stroke="#8eb7a3" stroke-width="6" fill="none"/>':kind==='monkey'?'<path d="M-14 21q14 9 28 0" stroke="#e7bd74" stroke-width="6" fill="none"/>':'<path d="M-17 21q17 8 34 0" stroke="#91b6d5" stroke-width="6" fill="none"/>';
- return worldActors.wrap(kind,x,y,s,'<g fill="'+p.main+'" stroke="'+p.dark+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+g('tail',tail)+foot('left')+foot('right')+'<path d="M-21 16Q-33 23-29 40Q-24 55 0 55Q24 55 29 40Q33 23 21 16Z"/><ellipse cx="0" cy="35" rx="15" ry="17" stroke="none" fill="'+p.light+'"/>'+arm('left')+arm('right')+ears+'<path d="M0-41Q-30-44-38-22Q-48 1-30 16Q-17 27 0 27Q17 27 30 16Q48 1 38-22Q30-44 0-41Z"/>'+markings+muzzle+eyes+cheeks+nose+'<path class="cute-smile" d="M-7 11Q0 19 7 11" fill="none" stroke="#a2696b" stroke-width="2.5"/>'+scarf+'</g>')
+ return worldActors.wrap(kind,x,y,s,'<g fill="'+p.main+'" stroke="'+p.dark+'" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+g('tail',tail)+foot('left')+foot('right')+'<path d="M-19 5Q-32 14-30 32Q-29 49-18 53Q0 59 18 53Q29 49 30 32Q32 14 19 5Z"/><ellipse cx="0" cy="32" rx="17" ry="21" stroke="none" fill="'+p.light+'"/>'+arm('left')+arm('right')+'<g data-head-proportion="natural" transform="translate(0 -8) scale(.83 .84)">'+ears+'<path d="M0-41Q-30-44-38-22Q-48 1-30 16Q-17 27 0 27Q17 27 30 16Q48 1 38-22Q30-44 0-41Z"/>'+markings+muzzle+eyes+cheeks+nose+'<path class="cute-smile" d="M-7 11Q0 19 7 11" fill="none" stroke="#a2696b" stroke-width="2.5"/>'+'</g>'+scarf+'</g>')
 }
 function house(x,y,s,lit=true){return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+outline+'" stroke-width="4" stroke-linejoin="round"><path d="M-59 5v83H54V4" fill="#e6b68f"/><path d="M-69 6L-3-43L64 6L54 17L-3-24L-59 16Z" fill="#ac6e79"/><rect x="-10" y="46" width="30" height="42" rx="12" fill="#67928a"/><rect x="-44" y="34" width="22" height="23" rx="4" fill="'+(lit?'#ffe3a3':'#aa9690')+'"/><rect x="29" y="33" width="17" height="21" rx="4" fill="#ffe3a3"/><g stroke="#a87b61" stroke-width="2"><path d="M-33 36v20m-10-10h20m71-10v19m-10-10h20" opacity=".72"/><path d="M-49 70h24m53-5h19M-9-19l-39 31m51-31 37 27" opacity=".62"/></g><path d="M-59 86H54" stroke="#9c795f" stroke-width="3"/></g>'}
 function bridgeSVG(bits){const panel=(x,w)=>'<g><path d="M'+x+' 296h'+w+'v13h-'+w+'Z" fill="#d79e69" stroke="#495650" stroke-width="3"/><path d="M'+(x+5)+' 302h'+(w-10)+'" stroke="#9e7051" stroke-width="2"/></g>';return (bits&2?'<path d="M340 300h20l13 82h-46Z" fill="#947167" stroke="#4b5856" stroke-width="4"/>':'')+(bits&1?panel(229,243):((bits&4?panel(229,121):'')+(bits&8?panel(350,122):'')))}
@@ -944,7 +992,7 @@ const musicPuzzle=(()=>{
 /* feedback.js */
 'use strict';
 const playFeedback=(()=>{
- const patterns={board:[[72,0,.10,.065]],retry:[[62,0,.15,.035],[65,.13,.17,.035]],solved:[[60,0,.22,.11],[64,.13,.24,.09],[67,.26,.35,.085],[72,.42,.45,.09]],match:[[67,0,.14,.06],[72,.12,.25,.07]],reward:[[60,0,.18,.09],[64,.12,.18,.08],[67,.24,.22,.08],[72,.36,.5,.1]]};
+ const patterns={'discover-fish':[[67,0,.15,.055],[76,.11,.18,.07],[81,.25,.20,.045]],'discover-hollow':[[72,0,.10,.05],[76,.15,.14,.06],[79,.30,.17,.055]],'discover-chime':[[72,0,.25,.05],[76,.1,.30,.065],[84,.2,.50,.045]],'discover-songbird':[[79,0,.10,.075],[76,.13,.12,.06],[79,.28,.09,.065],[84,.4,.24,.045]],board:[[72,0,.10,.065]],retry:[[62,0,.15,.035],[65,.13,.17,.035]],solved:[[60,0,.22,.11],[64,.13,.24,.09],[67,.26,.35,.085],[72,.42,.45,.09]],match:[[67,0,.14,.06],[72,.12,.25,.07]],reward:[[60,0,.18,.09],[64,.12,.18,.08],[67,.24,.22,.08],[72,.36,.5,.1]]};
  function play(context,type,level=1){if(!context||!patterns[type])return;for(const [n,start,duration,amp] of patterns[type]){const osc=context.createOscillator(),g=context.createGain(),t=context.currentTime+.02+start;osc.type='sine';osc.frequency.value=440*Math.pow(2,(n-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp*level),t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(g);g.connect(context.destination);osc.start(t);osc.stop(t+duration+.01);osc.onended=()=>{osc.disconnect();g.disconnect()}}}
  return {play};
 })();
@@ -953,29 +1001,64 @@ const playFeedback=(()=>{
 /* collection.js */
 'use strict';
 const playCollection=(()=>{
- const key='playhouse-friends-v1',kinds=['rabbit','tiger','monkey','dog'];let friends=[];
+ const key='playhouse-friends-v1',kinds=['rabbit','tiger','monkey','dog'];let friends=[],found=[];const discoveryKey='playhouse-discovery-v080';const discoveryIds=['fish','hollow','chime','songbird'];
+ try{const r=JSON.parse(localStorage.getItem(discoveryKey)||'[]');if(Array.isArray(r))found=discoveryIds.filter(k=>r.includes(k))}catch{}
  try{const r=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(r))friends=kinds.filter(k=>r.includes(k))}catch{}
  function save(){try{localStorage.setItem(key,JSON.stringify(friends))}catch{}}
  function meet(kind){if(!kinds.includes(kind)||friends.includes(kind))return false;friends.push(kind);save();return true}
- function reset(){friends=[];save()}
- function markup(){const owned=princessWardrobe.get().unlocked;return '<section aria-label="伙伴图鉴"><div class="collection-grid">'+kinds.map(k=>'<button class="collect-card" data-friend="'+k+'" aria-label="'+worldActors.names[k]+(friends.includes(k)?'':'，尚未认识')+'" '+(friends.includes(k)?'':'disabled')+'><svg viewBox="-63 -90 126 158" aria-hidden="true">'+animal(k,0,0,1).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg><span aria-hidden="true">'+(friends.includes(k)?'★':'?')+'</span></button>').join('')+'</div></section><section aria-label="服饰收藏"><div class="collection-items">'+Object.keys(princessWardrobe.items).filter(k=>k!=='none').map(k=>'<div class="collection-item '+(owned.includes(k)?'':'locked')+'" role="img" aria-label="'+princessWardrobe.items[k].name+(owned.includes(k)?'，已获得':'，未获得')+'">'+princessWardrobe.thumbnail(k)+'<span aria-hidden="true">'+(owned.includes(k)?'✓':'🔒')+'</span></div>').join('')+'</div></section>'}
- return {get:()=>friends.slice(),meet,reset,markup};
+ function saveFound(){try{localStorage.setItem(discoveryKey,JSON.stringify(found))}catch{}}
+ function discover(id){if(!discoveryIds.includes(id)||found.includes(id))return false;found.push(id);saveFound();return true}
+ function reset(){friends=[];found=[];save();saveFound()}
+ function markup(){const owned=princessWardrobe.get().unlocked;return '<section aria-label="隐藏发现图鉴"><div class="discovery-grid">'+discoveryIds.map(k=>'<div class="discovery-card '+(found.includes(k)?'discovery-owned':'discovery-locked')+'" role="img" aria-label="'+(found.includes(k)?exploration.entries[k].name+'，已发现':'未发现的秘密 · 第'+exploration.entries[k].level+'关')+'">'+exploration.icon(k)+'<span aria-hidden="true">'+(found.includes(k)?'★':'?')+'</span></div>').join('')+'</div></section><section aria-label="伙伴图鉴"><div class="collection-grid">'+kinds.map(k=>'<button class="collect-card" data-friend="'+k+'" aria-label="'+worldActors.names[k]+(friends.includes(k)?'':'，尚未认识')+'" '+(friends.includes(k)?'':'disabled')+'><svg viewBox="-63 -90 126 158" aria-hidden="true">'+animal(k,0,0,1).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg><span aria-hidden="true">'+(friends.includes(k)?'★':'?')+'</span></button>').join('')+'</div></section><section aria-label="服饰收藏"><div class="collection-items">'+Object.keys(princessWardrobe.items).filter(k=>k!=='none').map(k=>'<div class="collection-item '+(owned.includes(k)?'':'locked')+'" role="img" aria-label="'+princessWardrobe.items[k].name+(owned.includes(k)?'，已获得':'，未获得')+'">'+princessWardrobe.thumbnail(k)+'<span aria-hidden="true">'+(owned.includes(k)?'✓':'🔒')+'</span></div>').join('')+'</div></section>'}
+ return {get:()=>friends.slice(),meet,reset,markup,discover,has:id=>found.includes(id),discoveries:()=>found.slice()};
 })();
 
 </script><script>
 /* exploration.js */
 'use strict';
+// The optional discoveries are tied to story locations, not copied decoration.
 const exploration=(()=>{
- const labels={flower:'会开花的小野花',butterfly:'彩色蝴蝶',hollow:'树洞小惊喜'};
- const shapes={
- flower:'<g class="surprise-art"><path d="M0 17V-3M0 13Q-15 4-17 12Q-8 18 0 13M0 10Q12-2 17 6Q8 13 0 10" stroke="#65875b" stroke-width="3" fill="#a8ba88"/><g class="surprise-flower" fill="#f5b1be" stroke="#c68091" stroke-width="1.6"><ellipse cy="-15" rx="7" ry="10"/><ellipse cx="9" cy="-7" rx="9" ry="7"/><ellipse cy="1" rx="7" ry="9"/><ellipse cx="-9" cy="-7" rx="9" ry="7"/><circle cy="-7" r="6" fill="#f4d17d"/></g></g>',
- butterfly:'<g class="surprise-art"><g class="surprise-wing"><path d="M0 0Q-23-28-24-5Q-23 14 0 2Q-16 28-22 10Q-23 2 0 0M0 0Q23-28 24-5Q23 14 0 2Q16 28 22 10Q23 2 0 0" fill="#e7bbeb" stroke="#a985b2" stroke-width="2"/><path d="M0-7v19" stroke="#906881" stroke-width="3" stroke-linecap="round"/></g></g>',
- hollow:'<g class="surprise-art"><path d="M-24 25L-21-25Q-8-33 0-27Q9-34 20-23L25 25Z" fill="#b39575" stroke="#866b55" stroke-width="2"/><ellipse cy="5" rx="14" ry="17" fill="#735a51"/><g class="surprise-bird"><ellipse cy="5" rx="10" ry="9" fill="#f7d085"/><circle cx="-2" cy="0" r="2" fill="#6b514d"/><path d="M9 2l7 4-7 3Z" fill="#d99366"/></g></g>'
+ const entries={
+  fish:{name:'小金鱼',level:1,aria:'河里的小金鱼'},
+  hollow:{name:'树洞小黄鸟',level:1,aria:'树洞里的小黄鸟'},
+  chime:{name:'彩色风铃',level:2,aria:'广场上的彩色风铃'},
+  songbird:{name:'音乐小蓝鸟',level:2,aria:'会唱歌的小蓝鸟'}
  };
- function spot(id,x,y){return '<g class="scene-surprise" data-surprise="'+id+'" role="button" tabindex="0" aria-label="'+labels[id]+'" transform="translate('+x+' '+y+')"><rect x="-34" y="-36" width="68" height="69" rx="16" fill="#fff" fill-opacity="0"/>'+shapes[id]+'<g class="surprise-stars" fill="#fff1ac"><path d="M-30-24l3 5 5 3-5 2-3 5-2-5-5-2 5-3ZM32-28l3 5 5 3-5 2-3 5-2-5-5-2 5-3Z"/></g></g>'}
- function markup(page){const river=['intro','bridge','arrival'].includes(page);return spot('flower',river?45:62,470)+spot('butterfly',river?655:610,river?192:156)+spot('hollow',river?660:56,river?470:322)}
- function activate(el){if(!el)return;el.classList.remove('surprised');void el.getBoundingClientRect();el.classList.add('surprised')}
- return {markup,activate};
+ const bird=(color,wing,belly)=>'<g stroke="#9a765c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 5l-13-10 4 15 12 1Z" fill="'+wing+'"/><ellipse cx="-2" cy="5" rx="19" ry="14" fill="'+color+'"/><circle cx="12" cy="-7" r="13" fill="'+color+'"/><path d="M20-8l13 5-12 5Z" fill="#e7a45c"/><ellipse cx="1" cy="9" rx="12" ry="9" fill="'+belly+'" stroke="none"/><path d="M-12 0Q3-6 7 6Q-2 15-12 5Z" fill="'+wing+'"/><circle cx="15" cy="-10" r="2.7" fill="#524c50" stroke="none"/><circle cx="14" cy="-11" r=".8" fill="#fff" stroke="none"/><path d="M-4 18v5l-5 2m12-7v5l5 2" fill="none"/></g>';
+ const shapes={
+  fish:'<g stroke="#b47756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 0L-32-14Q-24-1-32 14L-16 6Z" fill="#eeb670"/><ellipse cx="0" cy="2" rx="21" ry="14" fill="#f6cc79"/><path d="M-6-9Q-3-22 7-13L13-8" fill="#eca16f"/><path d="M0 6q-10 4-9 10 8-1 13-7" fill="#e9a56e"/><ellipse cx="9" cy="-2" rx="3.4" ry="4.4" fill="#5d5751" stroke="none"/><circle cx="8" cy="-4" r="1.2" fill="#fff7df" stroke="none"/><path d="M14 6q4 3 7-1" fill="none"/></g>',
+  hollow:bird('#f5cf80','#dca45f','#fff0b5'),
+  chime:'<g stroke="#927451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-29v10" fill="none"/><path d="M-25-15Q0-35 25-15L20-9H-20Z" fill="#e6c189"/><path d="M-17-9v12m0 15v9M0-9v9m0 25v6M17-9v12m0 15v9" fill="none"/><rect x="-23" y="1" width="12" height="22" rx="5" fill="#e2a3a8"/><rect x="-6" y="0" width="12" height="27" rx="5" fill="#8ebbb4"/><rect x="11" y="3" width="12" height="20" rx="5" fill="#f3ce80"/><path d="M0 30l-5 8 5 5 5-5Z" fill="#dba66e"/></g>',
+  songbird:bird('#92b7d9','#6e95b9','#deedf1')
+ };
+ const stump='<g stroke="#957557" stroke-width="2.4" stroke-linecap="round"><path d="M-26 26L-22-24Q-15-30-8-25Q0-33 8-25Q15-30 22-24L26 26Q0 34-26 26Z" fill="#bd9c78"/><ellipse cy="-24" rx="22" ry="8" fill="#e4c59b"/><ellipse cy="-24" rx="12" ry="4" fill="none" stroke="#b9976e"/><path d="M-18-12l-3 30m39-30 3 30" fill="none" stroke="#a28869"/><path d="M-12 19V6Q-12-8 0-8T12 6V19Z" fill="#725b4d"/></g>';
+ const ripple='<g class="discovery-ripple" fill="none" stroke="#e1f4dc" stroke-width="2"><ellipse cy="17" rx="28" ry="7"/><path d="M-19 12l-8-9M20 12l8-9M0 13v-13"/></g>';
+ function icon(id){return '<svg viewBox="-40 -44 80 90" aria-hidden="true">'+(shapes[id]||'')+'</svg>'}
+ function spot(id,x,y){
+  const target=entries[id],found=typeof playCollection!=='undefined'&&playCollection.has(id);
+  const backdrop=id==='hollow'?stump:id==='fish'?'<ellipse cy="14" rx="28" ry="5" stroke="#d7e7d0" stroke-width="1.4" fill="none" opacity=".6"/>':'';
+  if(found)return id==='hollow'?'<g transform="translate('+x+' '+y+')" aria-hidden="true">'+stump+'</g>':'';
+  return '<g class="scene-surprise discovery-'+id+'" data-surprise="'+id+'" role="button" tabindex="0" aria-label="'+target.aria+'" transform="translate('+x+' '+y+')"><rect x="-40" y="-42" width="80" height="82" rx="16" fill="#fff" fill-opacity="0"/>'+backdrop+'<g class="discovery-object">'+shapes[id]+'</g>'+(id==='fish'?ripple:'')+'<g class="surprise-stars" fill="#fff1ac"><path d="M-30-24l3 5 5 3-5 2-3 5-2-5-5-2 5-3ZM32-28l3 5 5 3-5 2-3 5-2-5-5-2 5-3Z"/></g></g>';
+ }
+ function markup(page){if(['intro','bridge','arrival'].includes(page))return spot('fish',385,443)+spot('hollow',654,479);if(['puzzle','band','end'].includes(page))return spot('chime',596,182)+spot('songbird',56,308);return ''}
+ function activate(el){
+  if(!el)return false;const id=el.dataset.surprise;if(!entries[id]||!playCollection.discover(id))return false;
+  const target=document.getElementById('openCollection');el.classList.add('discovery-caught');el.setAttribute('aria-disabled','true');el.removeAttribute('tabindex');el.style.pointerEvents='none';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const land=()=>{if(!playCollection.has(id))return;if(el.isConnected){if(id==='hollow'){el.innerHTML=stump;el.removeAttribute('data-surprise');el.removeAttribute('role');el.removeAttribute('aria-label')}else el.remove()}target?.classList.remove('collection-arrival');if(target){void target.offsetWidth;target.classList.add('collection-arrival')}updateBadge();if(document.getElementById('collectionDialog')?.open)document.getElementById('collectionBody').innerHTML=playCollection.markup()};
+  const fly=()=>{
+    if(!playCollection.has(id))return;if(!el.isConnected||!target||reduced){land();return}
+    const a=el.getBoundingClientRect(),b=target.getBoundingClientRect();
+    const token=document.createElement('div');token.className='discovery-flight';token.innerHTML=icon(id);
+    token.style.left=(a.left+a.width/2-32)+'px';token.style.top=(a.top+a.height/2-32)+'px';
+    token.style.setProperty('--fly-x',(b.left+b.width/2-a.left-a.width/2)+'px');token.style.setProperty('--fly-y',(b.top+b.height/2-a.top-a.height/2)+'px');
+    document.body.appendChild(token);el.querySelector('.discovery-object')?.classList.add('discovery-gone');
+    let done=false;const end=()=>{if(done)return;done=true;token.remove();land()};token.addEventListener('animationend',end,{once:true});setTimeout(end,1100);
+  };
+  if(reduced)land();else setTimeout(fly,520);return true
+ }
+ function updateBadge(){const b=typeof document!=='undefined'?document.getElementById('discoveryCount'):null;if(b)b.textContent=playCollection.discoveries().length+'/'+Object.keys(entries).length}
+ return {entries,markup,activate,icon,updateBadge};
 })();
 
 </script><script>
@@ -1109,14 +1192,14 @@ function handleAction(b){
  if(b.id==='returnSong'&&rainBand.chosen().length){rainBand.lockIn();playAfterNarration=true;go('end',false);return}
  if(b.id==='playSong'){clearTimeout(pageTimer);playCelebration()}
 }
-$('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data-world-action],[data-character],[data-surprise]');if(!el)return;if(el.dataset?.surprise){lastInteraction=Date.now();unlock();exploration.activate(el);fx('board');return}if(el.dataset?.worldAction)handleAction({id:el.dataset.worldAction,dataset:el.dataset,setAttribute:(...args)=>el.setAttribute(...args)});else handleAction(el)});
+$('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data-world-action],[data-character],[data-surprise]');if(!el)return;if(el.dataset?.surprise){lastInteraction=Date.now();unlock();const discovery=el.dataset.surprise;if(exploration.activate(el))fx('discover-'+discovery);return}if(el.dataset?.worldAction)handleAction({id:el.dataset.worldAction,dataset:el.dataset,setAttribute:(...args)=>el.setAttribute(...args)});else handleAction(el)});
 $('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character],[data-surprise]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('childWardrobeDialog').open&&!$('restartDialog').open&&!$('collectionDialog').open&&place!=='home'){e.preventDefault();go('home',true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
 function applySettings(){const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选');$('wardrobe').innerHTML=princessWardrobe.wardrobeMarkup();$('childWardrobe').innerHTML=princessWardrobe.wardrobeMarkup()}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
- if(b.id==='restartMain'||b.id==='restartAll'){restartMode=b.id==='restartAll'?'all':'story';$('restartTitle').textContent=restartMode==='all'?'完全重置游戏？':'重新开始主线？';$('restartCopy').textContent=restartMode==='all'?'清空所有关卡进度、乐器配对、已解锁的服装、伙伴图鉴及当前穿着，恢复普通小姑娘。音量和旁白设置保留。此操作会清空已有收藏。':'清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。';$('restartConfirm').textContent=restartMode==='all'?'确认全新开始':'确认重新开始';$('restartDialog').showModal?.();return}
+ if(b.id==='restartMain'||b.id==='restartAll'){restartMode=b.id==='restartAll'?'all':'story';$('restartTitle').textContent=restartMode==='all'?'完全重置游戏？':'重新开始主线？';$('restartCopy').textContent=restartMode==='all'?'清空所有关卡进度、乐器配对、已解锁的服装、伙伴图鉴、隐藏发现及当前穿着，恢复普通小姑娘。音量和旁白设置保留。此操作会清空已有收藏。':'清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。';$('restartConfirm').textContent=restartMode==='all'?'确认全新开始':'确认重新开始';$('restartDialog').showModal?.();return}
  if(b.id==='settingsClose'){$('settingsDialog').close();return}
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
@@ -1130,7 +1213,7 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
   else{rainBand.select([],0);go('band',false)}
  }
 });
-$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();if(restartMode==='all'){princessWardrobe.reset();playCollection.reset();try{localStorage.removeItem('playhouse-ch1')}catch{};}bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;applySettings();unlock();go('intro',true)}});
+$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();if(restartMode==='all'){princessWardrobe.reset();playCollection.reset();exploration.updateBadge();try{localStorage.removeItem('playhouse-ch1')}catch{};}bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;applySettings();unlock();go('intro',true)}});
 $('childWardrobeDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='childWardrobeClose'){$('childWardrobeDialog').close();return}if(b.dataset.outfit&&princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings();fx('match')}});
 $('settingsDialog').addEventListener('input',ev=>{if(ev.target.id==='bgVolume')playSettings.patch({bg:Number(ev.target.value)});else if(ev.target.id==='bandVolume')playSettings.patch({band:Number(ev.target.value)});else return;applySettings()});
 $('collectionDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='collectionClose'){stopVoice();$('collectionDialog').close();return}if(b.dataset.friend&&!b.disabled){unlock();say({asset:'character-friend-'+b.dataset.friend+'-v070',text:worldActors.names[b.dataset.friend]+'，你好呀！',fixed:true})}});
@@ -1147,6 +1230,6 @@ const checkIdle=()=>{
 if(typeof setInterval==='function')setInterval(checkIdle,1000);
 const savedStage=storyProgress.get().stage;if(savedStage==='puzzle'||savedStage==='end'){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(savedStage==='end'){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
 
-applySettings();fit();go('home');
+applySettings();fit();exploration.updateBadge();go('home');
 
 </script><script>window.addEventListener("load",()=>{if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});},{once:true});</script></body></html>

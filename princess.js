@@ -45,17 +45,31 @@ const princessWardrobe=(()=>{
  function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:[];let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
  function reset(){v=defaults();save();try{localStorage.setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
+ function dressArt(id){
+  switch(id){
+   case 'sky': return '<g data-style="sailor"><path d="M-16-14Q0-19 16-14L24-7 23 3 15 4 16 10 31 30Q0 39-31 30L-16 10-15 4-23 3-24-7Z" fill="#a3c6da"/><path d="M-16 10H16L31 30Q0 39-31 30Z" fill="#759ebc"/><path d="M-18-14L-8 2Q0 8 8 2L18-14 10-15Q0-8-10-15Z" fill="#fff2d0"/><path d="M-7 1L0 5 7 1 4 10H-4Z" fill="#e9aa83"/><path d="M-26 26Q0 34 26 26M-14 14L-21 27M14 14L21 27" stroke="#e9f0e5" stroke-width="2" fill="none"/></g>';
+   case 'mint': return '<g data-style="ballgown"><path d="M-15-14q-13-4-17 8-2 8 10 10l6-6M15-14q13-4 17 8 2 8-10 10l-6-6" fill="#b3dcc7"/><path d="M-16-14Q0-8 16-14L13 9Q27 11 29 18Q38 22 35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Q-38 22-29 18Q-27 11-13 9Z" fill="#80bca8"/><path d="M-13 9Q0 14 13 9L20 16Q4 22-20 16Z" fill="#559c8c"/><path d="M-28 23Q-16 31 0 25Q16 31 28 23L35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Z" fill="#b4dec9"/><path d="M-14-13Q0 1 14-13" fill="none" stroke="#f9ebc7" stroke-width="3"/><path d="M-6 9q-11-8-11 0t11 1Q0 9 6 10q11 7 11-1T6 9Z" fill="#f7d699"/><circle cy="9" r="3.5" fill="#f3c478"/><g fill="#f9ebc7" stroke="none"><circle cx="-17" cy="29" r="2"/><circle cy="32" r="2"/><circle cx="17" cy="29" r="2"/></g></g>';
+   default: return '<g data-style="pinafore"><path d="M-16-14Q0-19 16-14L24-6 21 5H-21L-24-6Z" fill="#f9e5c5"/><path d="M-13-14h5V0H8v-14h5l5 23 9 20Q0 35-27 29L-18 9Z" fill="#e597aa"/><path d="M-19 11Q0 17 19 11L27 29Q0 35-27 29Z" fill="#c56f91"/><path d="M-14 15h9v10q-5 5-9 0ZM5 15h9v10q-4 5-9 0Z" fill="#e9a4b6" stroke="#b87890" stroke-width="1.7"/><path d="M-8-1H8V10H-8Z" fill="#f0bbca" stroke="#be7890" stroke-width="1.5"/><circle cx="-10.5" cy="-8" r="2.4" fill="#e9c78a"/><circle cx="10.5" cy="-8" r="2.4" fill="#e9c78a"/><path d="M-22 28Q0 32 22 28" fill="none" stroke="#f6c8cd" stroke-width="2.1"/></g>';
+  }
+ }
+ function shoeArt(id){
+  switch(id){
+   case 'cream-shoes': return '<g data-style="boots" fill="#d5b78c"><path d="M-18 35h14l1 15q1 5-4 5H-26q-1-7 8-11ZM8 35h14l2 14q3 6-3 6H5q-4-3 3-13Z"/><path d="M-18 39H-4M8 39h14" stroke="#f9ebc7" stroke-width="4"/><path d="M-16 45l9 3m-9-3 9-3M9 45l9 3m-9-3 9-3" stroke="#a38568" stroke-width="1.4" fill="none"/></g>';
+   case 'mint-shoes': return '<g data-style="ballet" fill="#547c9a"><path d="M-17 47q7-2 14 1v6q-9 3-22 0-2-5 8-7ZM8 48q7-3 14-1l3 7q-9 3-20 0-2-4 3-6Z"/><path d="M-16 38l11 9m-11 0 11-9M10 38l11 9m-11 0 11-9" stroke="#88afc7" stroke-width="2.5"/><path d="M-21 50l-4-3m4 3 4-3M19 50l-4-3m4 3 4-3" stroke="#e8d3a4" stroke-width="1.7"/></g>';
+   default: return '<g data-style="maryjane" fill="#ad6c90"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/><path d="M-16 44l13 4M9 44l13 4" stroke="#774f70" stroke-width="3"/><circle cx="-4" cy="48" r="2" fill="#f0d7b3"/><circle cx="21" cy="48" r="2" fill="#f0d7b3"/></g>';
+  }
+ }
  function layers(e=v.equipped){
   const o=items[e.dress]||items.rose,shoe=items[e.shoes]||items['rose-shoes'],bob=e.hair==='bob-hair';
   return {
-   'hair-back':bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-15Q18-10 13-16H-13Q-31-9-33-20Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-11Q24 2 15-9L-15-9Q-40 4-33-12Z" fill="'+hair+'"/>',
+   'hair-back':bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-27Q18-21 13-29H-13Q-31-21-33-30Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-8Q39 7 27 14Q15 13 13 5L-13 5Q-24 15-36 9Q-43 2-33-12Z" fill="'+hair+'"/>',
    legs:'<g fill="'+skin+'"><path d="M-14 20l-2 27h12l5-26M5 21l5 26h12l-4-27"/></g>',
-   shoes:'<g fill="'+shoe.color+'"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/><path d="M-22 49h15M9 49h13" stroke="#f0d7b3" stroke-width="1.8"/></g>',
+   shoes:shoeArt(e.shoes),
    arms:'<g fill="'+skin+'"><path d="M-17-10q-12 1-17 14l-6 10q-4 7 3 10 5 2 9-5l12-15M16-10q12-1 17 11l6 10q4 7-2 10-5 3-9-4L16 4"/></g>',
-   outfit:'<path d="M-16-14Q0-20 16-14L23 8L31 28Q2 42-31 28L-23 8Z" fill="'+o.dress+'"/><path d="M-17 8Q0 14 17 8L31 28Q0 39-31 28Z" fill="'+o.shade+'"/><path d="M-13-13Q0 0 13-13L9-2H-9Z" fill="'+o.collar+'"/><path d="M-21 12Q0 18 21 12" fill="none" stroke="'+o.collar+'" stroke-width="4"/><circle cy="6" r="4" fill="'+o.gem+'"/>'+(e.dress==='mint'?'<path d="M-22 23Q0 32 22 23" fill="none" stroke="#eee4c6" stroke-width="2.3"/><path d="M-12 18l3 4 3-4m15 1 3 4 3-4" fill="none" stroke="#eee4c6" stroke-width="1.5"/>':''),
+   outfit:dressArt(e.dress),
    head:'<ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><g class="cute-eye"><ellipse cx="-10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><ellipse cx="10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><circle cx="-11.2" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/><circle cx="8.8" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/></g><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/>',
    'hair-front':bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>',
-   accessory:e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M19-65l8 3-8 5-6-5Z" fill="#e8b778" stroke="#b18c6b" stroke-width="1.6"/>':''
+   accessory:e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
  const gStyle='stroke="'+S+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -66,8 +80,8 @@ const princessWardrobe=(()=>{
  }
  function thumbnail(id){
   const slot=items[id].slot,e={...v.equipped,[slot]:id},l=layers(e);let box='',body='';
-  if(slot==='dress'){box='-36 -22 72 64';body=l.outfit}
-  else if(slot==='shoes'){box='-32 38 64 22';body=l.shoes}
+  if(slot==='dress'){box='-40 -23 80 68';body=l.outfit}
+  else if(slot==='shoes'){box='-32 31 64 29';body=l.shoes}
   else if(slot==='hair'){box='-41 -91 82 81';body=l['hair-back']+l.head+l['hair-front']}
   else {box='-39 -101 78 82';body=l['hair-back']+l.head+l['hair-front']+l.accessory}
   if(id==='none')body+='<circle cx="26" cy="-86" r="9" fill="#f3ead5" stroke="#688d83"/><path d="M21-91l10 10m-10 0 10-10" stroke="#688d83" stroke-width="2.5"/>';

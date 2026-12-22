@@ -14,8 +14,8 @@ v('princessWardrobe.reset()');assert.equal(v("princessWardrobe.equip('bow')"),fa
 assert.equal(v("playCollection.meet('rabbit')"),true);assert.equal(v("playCollection.meet('rabbit')"),false);
 assert.deepEqual(v('playCollection.get()'),['rabbit']);vm.runInContext('playCollection.reset()',ctx);assert.deepEqual(v('playCollection.get()'),[]);
 for(const kind of ['rabbit','tiger','monkey','dog']){const svg=v('animal('+JSON.stringify(kind)+',0,0,1)');assert.match(svg,/cute-eye/);assert.match(svg,/cheek/);assert.match(svg,/left-arm/);assert.match(svg,/right-arm/)}
-assert.match(v("exploration.markup('bridge')"),/data-surprise="flower"/);
-assert.match(v("exploration.markup('puzzle')"),/data-surprise="butterfly"/);
-assert.match(v("exploration.markup('end')"),/data-surprise="hollow"/);
+assert.match(v("exploration.markup('bridge')"),/data-surprise="fish"/);
+assert.match(v("exploration.markup('puzzle')"),/data-surprise="chime"/);
+assert.match(v("exploration.markup('end')"),/data-surprise="songbird"/);
 assert.equal(v("idleHints.next('bridge',0).target"),'board');assert.equal(v("idleHints.next('bridge',1).target"),'car');
 console.log('PASS V0.7.0 starter items, bridge reward, independent equip/reset, collection, cute animals, exploration, hints');

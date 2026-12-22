@@ -1,13 +1,45 @@
 'use strict';
+// The optional discoveries are tied to story locations, not copied decoration.
 const exploration=(()=>{
- const labels={flower:'会开花的小野花',butterfly:'彩色蝴蝶',hollow:'树洞小惊喜'};
- const shapes={
- flower:'<g class="surprise-art"><path d="M0 17V-3M0 13Q-15 4-17 12Q-8 18 0 13M0 10Q12-2 17 6Q8 13 0 10" stroke="#65875b" stroke-width="3" fill="#a8ba88"/><g class="surprise-flower" fill="#f5b1be" stroke="#c68091" stroke-width="1.6"><ellipse cy="-15" rx="7" ry="10"/><ellipse cx="9" cy="-7" rx="9" ry="7"/><ellipse cy="1" rx="7" ry="9"/><ellipse cx="-9" cy="-7" rx="9" ry="7"/><circle cy="-7" r="6" fill="#f4d17d"/></g></g>',
- butterfly:'<g class="surprise-art"><g class="surprise-wing"><path d="M0 0Q-23-28-24-5Q-23 14 0 2Q-16 28-22 10Q-23 2 0 0M0 0Q23-28 24-5Q23 14 0 2Q16 28 22 10Q23 2 0 0" fill="#e7bbeb" stroke="#a985b2" stroke-width="2"/><path d="M0-7v19" stroke="#906881" stroke-width="3" stroke-linecap="round"/></g></g>',
- hollow:'<g class="surprise-art"><path d="M-24 25L-21-25Q-8-33 0-27Q9-34 20-23L25 25Z" fill="#b39575" stroke="#866b55" stroke-width="2"/><ellipse cy="5" rx="14" ry="17" fill="#735a51"/><g class="surprise-bird"><ellipse cy="5" rx="10" ry="9" fill="#f7d085"/><circle cx="-2" cy="0" r="2" fill="#6b514d"/><path d="M9 2l7 4-7 3Z" fill="#d99366"/></g></g>'
+ const entries={
+  fish:{name:'小金鱼',level:1,aria:'河里的小金鱼'},
+  hollow:{name:'树洞小黄鸟',level:1,aria:'树洞里的小黄鸟'},
+  chime:{name:'彩色风铃',level:2,aria:'广场上的彩色风铃'},
+  songbird:{name:'音乐小蓝鸟',level:2,aria:'会唱歌的小蓝鸟'}
  };
- function spot(id,x,y){return '<g class="scene-surprise" data-surprise="'+id+'" role="button" tabindex="0" aria-label="'+labels[id]+'" transform="translate('+x+' '+y+')"><rect x="-34" y="-36" width="68" height="69" rx="16" fill="#fff" fill-opacity="0"/>'+shapes[id]+'<g class="surprise-stars" fill="#fff1ac"><path d="M-30-24l3 5 5 3-5 2-3 5-2-5-5-2 5-3ZM32-28l3 5 5 3-5 2-3 5-2-5-5-2 5-3Z"/></g></g>'}
- function markup(page){const river=['intro','bridge','arrival'].includes(page);return spot('flower',river?45:62,470)+spot('butterfly',river?655:610,river?192:156)+spot('hollow',river?660:56,river?470:322)}
- function activate(el){if(!el)return;el.classList.remove('surprised');void el.getBoundingClientRect();el.classList.add('surprised')}
- return {markup,activate};
+ const bird=(color,wing,belly)=>'<g stroke="#9a765c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M-17 5l-13-10 4 15 12 1Z" fill="'+wing+'"/><ellipse cx="-2" cy="5" rx="19" ry="14" fill="'+color+'"/><circle cx="12" cy="-7" r="13" fill="'+color+'"/><path d="M20-8l13 5-12 5Z" fill="#e7a45c"/><ellipse cx="1" cy="9" rx="12" ry="9" fill="'+belly+'" stroke="none"/><path d="M-12 0Q3-6 7 6Q-2 15-12 5Z" fill="'+wing+'"/><circle cx="15" cy="-10" r="2.7" fill="#524c50" stroke="none"/><circle cx="14" cy="-11" r=".8" fill="#fff" stroke="none"/><path d="M-4 18v5l-5 2m12-7v5l5 2" fill="none"/></g>';
+ const shapes={
+  fish:'<g stroke="#b47756" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 0L-32-14Q-24-1-32 14L-16 6Z" fill="#eeb670"/><ellipse cx="0" cy="2" rx="21" ry="14" fill="#f6cc79"/><path d="M-6-9Q-3-22 7-13L13-8" fill="#eca16f"/><path d="M0 6q-10 4-9 10 8-1 13-7" fill="#e9a56e"/><ellipse cx="9" cy="-2" rx="3.4" ry="4.4" fill="#5d5751" stroke="none"/><circle cx="8" cy="-4" r="1.2" fill="#fff7df" stroke="none"/><path d="M14 6q4 3 7-1" fill="none"/></g>',
+  hollow:bird('#f5cf80','#dca45f','#fff0b5'),
+  chime:'<g stroke="#927451" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M0-29v10" fill="none"/><path d="M-25-15Q0-35 25-15L20-9H-20Z" fill="#e6c189"/><path d="M-17-9v12m0 15v9M0-9v9m0 25v6M17-9v12m0 15v9" fill="none"/><rect x="-23" y="1" width="12" height="22" rx="5" fill="#e2a3a8"/><rect x="-6" y="0" width="12" height="27" rx="5" fill="#8ebbb4"/><rect x="11" y="3" width="12" height="20" rx="5" fill="#f3ce80"/><path d="M0 30l-5 8 5 5 5-5Z" fill="#dba66e"/></g>',
+  songbird:bird('#92b7d9','#6e95b9','#deedf1')
+ };
+ const stump='<g stroke="#957557" stroke-width="2.4" stroke-linecap="round"><path d="M-26 26L-22-24Q-15-30-8-25Q0-33 8-25Q15-30 22-24L26 26Q0 34-26 26Z" fill="#bd9c78"/><ellipse cy="-24" rx="22" ry="8" fill="#e4c59b"/><ellipse cy="-24" rx="12" ry="4" fill="none" stroke="#b9976e"/><path d="M-18-12l-3 30m39-30 3 30" fill="none" stroke="#a28869"/><path d="M-12 19V6Q-12-8 0-8T12 6V19Z" fill="#725b4d"/></g>';
+ const ripple='<g class="discovery-ripple" fill="none" stroke="#e1f4dc" stroke-width="2"><ellipse cy="17" rx="28" ry="7"/><path d="M-19 12l-8-9M20 12l8-9M0 13v-13"/></g>';
+ function icon(id){return '<svg viewBox="-40 -44 80 90" aria-hidden="true">'+(shapes[id]||'')+'</svg>'}
+ function spot(id,x,y){
+  const target=entries[id],found=typeof playCollection!=='undefined'&&playCollection.has(id);
+  const backdrop=id==='hollow'?stump:id==='fish'?'<ellipse cy="14" rx="28" ry="5" stroke="#d7e7d0" stroke-width="1.4" fill="none" opacity=".6"/>':'';
+  if(found)return id==='hollow'?'<g transform="translate('+x+' '+y+')" aria-hidden="true">'+stump+'</g>':'';
+  return '<g class="scene-surprise discovery-'+id+'" data-surprise="'+id+'" role="button" tabindex="0" aria-label="'+target.aria+'" transform="translate('+x+' '+y+')"><rect x="-40" y="-42" width="80" height="82" rx="16" fill="#fff" fill-opacity="0"/>'+backdrop+'<g class="discovery-object">'+shapes[id]+'</g>'+(id==='fish'?ripple:'')+'<g class="surprise-stars" fill="#fff1ac"><path d="M-30-24l3 5 5 3-5 2-3 5-2-5-5-2 5-3ZM32-28l3 5 5 3-5 2-3 5-2-5-5-2 5-3Z"/></g></g>';
+ }
+ function markup(page){if(['intro','bridge','arrival'].includes(page))return spot('fish',385,443)+spot('hollow',654,479);if(['puzzle','band','end'].includes(page))return spot('chime',596,182)+spot('songbird',56,308);return ''}
+ function activate(el){
+  if(!el)return false;const id=el.dataset.surprise;if(!entries[id]||!playCollection.discover(id))return false;
+  const target=document.getElementById('openCollection');el.classList.add('discovery-caught');el.setAttribute('aria-disabled','true');el.removeAttribute('tabindex');el.style.pointerEvents='none';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const land=()=>{if(!playCollection.has(id))return;if(el.isConnected){if(id==='hollow'){el.innerHTML=stump;el.removeAttribute('data-surprise');el.removeAttribute('role');el.removeAttribute('aria-label')}else el.remove()}target?.classList.remove('collection-arrival');if(target){void target.offsetWidth;target.classList.add('collection-arrival')}updateBadge();if(document.getElementById('collectionDialog')?.open)document.getElementById('collectionBody').innerHTML=playCollection.markup()};
+  const fly=()=>{
+    if(!playCollection.has(id))return;if(!el.isConnected||!target||reduced){land();return}
+    const a=el.getBoundingClientRect(),b=target.getBoundingClientRect();
+    const token=document.createElement('div');token.className='discovery-flight';token.innerHTML=icon(id);
+    token.style.left=(a.left+a.width/2-32)+'px';token.style.top=(a.top+a.height/2-32)+'px';
+    token.style.setProperty('--fly-x',(b.left+b.width/2-a.left-a.width/2)+'px');token.style.setProperty('--fly-y',(b.top+b.height/2-a.top-a.height/2)+'px');
+    document.body.appendChild(token);el.querySelector('.discovery-object')?.classList.add('discovery-gone');
+    let done=false;const end=()=>{if(done)return;done=true;token.remove();land()};token.addEventListener('animationend',end,{once:true});setTimeout(end,1100);
+  };
+  if(reduced)land();else setTimeout(fly,520);return true
+ }
+ function updateBadge(){const b=typeof document!=='undefined'?document.getElementById('discoveryCount'):null;if(b)b.textContent=playCollection.discoveries().length+'/'+Object.keys(entries).length}
+ return {entries,markup,activate,icon,updateBadge};
 })();

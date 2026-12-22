@@ -257,3 +257,40 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 @keyframes paw-wave{50%{transform:rotate(-20deg) translateY(-2px)}}@keyframes paw-dance{40%{transform:rotate(12deg)}}
 @media(orientation:landscape) and (max-height:475px){#childWardrobeDialog{padding:7px} .child-wardrobe .doll-preview>svg{height:132px}.child-wardrobe .wardrobe-panel{grid-template-columns:78px minmax(0,1fr);gap:6px}.child-wardrobe .wardrobe-choice{min-height:38px;flex:1 1 28%}.child-wardrobe .wardrobe-choice .item-thumbnail{height:34px;max-width:53px}.wardrobe-category{padding:3px}.category-label{font-size:.72rem;margin:0 0 2px}.wardrobe-categories{gap:4px}}
 @media(prefers-reduced-motion:reduce){.animal-arm{animation:none!important}}
+
+/* V0.7: softer picture-book shapes, independent preview and gentle curiosities. */
+.cute-eye{transform-box:fill-box;transform-origin:center;animation:storybook-blink 5.4s infinite}
+.character-tiger .cute-eye{animation-delay:-1.1s}.character-monkey .cute-eye{animation-delay:-2.2s}.character-dog .cute-eye{animation-delay:-3.1s}.character-hero .cute-eye{animation-delay:-.4s}
+@keyframes storybook-blink{0%,91%,97%,100%{scale:1 1}94%{scale:1 .12}}
+.world-character.talking .cute-smile{stroke-width:3.3}
+.world-character.dancing .character-body{animation:storybook-jump .5s ease-in-out}
+@keyframes storybook-jump{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-8px) rotate(-3deg)}}
+.world-character.talking .animal-arm.right{animation:gentle-wave .85s ease-in-out infinite}
+@keyframes gentle-wave{50%{transform:rotate(-24deg)}}
+.scene-surprise{cursor:pointer;outline:none}.scene-surprise:focus-visible .surprise-art{filter:drop-shadow(0 0 3px #fff7d1)}
+.surprise-stars,.surprise-bird{opacity:0;pointer-events:none}
+.scene-surprise.surprised .surprise-stars{animation:happy-stars 1.5s ease-out}
+.scene-surprise.surprised .surprise-bird{animation:bird-peek 1.8s ease-in-out}
+.scene-surprise.surprised .surprise-flower{animation:flower-bloom 1.4s ease-out}
+.scene-surprise.surprised .surprise-wing{animation:butterfly-hop 1.8s ease-in-out}
+.surprise-flower,.surprise-wing{transform-box:fill-box;transform-origin:center}
+@keyframes happy-stars{0%{opacity:0;transform:scale(.5)}32%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.2)}}
+@keyframes bird-peek{0%,100%{opacity:0;transform:translateY(7px)}20%,80%{opacity:1;transform:translateY(0)}}
+@keyframes flower-bloom{40%{transform:scale(1.4) rotate(15deg)}80%{transform:scale(1.1)}}
+@keyframes butterfly-hop{35%{transform:translate(-12px,-22px) rotate(-15deg) scaleX(.7)}65%{transform:translate(12px,-25px) rotate(12deg) scaleX(1.1)}}
+.idle-nudge{animation:storybook-nudge .8s ease-in-out 3!important}
+@keyframes storybook-nudge{50%{filter:drop-shadow(0 0 6px #f6d06c);opacity:.72}}
+.collection-open{color:#a47d4a!important;font-size:1.2rem}
+#collectionDialog{color:#745f52;background:#fff5df;border:2px solid #d5b58c;border-radius:19px;width:min(88vw,650px);padding:15px;max-height:calc(var(--play-height,100dvh) - 16px);overflow:auto}
+#collectionDialog::backdrop{background:#304945b5}
+.collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.collect-card{position:relative;background:#f7e8ce;border-color:#d8bda2;min-height:70px;padding:4px}
+.collect-card svg{height:110px;width:100%;pointer-events:none}.collect-card span{position:absolute;top:3px;right:4px;color:#b7884e}
+.collect-card:disabled svg,.collection-item.locked svg{opacity:.22;filter:grayscale(.7)}
+.collection-items{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:11px}
+.collection-item{display:grid;place-items:center;position:relative;border:1px solid #dac4a0;border-radius:8px;background:#f9ecd3;padding:3px;min-height:52px}
+.collection-item svg{width:100%;height:48px}.collection-item span{position:absolute;top:2px;right:5px;font-size:.72rem}
+#childWardrobeDialog{width:min(95vw,880px)}.child-wardrobe .wardrobe-panel{grid-template-columns:minmax(130px,1.2fr) minmax(0,3fr)}
+.child-wardrobe .doll-preview>svg{height:275px}.child-wardrobe .wardrobe-choice{flex:1 1 28%}
+@media(orientation:landscape) and (max-height:475px){#collectionDialog{padding:7px}.collect-card svg{height:65px}.collection-item svg{height:35px}.collection-items{grid-template-columns:repeat(8,minmax(0,1fr));margin-top:5px}.collection-item{min-height:36px}.child-wardrobe .wardrobe-panel{grid-template-columns:110px minmax(0,1fr)}.child-wardrobe .doll-preview>svg{height:157px}.child-wardrobe .wardrobe-choice{flex:1 1 22%}}
+@media(prefers-reduced-motion:reduce){.cute-eye,.scene-surprise .surprise-stars,.scene-surprise .surprise-bird,.scene-surprise .surprise-wing,.scene-surprise .surprise-flower,.idle-nudge{animation:none!important}.scene-surprise.surprised .surprise-bird,.scene-surprise.surprised .surprise-stars{opacity:1}}

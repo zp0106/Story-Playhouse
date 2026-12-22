@@ -23,6 +23,6 @@ const bridgeGame=(()=>{
   travelling=true;draw('roll');onFeedback('solved');notice.textContent='小车过桥啦！';if(test){test.disabled=true;test.setAttribute('aria-disabled','true');test.classList?.add('travelling')}
   timer=setTimeout(()=>{if(travelling)onSolved(mask)},window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:2550);return true;
  }
- return {mount,press,markup,leave,reset,crossing};
+ return {mount,press,markup,leave,reset,crossing,busy:()=>travelling,isReady:()=>Boolean(crossing(mask))};
 })();
 

@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+let store={};const ctx=vm.createContext({localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v}});
+for(const f of ['princess.js','collection.js','characters.js','art.js','exploration.js','hints.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+const v=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
+assert.ok(v("princessWardrobe.get().unlocked").includes('sky'));
+assert.ok(v("princessWardrobe.get().unlocked").includes('cream-shoes'));
+assert.equal(v("princessWardrobe.equip('bow')"),false);
+assert.equal(v("princessWardrobe.reward('bridge')"),true);
+assert.equal(v("princessWardrobe.reward('bridge')"),false);
+assert.equal(v("princessWardrobe.equip('bow')"),true);
+assert.equal(v("princessWardrobe.get().equipped.headwear"),'bow');
+assert.match(v('princessWardrobe.render(0,0,1)'),/data-layer="accessory"/);
+v('princessWardrobe.reset()');assert.equal(v("princessWardrobe.equip('bow')"),false);
+assert.equal(v("playCollection.meet('rabbit')"),true);assert.equal(v("playCollection.meet('rabbit')"),false);
+assert.deepEqual(v('playCollection.get()'),['rabbit']);vm.runInContext('playCollection.reset()',ctx);assert.deepEqual(v('playCollection.get()'),[]);
+for(const kind of ['rabbit','tiger','monkey','dog']){const svg=v('animal('+JSON.stringify(kind)+',0,0,1)');assert.match(svg,/cute-eye/);assert.match(svg,/cheek/);assert.match(svg,/left-arm/);assert.match(svg,/right-arm/)}
+assert.match(v("exploration.markup('bridge')"),/data-surprise="flower"/);
+assert.match(v("exploration.markup('puzzle')"),/data-surprise="butterfly"/);
+assert.match(v("exploration.markup('end')"),/data-surprise="hollow"/);
+assert.equal(v("idleHints.next('bridge',0).target"),'board');assert.equal(v("idleHints.next('bridge',1).target"),'car');
+console.log('PASS V0.7.0 starter items, bridge reward, independent equip/reset, collection, cute animals, exploration, hints');

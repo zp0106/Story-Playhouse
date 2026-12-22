@@ -21,5 +21,5 @@ const musicPuzzle=(()=>{
  function clue(){return selected?{animal:selected,id:targets[selected]}:null}
  function preview(id){if(!icons.includes(id)||chosen().includes(id))return {kind:'unavailable'};if(!selected)return {kind:'need-animal'};candidate=id;refresh();return {kind:'preview',animal:selected,id}}
  function confirm(){if(!selected)return {kind:'need-animal'};if(!candidate)return {kind:'need-instrument'};const a=selected,id=candidate;if(!correct(a,id)){attempts++;candidate=null;if(attempts>=2)assist=targets[a];refresh();return {kind:'retry',animal:a,id,hint:assist}}matches[a]=id;selected=null;candidate=null;attempts=0;assist=null;refresh();return {kind:complete(matches)?'complete':'correct',animal:a,id}}
- return {targets,names,reset,chosen,markup,mount,choose,clue,preview,confirm,correct,complete};
+ return {targets,names,reset,chosen,markup,mount,choose,clue,preview,confirm,correct,complete,candidate:()=>candidate};
 })();

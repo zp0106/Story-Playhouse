@@ -3,12 +3,14 @@
 const princessWardrobe=(()=>{
  const key='playhouse-princess-v2',legacyKey='playhouse-princess-v1';
  const slots=[
-  {id:'dress',label:'裙子',ids:['rose','sky','mint']},
+  {id:'dress',label:'裙子',ids:['rose','sky','mint','flower-dress']},
   {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes']},
   {id:'hair',label:'发型',ids:['long-hair','bob-hair']},
-  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown']}
+  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip']}
  ];
  const items={
+  'flower-dress':{slot:'dress',name:'花仙子裙',dress:'#eab39f',shade:'#d28c88',collar:'#fbdfaf',gem:'#c38280'},
+  'flower-clip':{slot:'headwear',name:'花朵发饰'},
   rose:{slot:'dress',name:'日常玫瑰裙',dress:'#e597aa',shade:'#c56f91',collar:'#f9e5c5',gem:'#ca7695'},
   sky:{slot:'dress',name:'晴空蓝裙',dress:'#a3c6da',shade:'#759ebc',collar:'#fff2d0',gem:'#6f9fba'},
   mint:{slot:'dress',name:'雨后公主裙',dress:'#80bca8',shade:'#559c8c',collar:'#f9ebc7',gem:'#6eaa96'},
@@ -42,11 +44,12 @@ const princessWardrobe=(()=>{
  }catch{}
  function get(){return {outfit:v.equipped.dress,unlocked:v.unlocked.slice(),equipped:{...v.equipped}}}
  function equip(id){const i=items[id];if(!i||!v.unlocked.includes(id))return false;v.equipped[i.slot]=id;save();return true}
- function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:[];let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
+ function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:[];let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
  function reset(){v=defaults();save();try{localStorage.setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
  function dressArt(id){
   switch(id){
+   case 'flower-dress': return '<g data-style="flower-fairy"><path d="M-17-14Q-32-19-30-5Q-27 4-15 1H15Q27 4 30-5Q32-19 17-14Z" fill="#f8dfad"/><path d="M-15-16Q0-3 15-16L14 8Q30 11 33 27Q25 38 11 33Q0 46-11 33Q-25 38-33 27Q-30 11-14 8Z" fill="#eab39f"/><path d="M-30 18Q-17 37 0 17Q17 37 30 18L33 27Q25 38 11 33Q0 46-11 33Q-25 38-33 27Z" fill="#d28c88"/><path d="M-13 6Q0 1 13 6L17 12Q0 17-17 12Z" fill="#8aaf84"/><circle cy="9" r="5" fill="#f8dfad"/></g>';
    case 'sky': return '<g data-style="sailor"><path d="M-16-14Q0-19 16-14L24-7 23 3 15 4 16 10 31 30Q0 39-31 30L-16 10-15 4-23 3-24-7Z" fill="#a3c6da"/><path d="M-16 10H16L31 30Q0 39-31 30Z" fill="#759ebc"/><path d="M-18-14L-8 2Q0 8 8 2L18-14 10-15Q0-8-10-15Z" fill="#fff2d0"/><path d="M-7 1L0 5 7 1 4 10H-4Z" fill="#e9aa83"/><path d="M-26 26Q0 34 26 26M-14 14L-21 27M14 14L21 27" stroke="#e9f0e5" stroke-width="2" fill="none"/></g>';
    case 'mint': return '<g data-style="ballgown"><path d="M-15-14q-13-4-17 8-2 8 10 10l6-6M15-14q13-4 17 8 2 8-10 10l-6-6" fill="#b3dcc7"/><path d="M-16-14Q0-8 16-14L13 9Q27 11 29 18Q38 22 35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Q-38 22-29 18Q-27 11-13 9Z" fill="#80bca8"/><path d="M-13 9Q0 14 13 9L20 16Q4 22-20 16Z" fill="#559c8c"/><path d="M-28 23Q-16 31 0 25Q16 31 28 23L35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Z" fill="#b4dec9"/><path d="M-14-13Q0 1 14-13" fill="none" stroke="#f9ebc7" stroke-width="3"/><path d="M-6 9q-11-8-11 0t11 1Q0 9 6 10q11 7 11-1T6 9Z" fill="#f7d699"/><circle cy="9" r="3.5" fill="#f3c478"/><g fill="#f9ebc7" stroke="none"><circle cx="-17" cy="29" r="2"/><circle cy="32" r="2"/><circle cx="17" cy="29" r="2"/></g></g>';
    default: return '<g data-style="pinafore"><path d="M-16-14Q0-19 16-14L24-6 21 5H-21L-24-6Z" fill="#f9e5c5"/><path d="M-13-14h5V0H8v-14h5l5 23 9 20Q0 35-27 29L-18 9Z" fill="#e597aa"/><path d="M-19 11Q0 17 19 11L27 29Q0 35-27 29Z" fill="#c56f91"/><path d="M-14 15h9v10q-5 5-9 0ZM5 15h9v10q-4 5-9 0Z" fill="#e9a4b6" stroke="#b87890" stroke-width="1.7"/><path d="M-8-1H8V10H-8Z" fill="#f0bbca" stroke="#be7890" stroke-width="1.5"/><circle cx="-10.5" cy="-8" r="2.4" fill="#e9c78a"/><circle cx="10.5" cy="-8" r="2.4" fill="#e9c78a"/><path d="M-22 28Q0 32 22 28" fill="none" stroke="#f6c8cd" stroke-width="2.1"/></g>';
@@ -69,7 +72,7 @@ const princessWardrobe=(()=>{
    outfit:dressArt(e.dress),
    head:'<ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><g class="cute-eye"><ellipse cx="-10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><ellipse cx="10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><circle cx="-11.2" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/><circle cx="8.8" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/></g><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/>',
    'hair-front':bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>',
-   accessory:e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
+   accessory:e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
  const gStyle='stroke="'+S+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';

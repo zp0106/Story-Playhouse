@@ -1,0 +1,10 @@
+const fs=require('fs'),assert=require('assert/strict'),vm=require('vm');
+const source=fs.readFileSync('index.source.html','utf8'),app=fs.readFileSync('app.js','utf8');
+assert.match(source,/replayGarden/);assert.match(source,/gmDialog/);assert.match(app,/gardenGame\.press/);assert.match(app,/gardenState\.reset/);assert.match(app,/gardenGame\.mount/);
+const c=vm.createContext({localStorage:{getItem:()=>null,setItem(){}}});
+for(const p of ['games/garden/catalog.js','games/garden/state.js','games/garden/art.js','princess.js','world.js','characters.js','art.js','exploration.js','collection.js','gm.js','games/garden/game.js'])vm.runInContext(fs.readFileSync(p,'utf8'),c);
+const v=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',c));
+assert.match(v('gardenGame.scene()'),/gardenPlot0/);assert.match(v('gardenGame.scene()'),/data-character="pig"/);assert.match(v('gardenGame.scene()'),/data-character="hero"/);assert.match(v('gardenGame.scene()'),/data-surprise="ladybug"/);
+assert.match(v('gardenGame.markup()'),/data-garden-seed="daisy"/);assert.match(v('gardenGame.markup()'),/data-garden-tool="fertilizer"/);
+assert.equal(v("princessWardrobe.equip('flower-dress')"),false);v("princessWardrobe.reward('garden')");assert.equal(v("princessWardrobe.equip('flower-dress')"),true);assert.equal(v("princessWardrobe.equip('flower-clip')"),true);assert.match(v('princessWardrobe.render(0,0,1)'),/data-style="flower-fairy"/);assert.match(v("playCollection.markup()"),/花卉图鉴/);assert.match(v("playCollection.markup()"),/未发现/);
+console.log('PASS: real scene, tools, pig, new wardrobe, flower catalogue, ladybug and GM hooks');

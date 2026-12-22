@@ -1,6 +1,6 @@
 'use strict';
 const worldActors=(()=>{
- const names={rabbit:'小兔',hero:'小姑娘',tiger:'小虎',monkey:'小猴',dog:'小狗'};
+ const names={rabbit:'小兔',hero:'小姑娘',tiger:'小虎',monkey:'小猴',dog:'小狗',pig:'小猪'};
  const lines={
  'rabbit-wait':'你好呀！我在对岸等你。帮小车搭座桥吧！',
  hero:'你好！我是小小探险家，一起帮小兔搭桥吧！',

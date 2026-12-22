@@ -400,3 +400,34 @@ html.legacy-modal-active #book{pointer-events:none}
  .wardrobe-items .wardrobe-choice{width:100%;min-width:0;min-height:48px;padding:3px}
  .wardrobe-panel .wardrobe-choice>svg,.child-wardrobe .wardrobe-choice .item-thumbnail{width:100%;height:42px;max-width:65px}
 }
+
+/* V1.0.0 garden: actual SVG parts shared by all 21 flowers and the GM inspector. */
+.view-garden .panel{justify-content:flex-start;gap:6px}
+.garden-recipe{display:flex;align-items:center;justify-content:center;gap:4px;background:#f5e5bc;border-radius:12px;padding:3px 6px;color:#587b64;font-weight:800;min-height:36px}
+.garden-recipe svg{width:31px;height:39px}.garden-seeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:4px 0}
+.garden-choice,.garden-tools button{display:grid;place-items:center;padding:2px;min-height:44px;min-width:0;background:#fff5db;border:1px solid #b59c7e;border-radius:9px}
+.garden-choice svg{height:clamp(42px,8vh,76px);width:100%;pointer-events:none}
+.garden-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.garden-tools svg{width:100%;height:clamp(33px,6vh,60px);pointer-events:none}
+.garden-choice[aria-pressed="true"],.garden-tools button[aria-pressed="true"],.gm-toolbar button[aria-pressed="true"]{background:#eddb98;box-shadow:inset 0 0 0 2px #6a947f}
+.garden-pages{display:flex;justify-content:space-between;align-items:center;margin:3px 0}.garden-pages button{min-height:34px}
+.garden-hint{font-size:clamp(.77rem,1.3vw,1rem)!important;color:#526b5d!important;margin-top:4px!important}.garden-progress{text-align:right;color:#72866b;font-weight:750;font-size:.85rem}
+.garden-plot{cursor:pointer}.chosen-parent>ellipse{stroke:#f8e89d;stroke-width:5}
+.garden-flash .plant-movement{animation:garden-grow .55s ease-out;transform-origin:0 0}
+@keyframes garden-grow{0%{transform:scale(.65);opacity:.4}60%{transform:scale(1.08)}to{transform:scale(1);opacity:1}}
+.garden-flower-head{transform-box:fill-box;transform-origin:center}
+.pig-wave{transform-box:fill-box;transform-origin:90% 90%;animation:pig-wave 3.2s ease-in-out infinite}
+@keyframes pig-wave{0%,75%,100%{transform:rotate(0)}80%,92%{transform:rotate(12deg)}85%,97%{transform:rotate(-6deg)}}
+.garden-bee{cursor:pointer;animation:garden-bee 3.7s ease-in-out infinite}
+@keyframes garden-bee{0%,100%{translate:0 0}50%{translate:12px -9px}}
+.flower-catalogue{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:5px}
+.flower-card{min-height:65px;display:grid;place-items:center;background:#f4e7c9;border-radius:8px}
+.flower-card svg{height:62px;width:100%}.flower-locked{color:#a9a084;font-size:1.5rem}
+#gmUnlock{font-size:.76rem;color:#8a7964;border:0;min-height:34px;background:transparent}
+#gmDialog{width:min(92vw,900px);border:1px solid #b59c7e;border-radius:16px;background:#fff4dd;color:var(--ink);padding:12px}
+#gmDialog::backdrop{background:#263a3cc7}.gm-toolbar{display:flex;flex-wrap:wrap;gap:5px;position:sticky;top:0;z-index:1;background:#fff4dd;padding:4px}
+.gm-toolbar button{min-height:34px;padding:3px 7px;font-size:.85rem}.gm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px}
+.gm-grid article{background:#f4e4c4;border-radius:9px;display:grid;place-items:center;padding:5px;font-size:.75rem;text-align:center}
+.gm-preview svg{height:100px;width:76px}.gm-grid article span{min-height:24px}
+@media (orientation:landscape) and (max-height:475px){.view-garden .copy,.view-garden .kicker{display:none}.view-garden .panel h1{font-size:20px}.view-garden .panel{gap:2px;padding:1px}.garden-recipe{min-height:29px;padding:0}.garden-recipe svg{height:29px;width:25px}.garden-choice svg{height:34px}.garden-choice{min-height:43px}.garden-tools button{min-height:38px}.garden-tools svg{height:31px}.garden-seeds{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.garden-pages button{min-height:29px}.garden-progress{font-size:.7rem}.garden-hint{font-size:.76rem!important;line-height:1.2!important}}
+@media(prefers-reduced-motion:reduce){.pig-wave,.garden-flash .plant-movement,.garden-bee{animation:none!important}}

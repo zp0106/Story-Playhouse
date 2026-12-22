@@ -72,9 +72,10 @@ const audioEngine=(()=>{
    if(id!==token)return;
    if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){finish('朗读没有播出来，可以再点一次');return;}
    const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.9;
-   const zh=window.speechSynthesis.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang));if(zh.length)u.voice=zh.find(v=>/natural|premium|enhanced/i.test(v.name))||zh[0];
+   const zh=window.speechSynthesis.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang));if(zh.length)u.voice=zh.find(v=>/ting.?ting|xiaoxiao|meijia|huihui|female|晓晓|婷婷|美佳|慧慧/i.test(v.name))||zh.find(v=>/natural|premium|enhanced/i.test(v.name))||zh[0];
    u.onstart=()=>{if(id===token)onState('正在读故事')};u.onend=()=>finish('朗读结束');u.onerror=()=>finish('朗读没有播出来，可以再点一次');window.speechSynthesis.speak(u);
   };
+  if(options.native){fallback();return true}
   voice.onended=()=>finish('朗读结束');voice.onerror=null;voice.src=path('voice/'+page+'-'+(options.voice||voiceChoice()));
   voice.play()?.then(()=>{if(id===token)onState('正在读故事')},e=>{if(e?.name!=='AbortError')fallback()});
   return true;

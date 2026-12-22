@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),stage=$('stage');
-let place='home',storyRoute=true,travel=storyProgress.get().bridge,bgmOn=playSettings.get().music,audioStarted=false,pageTimer=null,activeCharacter=null,playAfterNarration=false,rewardFresh=false,candidatePrompt=false;
+let place='home',storyRoute=true,travel=storyProgress.get().bridge,bgmOn=playSettings.get().music,audioStarted=false,pageTimer=null,activeCharacter=null,playAfterNarration=false,rewardFresh=false,candidatePrompt=false,restartMode="story";
 function measureViewport(){const vv=window.visualViewport,h=Math.min(window.innerHeight,vv?.height||Infinity);if(Number.isFinite(h))document.documentElement.style.setProperty('--play-height',Math.floor(h)+'px')}
 window.visualViewport?.addEventListener('resize',measureViewport);window.addEventListener('resize',measureViewport);measureViewport();
 const canOrient=window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 680px)');
@@ -115,7 +115,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.p
 function applySettings(){const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选');$('wardrobe').innerHTML=princessWardrobe.wardrobeMarkup();$('childWardrobe').innerHTML=princessWardrobe.wardrobeMarkup()}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
- if(b.id==='restartMain'){$('restartDialog').showModal?.();return}
+ if(b.id==='restartMain'||b.id==='restartAll'){restartMode=b.id==='restartAll'?'all':'story';$('restartTitle').textContent=restartMode==='all'?'完全重置游戏？':'重新开始主线？';$('restartCopy').textContent=restartMode==='all'?'清空所有关卡进度、乐器配对、已解锁的公主裙等服装及当前穿着，恢复普通小姑娘。音量和旁白设置保留。此操作会清空已有收藏。':'清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。';$('restartConfirm').textContent=restartMode==='all'?'确认全新开始':'确认重新开始';$('restartDialog').showModal?.();return}
  if(b.id==='settingsClose'){$('settingsDialog').close();return}
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
@@ -129,7 +129,7 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
   else{rainBand.select([],0);go('band',false)}
  }
 });
-$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;unlock();go('intro',true)}});
+$('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();if(restartMode==='all'){princessWardrobe.reset();try{localStorage.removeItem('playhouse-ch1')}catch{};}bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;applySettings();unlock();go('intro',true)}});
 $('childWardrobeDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='childWardrobeClose'){$('childWardrobeDialog').close();return}if(b.dataset.outfit&&princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings();fx('match')}});
 $('settingsDialog').addEventListener('input',ev=>{if(ev.target.id==='bgVolume')playSettings.patch({bg:Number(ev.target.value)});else if(ev.target.id==='bandVolume')playSettings.patch({band:Number(ev.target.value)});else return;applySettings()});
 if(storyProgress.get().stage==='end')princessWardrobe.reward('mint');

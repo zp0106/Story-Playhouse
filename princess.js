@@ -27,5 +27,6 @@ const princessWardrobe=(()=>{
   return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character princess" data-character="hero" role="button" tabindex="0" aria-label="小姑娘，点我说话"><ellipse class="ground-shadow" cy="56" rx="29" ry="7" fill="#435c55" opacity=".26"/><rect class="character-touch" x="-46" y="-98" width="92" height="157" fill="#fff" fill-opacity="0" rx="18"/><g class="character-body character-hero">'+body+'</g></g>';
  }
  function wardrobeMarkup(){return Object.entries(outfits).map(([k,o])=>'<button type="button" class="wardrobe-choice" data-outfit="'+k+'" aria-label="'+o.name+(v.unlocked.includes(k)?'':'，庆典后解锁')+'" aria-pressed="'+(v.outfit===k)+'" '+(v.unlocked.includes(k)?'':'disabled')+'><svg viewBox="-48 -100 96 160" aria-hidden="true">'+render(0,0,1,k).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg><span>'+o.name+(v.unlocked.includes(k)?'':' 🔒')+'</span></button>').join('')}
- return {get,reward,equip,render,wardrobeMarkup,outfits};
+ function reset(){v={outfit:'rose',unlocked:['rose']};save();return get()}
+ return {get,reward,equip,render,wardrobeMarkup,outfits,reset};
 })();

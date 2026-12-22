@@ -29,4 +29,16 @@ const gardenVoice={
  "要选两朵不同的基础花，再试一次。": "character-garden-different-v100",
  "蜜蜂带来了魔法种子！选空花坛种下去，就能看见新花。": "character-garden-magic-seed-v100",
  "你好呀！我是爱种花的小猪。": "character-garden-friend-v100"
+,
+ "太棒啦，两种魔法花都开花了！第三关完成，花仙子裙和花朵发饰送给你！":"character-garden-complete-v101",
+ "第三关完成啦！还可以继续自由种花，收集更多漂亮衣服。":"character-garden-free-v101",
+ "花坛满啦。点小铲桶腾出花坛，花卉收藏不会消失。":"character-garden-full-v101",
+ "种下魔法种子，把它养开花吧！":"character-garden-seed-v101",
+ "点小蜜蜂，再点两朵不同的基础花，就能得到新的魔法种子。":"character-garden-breed-v101",
+ "小姑娘，种出两种不同的魔法花，就能完成这一关。先选种子，再点空花坛。":"character-garden-welcome-v101",
+ "你发现了六种花！小园丁草帽送给你！":"character-garden-hat-v101",
+ "你发现了十种花！小园丁背带裤送给你！":"character-garden-overalls-v101",
+ "你发现了十五种花！蝴蝶礼裙送给你！":"character-garden-butterfly-v101",
+ "所有二十一种花都找到啦！这是花园女王礼服！":"character-garden-queen-v101",
+ "新衣服送给你！点礼物盒换装吧！":"character-garden-gift-v101"
 };

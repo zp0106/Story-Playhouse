@@ -433,7 +433,22 @@ html.legacy-modal-active #book{pointer-events:none}
 @media (orientation:landscape) and (max-height:475px){.view-garden .copy,.view-garden .kicker{display:none}.view-garden .panel h1{font-size:20px}.view-garden .panel{gap:2px;padding:1px}.garden-recipe{min-height:29px;padding:0}.garden-recipe svg{height:29px;width:25px}.garden-choice svg{height:34px}.garden-choice{min-height:43px}.garden-tools button{min-height:38px}.garden-tools svg{height:31px}.garden-seeds{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.garden-pages button{min-height:29px}.garden-progress{font-size:.7rem}.garden-hint{font-size:.76rem!important;line-height:1.2!important}}
 @media(prefers-reduced-motion:reduce){.pig-wave,.garden-flash .plant-movement,.garden-bee{animation:none!important}}
 
-</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴、服饰和隐藏发现图鉴">★ <small id="discoveryCount" aria-hidden="true">0/5</small></button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V1.0.0">V1.0.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button><button id="replayGarden">第三关 · 小猪花园</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button><button id="gmUnlock" type="button" class="gm-version" aria-label="游戏版本 V1.0.0">V1.0.0</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><dialog id="gmDialog" aria-label="GM 美术验收"><div class="settings-head"><h2>GM 美术验收</h2><button id="gmClose" aria-label="关闭GM">✕</button></div><div id="gmBody"></div></dialog><script>
+/* V1.0.1: garden goal and milestone preview, isolated GM wardrobe mix. */
+.hybrid-empty{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #c4aa79;color:#bda77d}
+.garden-progress{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.next-flower-reward{display:inline-flex;align-items:center;gap:3px;background:#faeed0;padding:1px 5px;border-radius:7px}
+.next-flower-reward svg{height:26px;width:30px}
+.gm-mix{display:grid;grid-template-columns:minmax(100px,1fr) minmax(160px,2fr);gap:8px;margin-bottom:10px;background:#f4e4c4;padding:8px;border-radius:10px}
+.gm-mix-doll svg{width:100%;height:clamp(120px,30vh,238px);display:block}
+.gm-mix-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:center}
+.gm-mix-fields label{font-size:.8rem;min-width:0}
+.gm-mix-fields select{display:block;width:100%;max-width:100%;border:1px solid #b59c7e;background:#fff7e7;font:inherit;min-height:37px;border-radius:7px;padding:3px}
+.gm-mix-fields small{align-self:center;color:#8e8069}
+.gm-clothes .gm-preview svg{height:125px;width:90px}
+.gm-clothes button{font-size:.75rem;min-height:32px;padding:3px 5px}
+@media(orientation:landscape) and (max-height:475px){.gm-mix-doll svg{height:130px}.gm-mix{grid-template-columns:110px 1fr}.gm-mix-fields select{min-height:32px}.next-flower-reward svg{height:21px;width:25px}}
+
+</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴、服饰和隐藏发现图鉴">★ <small id="discoveryCount" aria-hidden="true">0/5</small></button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><span id="version" class="version-badge" aria-label="游戏版本 V1.0.1">V1.0.1</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button><button id="replayGarden">第三关 · 小猪花园</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><p class="section-label">小姑娘的衣柜</p><div id="wardrobe" class="wardrobe-grid"></div><button id="install" type="button">怎样全屏游玩</button><button id="gmUnlock" type="button" class="gm-version" aria-label="游戏版本 V1.0.1">V1.0.1</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="childWardrobeDialog" aria-label="换装衣柜"><div class="settings-head"><span aria-hidden="true" class="wardrobe-star">✧</span><button id="childWardrobeClose" aria-label="关闭衣柜">✕</button></div><div id="childWardrobe" class="wardrobe-grid child-wardrobe"></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><dialog id="gmDialog" aria-label="GM 美术验收"><div class="settings-head"><h2>GM 美术验收</h2><button id="gmClose" aria-label="关闭GM">✕</button></div><div id="gmBody"></div></dialog><script>
 /* dialog-compat.js */
 'use strict';
 // Safari before 15.4 has no native dialog API. Keep the native path on new browsers.
@@ -649,12 +664,16 @@ const storyProgress=(()=>{
 const princessWardrobe=(()=>{
  const key='playhouse-princess-v2',legacyKey='playhouse-princess-v1';
  const slots=[
-  {id:'dress',label:'裙子',ids:['rose','sky','mint','flower-dress']},
+  {id:'dress',label:'服装',ids:['rose','sky','mint','flower-dress','garden-overalls','butterfly-dress','flower-queen']},
   {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes']},
   {id:'hair',label:'发型',ids:['long-hair','bob-hair']},
-  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip']}
+  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip','garden-hat']}
  ];
  const items={
+  'garden-hat':{slot:'headwear',name:'小园丁草帽',need:6},
+  'garden-overalls':{slot:'dress',name:'小园丁背带裤',need:10},
+  'butterfly-dress':{slot:'dress',name:'蝴蝶礼裙',need:15},
+  'flower-queen':{slot:'dress',name:'花园女王礼服',need:21},
   'flower-dress':{slot:'dress',name:'花仙子裙',dress:'#eab39f',shade:'#d28c88',collar:'#fbdfaf',gem:'#c38280'},
   'flower-clip':{slot:'headwear',name:'花朵发饰'},
   rose:{slot:'dress',name:'日常玫瑰裙',dress:'#e597aa',shade:'#c56f91',collar:'#f9e5c5',gem:'#ca7695'},
@@ -690,11 +709,14 @@ const princessWardrobe=(()=>{
  }catch{}
  function get(){return {outfit:v.equipped.dress,unlocked:v.unlocked.slice(),equipped:{...v.equipped}}}
  function equip(id){const i=items[id];if(!i||!v.unlocked.includes(id))return false;v.equipped[i.slot]=id;save();return true}
- function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:[];let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
+ function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:({'garden-6':['garden-hat'],'garden-10':['garden-overalls'],'garden-15':['butterfly-dress'],'garden-21':['flower-queen']}[id]||[]);let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
  function reset(){v=defaults();save();try{localStorage.setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
  function dressArt(id){
   switch(id){
+   case 'garden-overalls': return '<g data-style="garden-overalls"><path d="M-15-15Q-23-18-30-8L-26 3-17 4H17L26 3 30-8Q23-18 15-15Z" fill="#f3e4ba"/><path d="M-27-7l5 4m49-4-5 4" stroke="#d5c095" stroke-width="1.5"/><path d="M-13-16h6v14H7v-14h6l5 20 4 13 3 22Q15 43 5 39L0 20-5 39Q-15 43-25 39L-22 17-18 4Z" fill="#86aa9c" stroke="#6f8f83"/><path d="M-18 12Q-14 15-11 15M18 12Q14 15 11 15M-5 39v-8M5 39v-8" fill="none" stroke="#537f73" stroke-width="1.6"/><path d="M-25 34Q-14 37-6 34L-5 40Q-16 43-25 40ZM5 34Q14 37 25 34V40Q15 43 5 40Z" fill="#b6cbb4" stroke="#6f8f83" stroke-width="1.5"/><rect x="-10" y="0" width="20" height="13" rx="4" fill="#a5c2ad" stroke="#668679" stroke-width="1.6"/><path d="M0 9V3M0 6q-7-6-7-1 1 4 7 3m0-2q7-7 7-1-1 4-7 3" stroke="#f7e1a0" stroke-width="1.4" fill="none"/><circle cx="-9" cy="-6" r="2.5" fill="#e6c87d"/><circle cx="9" cy="-6" r="2.5" fill="#e6c87d"/><path d="M-20 18q4 3 7 0M20 18q-4 3-7 0" fill="none" stroke="#c9dbc0" stroke-width="1.5"/></g>';
+   case 'butterfly-dress': return '<g data-style="butterfly"><path d="M-13-8Q-44-30-43-8Q-44 9-25 11L-13 5M13-8Q44-30 43-8Q44 9 25 11L13 5" fill="#c6b7da" stroke="#9c88b5"/><path d="M-33-10Q-27-14-18-6M33-10Q27-14 18-6M-33 2l11-2M33 2l-11-2" stroke="#ece0ee" fill="none" stroke-width="2"/><path d="M-13-14Q0-5 13-14L16 7Q30 13 35 31Q21 38 0 28Q-21 38-35 31Q-30 13-16 7Z" fill="#aa9bcf" stroke="#8b7da9"/><path d="M-16 9Q-24 17-30 29Q-14 31 0 21Q14 31 30 29Q24 17 16 9Z" fill="#d9c6e5" stroke="#a292bd" stroke-width="1.4"/><path d="M-12 8Q0 15 12 8L15 13Q0 20-15 13Z" fill="#f5d2ac" stroke="#bd9d91" stroke-width="1.5"/><path d="M-5 9Q-16-2-18 6Q-20 13-5 12Q0 16 5 12Q20 13 18 6Q16-2 5 9Z" fill="#f3d6a1" stroke="#bb9a77" stroke-width="1.5"/><circle cy="10" r="3" fill="#d49bab"/><g fill="#fff2d3" stroke="none"><circle cx="-23" cy="26" r="1.9"/><circle cx="23" cy="26" r="1.9"/><circle cy="24" r="1.7"/><circle cx="-27" cy="-7" r="2"/><circle cx="27" cy="-7" r="2"/></g></g>';
+   case 'flower-queen': return '<g data-style="flower-queen"><path d="M-15-16Q-31-21-34-6Q-33 3-19 4L-12-4M15-16Q31-21 34-6Q33 3 19 4L12-4" fill="#f3e4b7" stroke="#c1a879"/><path d="M-16-15Q0-5 16-15L13 6Q30 10 37 29L42 37Q24 45 0 42Q-24 45-42 37L-37 29Q-30 10-13 6Z" fill="#a7b58b" stroke="#879970"/><path d="M-13 8Q-22 19-33 36Q-15 41 0 38Q15 41 33 36Q22 19 13 8Z" fill="#f2dfb3" stroke="#c1a879" stroke-width="1.5"/><path d="M-13 8Q-29 9-39 32Q-29 35-17 24L-5 11Z M13 8Q29 9 39 32Q29 35 17 24L5 11Z" fill="#b1c59d" stroke="#879970" stroke-width="1.8"/><path d="M-29 31Q-17 35-12 40M29 31Q17 35 12 40M0 13V34" fill="none" stroke="#ceae71" stroke-width="1.4"/><path d="M-11-12Q0-2 11-12M-14 7Q0 14 14 7" fill="none" stroke="#eed397" stroke-width="3"/><g fill="#e3a6a0" stroke="#b79082" stroke-width="1.2"><circle cx="-29" cy="29" r="4"/><circle cx="-19" cy="36" r="3.3"/><circle cx="29" cy="29" r="4"/><circle cx="19" cy="36" r="3.3"/><circle cy="24" r="4"/><circle cy="7" r="5"/></g><g fill="#f9e8b5" stroke="none"><circle cx="-29" cy="29" r="1.6"/><circle cx="-19" cy="36" r="1.3"/><circle cx="29" cy="29" r="1.6"/><circle cx="19" cy="36" r="1.3"/><circle cy="24" r="1.6"/><circle cy="7" r="2"/></g><path d="M-38 38Q0 46 38 38" fill="none" stroke="#eacb8b" stroke-width="3"/></g>';
    case 'flower-dress': return '<g data-style="flower-fairy"><path d="M-17-14Q-32-19-30-5Q-27 4-15 1H15Q27 4 30-5Q32-19 17-14Z" fill="#f8dfad"/><path d="M-15-16Q0-3 15-16L14 8Q30 11 33 27Q25 38 11 33Q0 46-11 33Q-25 38-33 27Q-30 11-14 8Z" fill="#eab39f"/><path d="M-30 18Q-17 37 0 17Q17 37 30 18L33 27Q25 38 11 33Q0 46-11 33Q-25 38-33 27Z" fill="#d28c88"/><path d="M-13 6Q0 1 13 6L17 12Q0 17-17 12Z" fill="#8aaf84"/><circle cy="9" r="5" fill="#f8dfad"/></g>';
    case 'sky': return '<g data-style="sailor"><path d="M-16-14Q0-19 16-14L24-7 23 3 15 4 16 10 31 30Q0 39-31 30L-16 10-15 4-23 3-24-7Z" fill="#a3c6da"/><path d="M-16 10H16L31 30Q0 39-31 30Z" fill="#759ebc"/><path d="M-18-14L-8 2Q0 8 8 2L18-14 10-15Q0-8-10-15Z" fill="#fff2d0"/><path d="M-7 1L0 5 7 1 4 10H-4Z" fill="#e9aa83"/><path d="M-26 26Q0 34 26 26M-14 14L-21 27M14 14L21 27" stroke="#e9f0e5" stroke-width="2" fill="none"/></g>';
    case 'mint': return '<g data-style="ballgown"><path d="M-15-14q-13-4-17 8-2 8 10 10l6-6M15-14q13-4 17 8 2 8-10 10l-6-6" fill="#b3dcc7"/><path d="M-16-14Q0-8 16-14L13 9Q27 11 29 18Q38 22 35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Q-38 22-29 18Q-27 11-13 9Z" fill="#80bca8"/><path d="M-13 9Q0 14 13 9L20 16Q4 22-20 16Z" fill="#559c8c"/><path d="M-28 23Q-16 31 0 25Q16 31 28 23L35 31Q28 39 15 35Q0 43-15 35Q-28 39-35 31Z" fill="#b4dec9"/><path d="M-14-13Q0 1 14-13" fill="none" stroke="#f9ebc7" stroke-width="3"/><path d="M-6 9q-11-8-11 0t11 1Q0 9 6 10q11 7 11-1T6 9Z" fill="#f7d699"/><circle cy="9" r="3.5" fill="#f3c478"/><g fill="#f9ebc7" stroke="none"><circle cx="-17" cy="29" r="2"/><circle cy="32" r="2"/><circle cx="17" cy="29" r="2"/></g></g>';
@@ -718,7 +740,7 @@ const princessWardrobe=(()=>{
    outfit:dressArt(e.dress),
    head:'<ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><g class="cute-eye"><ellipse cx="-10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><ellipse cx="10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><circle cx="-11.2" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/><circle cx="8.8" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/></g><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/>',
    'hair-front':bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>',
-   accessory:e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
+   accessory:e.headwear==='garden-hat'?'<g data-style="garden-hat"><path d="M-26-72Q-28-90-15-95Q0-101 15-95Q28-90 26-72Z" fill="#edce8d" stroke="#b49869"/><path d="M-24-79Q0-73 24-79L26-72Q0-66-26-72Z" fill="#88a88a" stroke="#78947a" stroke-width="1.5"/><path d="M-36-73Q-22-80 0-77Q22-80 36-73Q48-66 36-63Q0-54-36-63Q-48-66-36-73Z" fill="#f1da9d" stroke="#b49869"/><path d="M-32-66Q0-60 32-66M-16-92q16-5 31 0" fill="none" stroke="#c4a36e" stroke-width="1.4"/><g transform="translate(20 -73)" stroke="#b28d68" stroke-width="1" fill="#f9e0ab"><circle cy="-4" r="4"/><circle cx="4" r="4"/><circle cy="4" r="4"/><circle cx="-4" r="4"/><circle r="2.5" fill="#df9e82"/></g></g>':e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
  const gStyle='stroke="'+S+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -729,16 +751,16 @@ const princessWardrobe=(()=>{
  }
  function thumbnail(id){
   const slot=items[id].slot,e={...v.equipped,[slot]:id},l=layers(e);let box='',body='';
-  if(slot==='dress'){box='-40 -23 80 68';body=l.outfit}
+  if(slot==='dress'){box='-48 -30 96 80';body=l.outfit}
   else if(slot==='shoes'){box='-32 31 64 29';body=l.shoes}
   else if(slot==='hair'){box='-41 -91 82 81';body=l['hair-back']+l.head+l['hair-front']}
-  else {box='-39 -101 78 82';body=l['hair-back']+l.head+l['hair-front']+l.accessory}
+  else {box='-48 -105 96 86';body=l['hair-back']+l.head+l['hair-front']+l.accessory}
   if(id==='none')body+='<circle cx="26" cy="-86" r="9" fill="#f3ead5" stroke="#688d83"/><path d="M21-91l10 10m-10 0 10-10" stroke="#688d83" stroke-width="2.5"/>';
   return '<svg class="item-thumbnail" viewBox="'+box+'" aria-hidden="true"><g '+gStyle+'>'+body+'</g></svg>'
  }
  function wardrobeMarkup(){
   const preview=render(0,0,1).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'');
-  return '<div class="wardrobe-panel"><div class="doll-preview"><svg viewBox="-48 -100 96 164" aria-hidden="true">'+preview+'</svg></div><div class="wardrobe-categories">'+slots.map(slot=>'<section class="wardrobe-category" aria-label="'+slot.label+'"><span class="category-label">'+slot.label+'</span><div class="wardrobe-items">'+slot.ids.map(id=>{const item=items[id],owned=v.unlocked.includes(id);return '<button type="button" class="wardrobe-choice" data-outfit="'+id+'" aria-label="'+item.name+(owned?'':id==='bow'?'，过桥后解锁':'，庆典后解锁')+'" aria-pressed="'+(v.equipped[slot.id]===id)+'" '+(owned?'':'disabled')+'>'+thumbnail(id)+'<span>'+item.name+(owned?'':' 🔒')+'</span></button>'}).join('')+'</div></section>').join('')+'</div></div>'
+  return '<div class="wardrobe-panel"><div class="doll-preview"><svg viewBox="-50 -105 100 169" aria-hidden="true">'+preview+'</svg></div><div class="wardrobe-categories">'+slots.map(slot=>'<section class="wardrobe-category" aria-label="'+slot.label+'"><span class="category-label">'+slot.label+'</span><div class="wardrobe-items">'+slot.ids.map(id=>{const item=items[id],owned=v.unlocked.includes(id);return '<button type="button" class="wardrobe-choice" data-outfit="'+id+'" aria-label="'+item.name+(owned?'':id==='bow'?'，过桥后解锁':item.need?'，收集'+item.need+'种不同花卉后解锁':id==='flower-dress'||id==='flower-clip'?'，完成两种魔法花后解锁':'，庆典后解锁')+'" aria-pressed="'+(v.equipped[slot.id]===id)+'" '+(owned?'':'disabled')+'>'+thumbnail(id)+'<span>'+item.name+(owned?'':' 🔒')+'</span></button>'}).join('')+'</div></section>').join('')+'</div></div>'
  }
  return {get,reward,equip,render,wardrobeMarkup,thumbnail,outfits:items,items,slots,reset};
 })();
@@ -1331,19 +1353,21 @@ const gardenCatalog=(()=>{
 /* games/garden/state.js */
 'use strict';
 const gardenState=(()=>{
- const key='playhouse-garden-v100',empty=()=>({plots:[null,null,null],seeds:[],discovered:[],complete:false});
+ const key='playhouse-garden-v100',empty=()=>({plots:[null,null,null],seeds:[],discovered:[],runHybrids:[],complete:false});
  let v=empty();const valid=id=>!!gardenCatalog.byId(id),unique=a=>Array.isArray(a)?[...new Set(a.filter(valid))]:[];
- try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d){v.discovered=unique(d.discovered);v.seeds=unique(d.seeds).filter(id=>!gardenCatalog.base.includes(id));v.plots=[0,1,2].map(i=>{const p=d.plots?.[i];return p&&valid(p.id)&&Number.isInteger(p.stage)&&p.stage>=1&&p.stage<=5?{id:p.id,stage:p.stage}:null});v.complete=!!d.complete&&v.discovered.includes(gardenCatalog.target)}}catch{}
+ try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d){v.discovered=unique(d.discovered);v.seeds=unique(d.seeds).filter(id=>!gardenCatalog.base.includes(id));v.plots=[0,1,2].map(i=>{const p=d.plots?.[i];return p&&valid(p.id)&&Number.isInteger(p.stage)&&p.stage>=1&&p.stage<=5?{id:p.id,stage:p.stage}:null});v.runHybrids=unique(Array.isArray(d.runHybrids)?d.runHybrids:v.discovered).filter(id=>!gardenCatalog.base.includes(id));v.complete=v.runHybrids.length>=2||!!d.complete}}catch{}
  function save(){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
- function get(){return {plots:v.plots.map(p=>p?{...p}:null),seeds:v.seeds.slice(),discovered:v.discovered.slice(),complete:v.complete}}
+ function get(){return {plots:v.plots.map(p=>p?{...p}:null),seeds:v.seeds.slice(),discovered:v.discovered.slice(),runHybrids:v.runHybrids.slice(),complete:v.complete}}
  const available=()=>[...gardenCatalog.base,...v.seeds];
  function plant(i,id){if(!Number.isInteger(i)||i<0||i>2||v.plots[i]||!available().includes(id))return false;v.plots[i]={id,stage:1};save();return true}
  const careTool=stage=>({1:'water',2:'fertilizer',3:'water',4:'water'})[stage]||null;
- function care(i,tool){const p=v.plots[i];if(!p||careTool(p.stage)!==tool)return false;p.stage++;if(p.stage===5){if(!v.discovered.includes(p.id))v.discovered.push(p.id);if(p.id===gardenCatalog.target)v.complete=true}save();return true}
+ function care(i,tool){const p=v.plots[i];if(!p||careTool(p.stage)!==tool)return false;p.stage++;if(p.stage===5){if(!v.discovered.includes(p.id))v.discovered.push(p.id);if(!gardenCatalog.base.includes(p.id)&&!v.runHybrids.includes(p.id))v.runHybrids.push(p.id);if(v.runHybrids.length>=2)v.complete=true}save();return true}
  function breed(i,j){const a=v.plots[i],b=v.plots[j];if(i===j||a?.stage!==5||b?.stage!==5)return null;const id=gardenCatalog.cross(a.id,b.id);if(!id)return null;if(!v.seeds.includes(id)){v.seeds.push(id);save()}return id}
  function clear(i){if(v.plots[i]?.stage!==5)return false;v.plots[i]=null;save();return true}
  function reset(all){const prior=v;v=empty();if(!all){v.discovered=prior.discovered.slice();v.seeds=prior.seeds.slice()}save();return get()}
- return {get,available,plant,care,careTool,breed,clear,reset};
+ function hybridCount(){return v.runHybrids.length}
+ function rewardIds(){return [...(v.complete?['garden']:[]),...[6,10,15,21].filter(n=>v.discovered.length>=n).map(n=>'garden-'+n)]}
+ return {get,available,plant,care,careTool,breed,clear,reset,hybridCount,rewardIds};
 })();
 
 </script><script>
@@ -1410,6 +1434,10 @@ const gameGM=(()=>{
 })();
 gameGM.register('flowers',()=>({id:'flowers',name:'花卉美术验收',items:gardenCatalog.all.map(f=>({id:f.id,name:f.name,stages:['种子','发芽','长叶','花苞','开花'],preview:stage=>gardenArt.icon(f.id,stage)}))}));
 
+// Wardrobe inspector: immutable preview values, even for unearned items.
+function gmDoll(e){return '<svg viewBox="-51 -107 102 173" aria-hidden="true">'+princessWardrobe.render(0,0,1,e).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg>'}
+gameGM.register('wardrobe',()=>({id:'wardrobe',name:'服装混搭验收',kind:'wardrobe',slots:princessWardrobe.slots,items:['flower-dress','flower-clip','garden-hat','garden-overalls','butterfly-dress','flower-queen'].map(id=>({id,name:princessWardrobe.items[id].name,stages:['上身'],preview:()=>gmDoll({...princessWardrobe.get().equipped,[princessWardrobe.items[id].slot]:id})}))}));
+
 </script><script>
 /* games/garden/voice.js */
 'use strict';
@@ -1443,6 +1471,18 @@ const gardenVoice={
  "要选两朵不同的基础花，再试一次。": "character-garden-different-v100",
  "蜜蜂带来了魔法种子！选空花坛种下去，就能看见新花。": "character-garden-magic-seed-v100",
  "你好呀！我是爱种花的小猪。": "character-garden-friend-v100"
+,
+ "太棒啦，两种魔法花都开花了！第三关完成，花仙子裙和花朵发饰送给你！":"character-garden-complete-v101",
+ "第三关完成啦！还可以继续自由种花，收集更多漂亮衣服。":"character-garden-free-v101",
+ "花坛满啦。点小铲桶腾出花坛，花卉收藏不会消失。":"character-garden-full-v101",
+ "种下魔法种子，把它养开花吧！":"character-garden-seed-v101",
+ "点小蜜蜂，再点两朵不同的基础花，就能得到新的魔法种子。":"character-garden-breed-v101",
+ "小姑娘，种出两种不同的魔法花，就能完成这一关。先选种子，再点空花坛。":"character-garden-welcome-v101",
+ "你发现了六种花！小园丁草帽送给你！":"character-garden-hat-v101",
+ "你发现了十种花！小园丁背带裤送给你！":"character-garden-overalls-v101",
+ "你发现了十五种花！蝴蝶礼裙送给你！":"character-garden-butterfly-v101",
+ "所有二十一种花都找到啦！这是花园女王礼服！":"character-garden-queen-v101",
+ "新衣服送给你！点礼物盒换装吧！":"character-garden-gift-v101"
 };
 
 </script><script>
@@ -1453,10 +1493,12 @@ const gardenGame=(()=>{
  let seed='daisy',tool='seed',parent=null,seedPage=0,refs=null,flash=-1,notice='';
  const page={k:'第三关 · 小猪的魔法花园',title:'一起种魔法花',text:'和小猪种花，用小蜜蜂组合两种花。'};
  const cue=text=>{const asset=typeof gardenVoice!=='undefined'?gardenVoice[text]:null;return {text,name:'小猪',asset,native:!asset,fixed:true}};
- function help(){const s=gardenState.get();if(s.complete)return '花园真漂亮！试试其它花朵组合吧。';if(s.seeds.includes(gardenCatalog.target))return '种下刚刚得到的魔法种子，把它养开花吧！';const grown=s.plots.filter(p=>p?.stage===5&&gardenCatalog.base.includes(p.id));if(grown.length>=2)return '点小蜜蜂，再点两朵不同的基础花，就能得到新种子。小猪想要小雏菊和郁金香的组合。';if(s.plots.some(p=>p&&p.stage<5))return '看花坛旁的小图标，浇水或者施一点肥，让花慢慢长大。';return '我想要小雏菊和郁金香的魔法花。先点一种种子，再点空花坛。'};
+ function help(){const s=gardenState.get();if(s.complete)return '第三关完成啦！还可以继续自由种花，收集更多漂亮衣服。';if(s.plots.every(p=>p?.stage===5))return '花坛满啦。点小铲桶腾出花坛，花卉收藏不会消失。';if(s.plots.some(p=>p&&p.stage<5))return '看花坛旁的小图标，浇水或者施一点肥，让花慢慢长大。';if(s.seeds.some(id=>!s.runHybrids.includes(id)))return '种下魔法种子，把它养开花吧！';const grown=s.plots.filter(p=>p?.stage===5&&gardenCatalog.base.includes(p.id));if(grown.length>=2)return '点小蜜蜂，再点两朵不同的基础花，就能得到新的魔法种子。';return '小姑娘，种出两种不同的魔法花，就能完成这一关。先选种子，再点空花坛。'}
  const pos=[[245,318],[390,310],[350,438]];
  function scene(){let s=gardenState.get();return '<svg class="scene-svg garden-scene" viewBox="0 0 700 520" preserveAspectRatio="xMidYMid meet" role="group" aria-label="小猪花园，三个花坛">'+worldScenery.defs(false)+worldScenery.sky(false)+worldScenery.hills()+worldScenery.details(false)+house(573,230,.8)+'<path d="M0 520V410Q190 280 350 310Q520 285 700 423V520Z" fill="#ddc098"/><path d="M30 520Q234 360 350 345Q500 375 670 520" fill="#ead1a8"/><g stroke="#b69a7f" stroke-width="2" fill="#e6ccaa">'+Array.from({length:13},(_,i)=>'<rect x="'+(140+i*34)+'" y="219" width="9" height="60" rx="4"/>').join('')+'<rect x="132" y="236" width="432" height="9" rx="4"/><rect x="132" y="259" width="432" height="9" rx="4"/></g>'+worldScenery.flora(false)+pos.map(([x,y],i)=>{let p=s.plots[i],t=p?gardenState.careTool(p.stage):null;return '<g transform="translate('+x+' '+y+')" data-world-action="gardenPlot'+i+'" role="button" tabindex="0" aria-label="花坛 '+(i+1)+(p?'，'+gardenCatalog.byId(p.id).name+'，'+['','种子','发芽','长叶','花苞','开花'][p.stage]:'，空花坛')+'" class="garden-plot '+(parent===i?'chosen-parent ':'')+(flash===i?'garden-flash':'')+'"><ellipse cy="13" rx="64" ry="20" fill="#857561" opacity=".2"/><ellipse cy="7" rx="62" ry="18" fill="#997961" stroke="#8b705a" stroke-width="2"/><ellipse rx="62" ry="18" fill="#c6a182" stroke="#a1836a" stroke-width="3"/><ellipse rx="49" ry="12" fill="#a18067"/><rect x="-65" y="-105" width="130" height="128" rx="22" fill="white" fill-opacity="0"/>'+(p?'<g class="plant-movement">'+gardenArt.plant(p.id,p.stage)+'</g>':'<path d="M-12 0H12M0-10V10" stroke="#f6e7bf" stroke-width="3" stroke-linecap="round"/>')+(t?'<g transform="translate(48 -20) scale(.3)"><circle r="49" fill="#fff1cf" stroke="#c4a97c" stroke-width="3"/>'+gardenArt.tool(t).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g>':'')+'</g>'}).join('')+princessWardrobe.render(100,371,.8)+gardenArt.pig(597,351,.79)+storyBook('read','读给我听',52,48)+rewardChest()+exploration.markup('garden')+'<g transform="translate(355 157)" class="garden-bee" data-world-action="gardenBee" role="button" tabindex="0" aria-label="请小蜜蜂授粉"><circle r="28" fill="#fff1bd" opacity=".4"/><g transform="scale(.6)">'+gardenArt.tool('bee').replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</g></g></svg>'}
- function markup(){const ids=gardenState.available(),pages=Math.ceil(ids.length/6),s=gardenState.get(),a=ids.slice(seedPage*6,seedPage*6+6);return '<div class="garden-recipe" aria-label="小猪想要的花">'+(s.complete?'<span>✿ 花园开花啦！</span>':gardenArt.icon('daisy')+'<span>＋</span>'+gardenArt.icon('tulip')+'<span>＝</span>'+gardenArt.icon(gardenCatalog.target))+'</div><div class="garden-seeds" role="group" aria-label="选择种子">'+a.map(id=>'<button type="button" class="garden-choice" data-garden-seed="'+id+'" aria-label="'+gardenCatalog.byId(id).name+'种子" aria-pressed="'+(tool==='seed'&&seed===id)+'">'+gardenArt.icon(id)+'</button>').join('')+'</div>'+(pages>1?'<div class="garden-pages"><button id="gardenPrev" aria-label="上一页种子" '+(seedPage===0?'disabled':'')+'>‹</button><span>'+ (seedPage+1)+'/'+pages+'</span><button id="gardenNext" aria-label="下一页种子" '+(seedPage>=pages-1?'disabled':'')+'>›</button></div>':'')+'<div class="garden-tools">'+['water','fertilizer','bee','clear'].map((id,i)=>'<button type="button" data-garden-tool="'+id+'" aria-label="'+['浇水','施肥','小蜜蜂授粉','腾出花坛'][i]+'" aria-pressed="'+(tool===id)+'">'+gardenArt.tool(id)+'</button>').join('')+'</div><div class="garden-progress" aria-label="花卉收藏">'+s.discovered.length+' / 21 ✿</div><p class="garden-hint" aria-live="polite">'+(notice||help())+'</p>';}
+ const milestones=[{n:6,id:'garden-hat'},{n:10,id:'garden-overalls'},{n:15,id:'butterfly-dress'},{n:21,id:'flower-queen'}];
+ function nextReward(s){const m=milestones.find(x=>s.discovered.length<x.n);return m?'<span class="next-flower-reward">'+princessWardrobe.thumbnail(m.id)+'<b>'+s.discovered.length+'/'+m.n+'</b></span>':'<span>所有花园服饰已获得！</span>'}
+ function markup(){const ids=gardenState.available(),pages=Math.ceil(ids.length/6),s=gardenState.get(),a=ids.slice(seedPage*6,seedPage*6+6);return '<div class="garden-recipe" aria-label="魔法花通关进度">'+(s.complete?'<span>✓ 第三关完成 · 自由花园</span>':'<span>魔法花</span>'+Array.from({length:2},(_,i)=>s.runHybrids[i]?gardenArt.icon(s.runHybrids[i]):'<span class="hybrid-empty">✿</span>').join('')+'<span>'+Math.min(2,s.runHybrids.length)+'/2</span>')+'</div><div class="garden-seeds" role="group" aria-label="选择种子">'+a.map(id=>'<button type="button" class="garden-choice" data-garden-seed="'+id+'" aria-label="'+gardenCatalog.byId(id).name+'种子" aria-pressed="'+(tool==='seed'&&seed===id)+'">'+gardenArt.icon(id)+'</button>').join('')+'</div>'+(pages>1?'<div class="garden-pages"><button id="gardenPrev" aria-label="上一页种子" '+(seedPage===0?'disabled':'')+'>‹</button><span>'+ (seedPage+1)+'/'+pages+'</span><button id="gardenNext" aria-label="下一页种子" '+(seedPage>=pages-1?'disabled':'')+'>›</button></div>':'')+'<div class="garden-tools">'+['water','fertilizer','bee','clear'].map((id,i)=>'<button type="button" data-garden-tool="'+id+'" aria-label="'+['浇水','施肥','小蜜蜂授粉','腾出花坛'][i]+'" aria-pressed="'+(tool===id)+'">'+gardenArt.tool(id)+'</button>').join('')+'</div><div class="garden-progress" aria-label="花卉收藏">'+s.discovered.length+' / 21 ✿ '+nextReward(s)+'</div><p class="garden-hint" aria-live="polite">'+(notice||help())+'</p>';}
  function refresh(){if(!refs)return;refs.art.innerHTML=scene();refs.panel.innerHTML=markup();flash=-1}
  function mount(r){refs=r;seed='daisy';tool='seed';parent=null;seedPage=0;flash=-1;notice='';refresh()}
  function leave(){refs=null;parent=null}
@@ -1470,7 +1512,7 @@ const gardenGame=(()=>{
   if(tool==='water'||tool==='fertilizer'){
    if(!gardenState.care(i,tool)){say(!p?'这里还没有种子。先选种子种下去。':p.stage===5?'花已经开啦，可以请蜜蜂来帮忙。':gardenState.careTool(p.stage)==='fertilizer'?'小苗需要一点肥料。':'它需要喝一点水。','retry');return true}
    const now=gardenState.get(),stage=now.plots[i].stage;flash=i;
-   if(stage===5){const fresh=!before.discovered.includes(p.id);tool='bee';if(now.complete&&!before.complete){refs.reward?.();say('太棒啦！这是我想要的魔法花！送你花仙子裙和花朵发饰。点礼物盒换装吧！','reward')}else{say(fresh?'开花啦！新花已经进入你的花卉图鉴。':'花开啦！试试看小蜜蜂能带来什么。');}if(fresh)refs?.discover?.(i,p.id);return true}
+   if(stage===5){const fresh=!before.discovered.includes(p.id);tool='bee';const awards=refs.reward?.()||[];if(now.complete&&!before.complete){say('太棒啦，两种魔法花都开花了！第三关完成，花仙子裙和花朵发饰送给你！','reward')}else if(awards.length){const texts={'garden-6':'你发现了六种花！小园丁草帽送给你！','garden-10':'你发现了十种花！小园丁背带裤送给你！','garden-15':'你发现了十五种花！蝴蝶礼裙送给你！','garden-21':'所有二十一种花都找到啦！这是花园女王礼服！'};say(texts[awards[0]]||'新衣服送给你！点礼物盒换装吧！','reward')}else{say(fresh?'开花啦！新花已经进入你的花卉图鉴。':'花开啦！试试看小蜜蜂能带来什么。');}if(fresh)refs?.discover?.(i,p.id);return true}
    tool=gardenState.careTool(stage);say(['','','发芽啦！给小苗施一点肥。','长出叶子啦！再浇一点水。','花苞出来啦！再给它一点水，就要开花了。'][stage]);return true
   }
   if(tool==='clear'){if(gardenState.clear(i)){tool='seed';say('现在可以种新的花啦！')}else say('等花开了再腾出花坛吧。','retry');return true}
@@ -1526,13 +1568,13 @@ function playCelebration(){
  stopVoice();audioEngine.background('band');
  if(rainBand.replay(()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='谢幕啦！还可以自己编一首新曲。'},()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='声音没播出来，再点一次试试。'},$('art')))$('notice').textContent='你的庆典曲正在响。';
 }
-function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed)}
+function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return p.stage==='end'?'garden':p.stage}
 function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
 function finishPuzzle(){
  const route=storyRoute,order=musicPuzzle.chosen();
- if(route){rewardFresh=princessWardrobe.reward('mint');applySettings()}
+ if(route){rewardFresh=princessWardrobe.reward('mint');applySettings();rainBand.select(order,0);playAfterNarration=false;go('garden',true);return}
  rainBand.select(order,0);playAfterNarration=true;
- go('end',route);
+ go('end',false);
 }
 function go(to,route=storyRoute){
  if(!chapterOne.pages[to]&&to!=='garden')return;
@@ -1549,8 +1591,8 @@ function go(to,route=storyRoute){
  const gameButtons=to==='band'?v.buttons:[];
  const navButtons=to==='bridge'||to==='end'?v.buttons:[];
  stage.className='view-'+to;
- stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+(to==='end'&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
- if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:()=>{princessWardrobe.reward('garden');applySettings()}});
+ stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+((to==='end'||to==='garden')&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
+ if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards});
  if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
  if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
@@ -1587,6 +1629,7 @@ function animateGardenDiscovery(i,id){
  const source=$('art')?.querySelector?.('[data-world-action="gardenPlot'+i+'"] .garden-plant'),target=$('openCollection');if(!source||!target||!document.createElement||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),token=document.createElement('div');token.className='discovery-flight';token.innerHTML=gardenArt.icon(id);token.style.left=(a.left+a.width/2-32)+'px';token.style.top=(a.top+a.height/2-32)+'px';token.style.setProperty('--fly-x',(b.left+b.width/2-a.left-a.width/2)+'px');token.style.setProperty('--fly-y',(b.top+b.height/2-a.top-a.height/2)+'px');document.body.appendChild(token);let done=false;const end=()=>{if(done)return;done=true;token.remove();target.classList.remove('collection-arrival');void target.offsetWidth;target.classList.add('collection-arrival')};token.addEventListener('animationend',end,{once:true});setTimeout(end,1100);
 }
+function syncGardenRewards(){const fresh=gardenState.rewardIds().filter(id=>princessWardrobe.reward(id));applySettings();return fresh}
 function showWardrobe(){applySettings();$('childWardrobeDialog').showModal?.()}
 function handleAction(b){
  lastInteraction=Date.now();
@@ -1598,7 +1641,7 @@ function handleAction(b){
  if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
  if(b.id==='gameGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true);return}
  if(place==='garden'&&gardenGame.press(b))return
- if(b.id==='begin'){rewardFresh=false;restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true);return}
+ if(b.id==='begin'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true);return}
  if(b.id==='gameBridge'){bridgeGame.reset();go('bridge',storyRoute);bridgeGame.press({id:'test',dataset:{}},solveBridge);return}
  if(place==='bridge'&&(b.dataset.board||b.id==='test')){stopVoice();audioEngine.background(place);if(bridgeGame.press(b,solveBridge,bridgeFeedback))return}
  if(place==='puzzle'&&b.dataset.match){audition(b.dataset.match);return}
@@ -1627,7 +1670,7 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
  if(b.dataset.outfit){if(princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings()}return}
  if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'){
   $('settingsDialog').close();unlock();
-  if(b.id==='resumeMain'){restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true)}
+  if(b.id==='resumeMain'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true)}
   else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
   else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
   else if(b.id==='replayGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true)}
@@ -1652,13 +1695,22 @@ if(typeof setInterval==='function')setInterval(checkIdle,1000);
 const savedStage=storyProgress.get().stage;if(['puzzle','end','garden'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(['end','garden'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
 
 // GM is an inspector only. It never calls a gameplay mutation.
-let gmStage=5,gmTimer=null,gmModuleIndex=0;
-function gmRender(){const mods=gameGM.modules(),m=mods[gmModuleIndex];if(!m)return; $('gmBody').innerHTML='<div class="gm-toolbar">'+mods.map((mod,i)=>'<button data-gm-module="'+i+'" aria-pressed="'+(i===gmModuleIndex)+'">'+mod.name+'</button>').join('')+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div><div class="gm-grid">'+m.items.map(item=>'<article><div class="gm-preview">'+item.preview(gmStage)+'</div><span>'+item.name+'</span></article>').join('')+'</div>'}
+let gmStage=5,gmTimer=null,gmModuleIndex=0,gmDraft=null;
+function gmRender(){
+ const mods=gameGM.modules(),m=mods[gmModuleIndex];if(!m)return;
+ const nav='<div class="gm-toolbar">'+mods.map((mod,i)=>'<button data-gm-module="'+i+'" aria-pressed="'+(i===gmModuleIndex)+'">'+mod.name+'</button>').join('');
+ const cards='<div class="gm-grid '+(m.kind==='wardrobe'?'gm-clothes':'')+'">'+m.items.map(item=>'<article><div class="gm-preview">'+item.preview(gmStage)+'</div><span>'+item.name+'</span>'+(m.kind==='wardrobe'?'<button data-gm-try="'+item.id+'">混搭试穿</button>':'')+'</article>').join('')+'</div>';
+ if(m.kind==='wardrobe'){
+  if(!gmDraft)gmDraft={...princessWardrobe.get().equipped};
+  $('gmBody').innerHTML=nav+'</div><div class="gm-mix"><div class="gm-mix-doll">'+gmDoll(gmDraft)+'</div><div class="gm-mix-fields">'+m.slots.map(slot=>'<label>'+slot.label+'<select data-gm-slot="'+slot.id+'" aria-label="GM '+slot.label+'">'+slot.ids.map(id=>'<option value="'+id+'" '+(gmDraft[slot.id]===id?'selected':'')+'>'+princessWardrobe.items[id].name+'</option>').join('')+'</select></label>').join('')+'<button id="gmMixReset">恢复当前穿着</button><small>仅预览，不保存</small></div></div>'+cards;
+ }else $('gmBody').innerHTML=nav+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div>'+cards;
+}
 function gmStop(){clearTimeout(gmTimer);gmTimer=null}
-function openGM(){gmStage=5;gmModuleIndex=0;gmRender();$('gmDialog').showModal()}
-function closeGM(){gmStop();gameGM.close();if($('gmDialog').open)$('gmDialog').close()}
+function openGM(){gmStage=5;gmModuleIndex=0;gmDraft={...princessWardrobe.get().equipped};gmRender();$('gmDialog').showModal()}
+function closeGM(){gmStop();gmDraft=null;gameGM.close();if($('gmDialog').open)$('gmDialog').close()}
 $('gmDialog').addEventListener('close',()=>{gmStop();gameGM.close()});
-$('gmDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='gmClose'){closeGM();return}gmStop();if(b.dataset.gmModule!==undefined){gmModuleIndex=Number(b.dataset.gmModule);gmRender()}else if(b.dataset.gmStage){gmStage=Number(b.dataset.gmStage);gmRender()}else if(b.id==='gmAnimate'){gmStage=1;const step=()=>{if(!$('gmDialog').open)return;gmRender();if(gmStage<5){gmStage++;gmTimer=setTimeout(step,800)}};step()}});
-applySettings();fit();exploration.updateBadge();go('home');
+$('gmDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='gmClose'){closeGM();return}gmStop();if(b.id==='gmMixReset'){gmDraft={...princessWardrobe.get().equipped};gmRender()}else if(b.dataset.gmTry){const item=princessWardrobe.items[b.dataset.gmTry];if(item){gmDraft[item.slot]=b.dataset.gmTry;gmRender()}}else if(b.dataset.gmModule!==undefined){gmModuleIndex=Number(b.dataset.gmModule);gmRender()}else if(b.dataset.gmStage){gmStage=Number(b.dataset.gmStage);gmRender()}else if(b.id==='gmAnimate'){gmStage=1;const step=()=>{if(!$('gmDialog').open)return;gmRender();if(gmStage<5){gmStage++;gmTimer=setTimeout(step,800)}};step()}});
+$('gmDialog').addEventListener('change',ev=>{const el=ev.target,slot=el.dataset?.gmSlot,item=princessWardrobe.items[el.value];if(gmDraft&&slot&&item?.slot===slot){gmDraft[slot]=el.value;gmRender()}});
+syncGardenRewards();fit();exploration.updateBadge();go('home');
 
 </script><script>window.addEventListener("load",()=>{if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(()=>{});},{once:true});</script></body></html>

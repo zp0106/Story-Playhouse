@@ -39,13 +39,13 @@ function playCelebration(){
  stopVoice();audioEngine.background('band');
  if(rainBand.replay(()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='谢幕啦！还可以自己编一首新曲。'},()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='声音没播出来，再点一次试试。'},$('art')))$('notice').textContent='你的庆典曲正在响。';
 }
-function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed)}
+function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return p.stage==='end'?'garden':p.stage}
 function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
 function finishPuzzle(){
  const route=storyRoute,order=musicPuzzle.chosen();
- if(route){rewardFresh=princessWardrobe.reward('mint');applySettings()}
+ if(route){rewardFresh=princessWardrobe.reward('mint');applySettings();rainBand.select(order,0);playAfterNarration=false;go('garden',true);return}
  rainBand.select(order,0);playAfterNarration=true;
- go('end',route);
+ go('end',false);
 }
 function go(to,route=storyRoute){
  if(!chapterOne.pages[to]&&to!=='garden')return;
@@ -62,8 +62,8 @@ function go(to,route=storyRoute){
  const gameButtons=to==='band'?v.buttons:[];
  const navButtons=to==='bridge'||to==='end'?v.buttons:[];
  stage.className='view-'+to;
- stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+(to==='end'&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
- if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:()=>{princessWardrobe.reward('garden');applySettings()}});
+ stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+((to==='end'||to==='garden')&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
+ if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards});
  if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
  if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
@@ -100,6 +100,7 @@ function animateGardenDiscovery(i,id){
  const source=$('art')?.querySelector?.('[data-world-action="gardenPlot'+i+'"] .garden-plant'),target=$('openCollection');if(!source||!target||!document.createElement||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),token=document.createElement('div');token.className='discovery-flight';token.innerHTML=gardenArt.icon(id);token.style.left=(a.left+a.width/2-32)+'px';token.style.top=(a.top+a.height/2-32)+'px';token.style.setProperty('--fly-x',(b.left+b.width/2-a.left-a.width/2)+'px');token.style.setProperty('--fly-y',(b.top+b.height/2-a.top-a.height/2)+'px');document.body.appendChild(token);let done=false;const end=()=>{if(done)return;done=true;token.remove();target.classList.remove('collection-arrival');void target.offsetWidth;target.classList.add('collection-arrival')};token.addEventListener('animationend',end,{once:true});setTimeout(end,1100);
 }
+function syncGardenRewards(){const fresh=gardenState.rewardIds().filter(id=>princessWardrobe.reward(id));applySettings();return fresh}
 function showWardrobe(){applySettings();$('childWardrobeDialog').showModal?.()}
 function handleAction(b){
  lastInteraction=Date.now();
@@ -111,7 +112,7 @@ function handleAction(b){
  if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
  if(b.id==='gameGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true);return}
  if(place==='garden'&&gardenGame.press(b))return
- if(b.id==='begin'){rewardFresh=false;restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true);return}
+ if(b.id==='begin'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true);return}
  if(b.id==='gameBridge'){bridgeGame.reset();go('bridge',storyRoute);bridgeGame.press({id:'test',dataset:{}},solveBridge);return}
  if(place==='bridge'&&(b.dataset.board||b.id==='test')){stopVoice();audioEngine.background(place);if(bridgeGame.press(b,solveBridge,bridgeFeedback))return}
  if(place==='puzzle'&&b.dataset.match){audition(b.dataset.match);return}
@@ -140,7 +141,7 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
  if(b.dataset.outfit){if(princessWardrobe.equip(b.dataset.outfit)){refreshOutfit();applySettings()}return}
  if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'){
   $('settingsDialog').close();unlock();
-  if(b.id==='resumeMain'){restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true)}
+  if(b.id==='resumeMain'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true)}
   else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
   else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
   else if(b.id==='replayGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true)}
@@ -165,11 +166,20 @@ if(typeof setInterval==='function')setInterval(checkIdle,1000);
 const savedStage=storyProgress.get().stage;if(['puzzle','end','garden'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(['end','garden'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
 
 // GM is an inspector only. It never calls a gameplay mutation.
-let gmStage=5,gmTimer=null,gmModuleIndex=0;
-function gmRender(){const mods=gameGM.modules(),m=mods[gmModuleIndex];if(!m)return; $('gmBody').innerHTML='<div class="gm-toolbar">'+mods.map((mod,i)=>'<button data-gm-module="'+i+'" aria-pressed="'+(i===gmModuleIndex)+'">'+mod.name+'</button>').join('')+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div><div class="gm-grid">'+m.items.map(item=>'<article><div class="gm-preview">'+item.preview(gmStage)+'</div><span>'+item.name+'</span></article>').join('')+'</div>'}
+let gmStage=5,gmTimer=null,gmModuleIndex=0,gmDraft=null;
+function gmRender(){
+ const mods=gameGM.modules(),m=mods[gmModuleIndex];if(!m)return;
+ const nav='<div class="gm-toolbar">'+mods.map((mod,i)=>'<button data-gm-module="'+i+'" aria-pressed="'+(i===gmModuleIndex)+'">'+mod.name+'</button>').join('');
+ const cards='<div class="gm-grid '+(m.kind==='wardrobe'?'gm-clothes':'')+'">'+m.items.map(item=>'<article><div class="gm-preview">'+item.preview(gmStage)+'</div><span>'+item.name+'</span>'+(m.kind==='wardrobe'?'<button data-gm-try="'+item.id+'">混搭试穿</button>':'')+'</article>').join('')+'</div>';
+ if(m.kind==='wardrobe'){
+  if(!gmDraft)gmDraft={...princessWardrobe.get().equipped};
+  $('gmBody').innerHTML=nav+'</div><div class="gm-mix"><div class="gm-mix-doll">'+gmDoll(gmDraft)+'</div><div class="gm-mix-fields">'+m.slots.map(slot=>'<label>'+slot.label+'<select data-gm-slot="'+slot.id+'" aria-label="GM '+slot.label+'">'+slot.ids.map(id=>'<option value="'+id+'" '+(gmDraft[slot.id]===id?'selected':'')+'>'+princessWardrobe.items[id].name+'</option>').join('')+'</select></label>').join('')+'<button id="gmMixReset">恢复当前穿着</button><small>仅预览，不保存</small></div></div>'+cards;
+ }else $('gmBody').innerHTML=nav+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div>'+cards;
+}
 function gmStop(){clearTimeout(gmTimer);gmTimer=null}
-function openGM(){gmStage=5;gmModuleIndex=0;gmRender();$('gmDialog').showModal()}
-function closeGM(){gmStop();gameGM.close();if($('gmDialog').open)$('gmDialog').close()}
+function openGM(){gmStage=5;gmModuleIndex=0;gmDraft={...princessWardrobe.get().equipped};gmRender();$('gmDialog').showModal()}
+function closeGM(){gmStop();gmDraft=null;gameGM.close();if($('gmDialog').open)$('gmDialog').close()}
 $('gmDialog').addEventListener('close',()=>{gmStop();gameGM.close()});
-$('gmDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='gmClose'){closeGM();return}gmStop();if(b.dataset.gmModule!==undefined){gmModuleIndex=Number(b.dataset.gmModule);gmRender()}else if(b.dataset.gmStage){gmStage=Number(b.dataset.gmStage);gmRender()}else if(b.id==='gmAnimate'){gmStage=1;const step=()=>{if(!$('gmDialog').open)return;gmRender();if(gmStage<5){gmStage++;gmTimer=setTimeout(step,800)}};step()}});
-applySettings();fit();exploration.updateBadge();go('home');
+$('gmDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='gmClose'){closeGM();return}gmStop();if(b.id==='gmMixReset'){gmDraft={...princessWardrobe.get().equipped};gmRender()}else if(b.dataset.gmTry){const item=princessWardrobe.items[b.dataset.gmTry];if(item){gmDraft[item.slot]=b.dataset.gmTry;gmRender()}}else if(b.dataset.gmModule!==undefined){gmModuleIndex=Number(b.dataset.gmModule);gmRender()}else if(b.dataset.gmStage){gmStage=Number(b.dataset.gmStage);gmRender()}else if(b.id==='gmAnimate'){gmStage=1;const step=()=>{if(!$('gmDialog').open)return;gmRender();if(gmStage<5){gmStage++;gmTimer=setTimeout(step,800)}};step()}});
+$('gmDialog').addEventListener('change',ev=>{const el=ev.target,slot=el.dataset?.gmSlot,item=princessWardrobe.items[el.value];if(gmDraft&&slot&&item?.slot===slot){gmDraft[slot]=el.value;gmRender()}});
+syncGardenRewards();fit();exploration.updateBadge();go('home');

@@ -431,3 +431,18 @@ html.legacy-modal-active #book{pointer-events:none}
 .gm-preview svg{height:100px;width:76px}.gm-grid article span{min-height:24px}
 @media (orientation:landscape) and (max-height:475px){.view-garden .copy,.view-garden .kicker{display:none}.view-garden .panel h1{font-size:20px}.view-garden .panel{gap:2px;padding:1px}.garden-recipe{min-height:29px;padding:0}.garden-recipe svg{height:29px;width:25px}.garden-choice svg{height:34px}.garden-choice{min-height:43px}.garden-tools button{min-height:38px}.garden-tools svg{height:31px}.garden-seeds{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.garden-pages button{min-height:29px}.garden-progress{font-size:.7rem}.garden-hint{font-size:.76rem!important;line-height:1.2!important}}
 @media(prefers-reduced-motion:reduce){.pig-wave,.garden-flash .plant-movement,.garden-bee{animation:none!important}}
+
+/* V1.0.1: garden goal and milestone preview, isolated GM wardrobe mix. */
+.hybrid-empty{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #c4aa79;color:#bda77d}
+.garden-progress{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.next-flower-reward{display:inline-flex;align-items:center;gap:3px;background:#faeed0;padding:1px 5px;border-radius:7px}
+.next-flower-reward svg{height:26px;width:30px}
+.gm-mix{display:grid;grid-template-columns:minmax(100px,1fr) minmax(160px,2fr);gap:8px;margin-bottom:10px;background:#f4e4c4;padding:8px;border-radius:10px}
+.gm-mix-doll svg{width:100%;height:clamp(120px,30vh,238px);display:block}
+.gm-mix-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-content:center}
+.gm-mix-fields label{font-size:.8rem;min-width:0}
+.gm-mix-fields select{display:block;width:100%;max-width:100%;border:1px solid #b59c7e;background:#fff7e7;font:inherit;min-height:37px;border-radius:7px;padding:3px}
+.gm-mix-fields small{align-self:center;color:#8e8069}
+.gm-clothes .gm-preview svg{height:125px;width:90px}
+.gm-clothes button{font-size:.75rem;min-height:32px;padding:3px 5px}
+@media(orientation:landscape) and (max-height:475px){.gm-mix-doll svg{height:130px}.gm-mix{grid-template-columns:110px 1fr}.gm-mix-fields select{min-height:32px}.next-flower-reward svg{height:21px;width:25px}}

@@ -17,7 +17,7 @@ const rainBand=(()=>{
   if(!nodes)return;
   const lineup=nodes.lineup;if(lineup){lineup.innerHTML=stage();lineup.classList.remove('full')}
   for(const p of nodes.root?.querySelectorAll('[data-track]')||[])p.setAttribute('aria-pressed',String(draft.includes(p.dataset.track)));
-  nodes.back.disabled=nodes.storyRoute&&!draft.length;
+  if(nodes.back){nodes.back.disabled=nodes.storyRoute&&!draft.length;nodes.back.setAttribute('aria-disabled',String(nodes.back.disabled));}
   nodes.notice.textContent=draft.length?'正在排队：'+names(draft).join('、'):'只有雨声。点一件乐器加入。';
  }
  function mount(refs){nodes=refs;refresh()}
@@ -26,10 +26,10 @@ const rainBand=(()=>{
   const c=audioEngine.musicContext();
   if(!c){nodes.notice.textContent='声音没有启动，再点一下音符。';return}
   if(rainMusic.running())return;
-  rainMusic.play(c,()=>draft,{seed,onStep:(hits,combo)=>{
+  rainMusic.play(c,()=>draft,{seed,onStep:(hits,combo,step)=>{
    if(!nodes)return;
    for(const slot of nodes.lineup?.querySelectorAll('[data-performer]')||[])slot.classList.toggle('playing',hits.includes(slot.dataset.performer));
-   nodes.art.classList.toggle('combo',combo);
+   nodes.art.classList.toggle('combo',combo);worldActors.beat(nodes.art,step||0,hits);
   }});
  }
  function press(button){
@@ -41,11 +41,12 @@ const rainBand=(()=>{
   else{nodes?.lineup?.classList.add('full');nodes.notice.textContent='四个位置都坐满了，先点掉一件。';return true}
   refresh();start();return true;
  }
- function replay(onDone,onError){
+ function replay(onDone,onError,art){
   const c=audioEngine.musicContext();if(!c||!saved.length){onError();return false}
-  return rainMusic.play(c,()=>saved,{once:true,seed:savedSeed,onDone});
+  return rainMusic.play(c,()=>saved,{once:true,seed:savedSeed,onDone:()=>{worldActors.stop(art);onDone()},onStep:(hits,combo,step)=>worldActors.beat(art,step||0,hits)});
  }
- function pause(){rainMusic.stop()}
+ function pause(){rainMusic.stop();worldActors.stop(nodes?.art||document.getElementById('art'))}
  function leave(){pause();nodes=null}
  return {mount,select,selection,lockIn,chosen,markup,stage,press,leave,replay,pause,names};
 })();
+

@@ -6,7 +6,7 @@ const bridgeGame=(()=>{
  const leave=()=>{clearTimeout(timer);timer=null;travelling=false};
  const reset=()=>{leave();mask=0};
  function markup(){return '<div class="grid" aria-label="搭桥零件">'+boards.map(([s,b,icon])=>'<button class="tool pictogram" type="button" aria-label="'+s+'" data-board="'+b+'" aria-pressed="'+Boolean(mask&b)+'">'+playIcons.picture(icon)+'</button>').join('')+'</div>'}
- function draw(cls=''){if(art)art.innerHTML=scene('bridge',mask,cls)}
+ function draw(cls=''){if(art){art.innerHTML=scene('bridge',mask,cls);test=art.querySelector?.('#world-test')||test}}
  function mount(nodes){({art,notice,test,root}=nodes);notice.textContent='试试长板，或试试桥墩配两块短板。';draw()}
  function press(b,onSolved){
   if(b.dataset.board){
@@ -19,8 +19,9 @@ const bridgeGame=(()=>{
   if(b.id!=='test')return false;
   if(travelling)return true;
   if(!crossing(mask)){draw('roll-short');notice.textContent='小车先停在这里，你可以继续搭。';return true}
-  travelling=true;draw('roll');notice.textContent='小车过桥啦！';test.disabled=true;
+  travelling=true;draw('roll');notice.textContent='小车过桥啦！';if(test){test.disabled=true;test.setAttribute('aria-disabled','true')}
   timer=setTimeout(()=>{if(travelling)onSolved(mask)},window.matchMedia('(prefers-reduced-motion: reduce)').matches?180:1850);return true;
  }
  return {mount,press,markup,leave,reset,crossing};
 })();
+

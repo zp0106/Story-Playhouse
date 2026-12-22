@@ -18,7 +18,8 @@ const chapterOne={
    band:[['startBand','让乐队响起来','primary'],['resetBand','清空演奏台'],['returnSong',route?'带回庆典':'回首页']],
    end:[['playSong','听我的庆典曲','primary'],['againBand','再摆一次'],['againHome','回首页']]
   };
-  return {page:pages[page],buttons:buttons[page],art:page==='home'?scene('intro'):page==='arrival'?scene('bridge',travel,'roll'):scene(page),notice:page==='end'?'你选的乐器：'+selected.join(' · '):''}
+  return {page:pages[page],buttons:buttons[page],art:scene(page,page==='arrival'?travel:0,page==='arrival'?'arrived':'',route),notice:page==='end'?'你选的乐器：'+selected.join(' · '):''}
  },
  routeFor:{begin:['intro',true],resume:['bridge',false],directBand:['band',false],gameBridge:['bridge',true],againBridge:['bridge',true],gameBand:['band',true],againBand:['band',true],home:['home'],againHome:['home']}
 };
+

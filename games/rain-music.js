@@ -3,7 +3,7 @@
 const rainMusic=(()=>{
  const eighth=.287, timeToMidi=n=>440*2**((n-69)/12);
  const colors={glass:[[1,1,.30],[2,.2,.22],[3,.07,.09]],wood:[[.5,.8,.12],[1.5,.23,.055]],bell:[[1,.8,.39],[2.32,.32,.20],[4.1,.1,.075]],metal:[[.76,.6,.21],[1.95,.32,.13],[3.6,.22,.08]],cup:[[1,.76,.22],[2.75,.20,.13]],drum:[[.25,.8,.18],[.52,.30,.105]],chimes:[[2,.67,.41],[2.99,.22,.24]],block:[[1,.85,.19],[3.98,.19,.08]]};
- let current=null, seq=0, cachedRain=null, volume=1;
+ let current=null, seq=0, cachedRain=null, volume=1, duck=1;
  const kind=Object.fromEntries(rainScore.instruments.map(v=>[v.id,v.type]));
  function tone(run,event,when){
   const {c,instruments,sounds}=run;
@@ -50,7 +50,7 @@ const rainMusic=(()=>{
  function play(c,getOrder,{once=false,seed=0,onStep=()=>{},onDone=()=>{}}={}){
   if(!c)return false;
   stop();const bus=c.createGain();bus.gain.value=.83;bus.connect(c.destination);
-  const instruments=c.createGain();instruments.gain.value=2.8*volume;
+  const instruments=c.createGain();instruments.gain.value=2.8*volume*duck;
   if(typeof c.createDynamicsCompressor==='function'){const limiter=c.createDynamicsCompressor();limiter.threshold.value=-11;limiter.knee.value=10;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.18;instruments.connect(limiter);limiter.connect(bus)}else instruments.connect(bus);
   const a={c,bus,instruments,step:0,when:c.currentTime+.04,ui:new Set(),sounds:new Set(),rain:null,seq:++seq,pending:[]};
   current=a;ambience(a);
@@ -68,14 +68,15 @@ const rainMusic=(()=>{
      a.pending.length=0;
     }
     for(const event of n)tone(a,event,at);
-    later(()=>onStep(n.map(event=>event.instrument),rainScore.finale(order,step,cycle,seed)),at);
+    later(()=>onStep(n.map(event=>event.instrument),rainScore.finale(order,step,cycle,seed),step),at);
     a.step++;a.when+=eighth;
    }
   }
   a.timer=setInterval(pump,25);pump();return true;
  }
  function cue(id){if(current)current.pending.push(id)}
- function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume,current.c.currentTime,.045)}
- return {play,stop,running,cue,setVolume};
+ function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
+ function setDucking(on){duck=on ? .22 : 1;if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
+ return {play,stop,running,cue,setVolume,setDucking};
 })();
 

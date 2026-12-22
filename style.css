@@ -115,3 +115,60 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
  #settingsDialog{padding:10px}
  .setting-row{padding:4px 0}
 }
+
+/* V0.3.0: true illustrated bounds, not a blanket of fake background beyond the river. */
+.art{background:transparent;border:0;border-radius:0;isolation:isolate;overflow:visible}
+.art>svg.scene-svg{width:100%;height:100%;max-height:100%;min-height:0;overflow:hidden;filter:drop-shadow(0 2px 2px #5a6c6736)}
+.view-band #lineup{background:transparent;padding:2px 0;align-self:stretch}
+.world-action,.world-character{cursor:pointer;outline:none;touch-action:manipulation}
+.world-action:focus-visible .world-target,.world-character:focus-visible .character-touch,.world-action:hover .world-target{fill:#fff0b9;fill-opacity:.25;stroke:#fff2c7;stroke-width:3;stroke-dasharray:5 4}
+.world-action .world-object{transform-box:fill-box;transform-origin:center;animation:object-breathe 3s ease-in-out infinite}
+.world-action[aria-disabled=true]{opacity:.5;cursor:default}.world-action[aria-disabled=true] .world-object{animation:none}
+.world-character .character-body{transform-box:fill-box;transform-origin:center bottom;animation:actor-idle 3.7s ease-in-out infinite}
+.world-character[data-character=rabbit] .character-body{animation-delay:-.7s}.world-character[data-character=monkey] .character-body{animation-delay:-1.2s}
+.world-character.talking .character-body{animation:talk-hop .48s ease-in-out infinite}
+.world-character.dancing .character-rabbit{animation:rabbit-beat .46s ease-out}
+.world-character.dancing .character-tiger{animation:tiger-beat .46s ease-out}
+.world-character.dancing .character-monkey{animation:monkey-beat .46s ease-out}
+.world-character.dancing .character-dog{animation:dog-beat .46s ease-out}
+.hero-hand{transform-box:fill-box;transform-origin:left bottom;animation:hero-wave 2.4s ease-in-out infinite}
+.cloud-drift{animation:cloud-drift 32s ease-in-out infinite alternate}.cloud-far{animation-duration:50s;animation-direction:alternate-reverse}
+.sun-disc{animation:sunset 50s ease-in-out forwards}.moon-disc{animation:moonrise 5s ease-out both}
+.star-twinkle{animation:twinkle 4s ease-in-out infinite}
+.river-flow{animation:stream-flow 2.9s ease-in-out infinite}
+.river-ripple{transform-box:fill-box;transform-origin:center;animation:ripple 2.8s ease-out infinite}
+.bird-fly{animation:bird-flight 12s ease-in-out infinite alternate}
+.butterfly-flight{animation:flutter 5s ease-in-out infinite alternate}
+.butterfly-wing{transform-box:fill-box;transform-origin:center;animation:wings .37s ease-in-out infinite alternate}
+.ladybug-walk{animation:bug-walk 7s ease-in-out infinite alternate}
+.game-tools{display:grid;gap:clamp(6px,1vh,13px);min-width:0}
+.story-nav{display:flex;gap:8px;flex:none;border-top:2px dashed #c6b79f;padding-top:10px;margin-top:8px;justify-content:flex-end}
+.story-nav .pictogram{background:#e0e8de;border-color:#7e9b88;min-width:56px}
+@keyframes object-breathe{50%{transform:scale(1.06)}}
+@keyframes actor-idle{50%{transform:translateY(-3px) rotate(1deg)}}
+@keyframes talk-hop{45%{transform:translateY(-8px) rotate(-3deg)}}
+@keyframes rabbit-beat{40%{transform:translateY(-16px)}}
+@keyframes tiger-beat{35%{transform:rotate(-8deg)}70%{transform:rotate(6deg)}}
+@keyframes monkey-beat{35%{transform:translateY(-9px) rotate(8deg)}}
+@keyframes dog-beat{40%{transform:translateX(6px) rotate(5deg)}}
+@keyframes hero-wave{40%,70%{transform:rotate(-13deg)}55%{transform:rotate(14deg)}}
+@keyframes cloud-drift{to{transform:translateX(38px)}}
+@keyframes sunset{to{transform:translateY(20px)}}
+@keyframes moonrise{from{opacity:.5;transform:translate(572px,91px)}to{opacity:1;transform:translate(572px,78px)}}
+@keyframes twinkle{50%{opacity:.38}}
+@keyframes stream-flow{50%{transform:translateY(9px);opacity:.4}100%{opacity:.65}}
+@keyframes ripple{from{transform:scale(.35);opacity:.8}to{transform:scale(1.7);opacity:0}}
+@keyframes bird-flight{to{transform:translate(120px,-20px)}}
+@keyframes flutter{to{transform:translate(45px,-26px) rotate(12deg)}}
+@keyframes wings{to{transform:scaleX(.36)}}
+@keyframes bug-walk{to{transform:translate(-28px,12px) rotate(-10deg)}}
+@media(prefers-reduced-motion:reduce){.world-object,.character-body,.hero-hand,.cloud-drift,.sun-disc,.moon-disc,.star-twinkle,.river-flow,.river-ripple,.bird-fly,.butterfly-flight,.butterfly-wing,.ladybug-walk{animation:none!important}}
+@media (orientation:landscape) and (max-height:475px){.story-nav{padding-top:4px;margin-top:3px}.game-tools{gap:4px}.story-nav .pictogram{min-height:40px}.view-band .game-tools .actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.hero-cross{animation:hero-cross 1.75s cubic-bezier(.26,.59,.47,.98) forwards;transform-box:view-box}
+.hero-arrived{transform:translateX(445px)}
+.arrived{transform:translateX(359px)}
+@keyframes hero-cross{to{transform:translateX(445px)}}
+.view-arrival .character-rabbit{animation:welcome-hop 1.6s ease-in-out 3}
+@keyframes welcome-hop{25%,70%{transform:translateY(-12px)}45%,95%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-cross{animation:none;transform:translateX(445px)}.view-arrival .character-rabbit{animation:none}}

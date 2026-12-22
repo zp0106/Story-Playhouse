@@ -10,7 +10,7 @@ Object.assign(ctx,{c,order:()=>order,step:(h)=>hits.push(...h),done:()=>{done=tr
 const ev=s=>vm.runInContext(s,ctx);
 const flush=()=>{for(const f of callbacks.splice(0))f()};
 const advance=t=>{c.currentTime=t;for(const f of [...intervals])f();flush()};
-ev('rainMusic.play(c,order,{onStep:step})');flush();assert.equal(hits[0],'wood');assert.equal(gainNodes[0].gain.value,.83);assert.equal(gainNodes[1].gain.value,2.8);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(.5)');assert.equal(gainNodes[1].gain.value,1.4);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(1)');
+ev('rainMusic.play(c,order,{onStep:step})');flush();assert.equal(hits[0],'wood');assert.equal(gainNodes[0].gain.value,.83);assert.equal(gainNodes[1].gain.value,2.8);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(.5)');assert.equal(gainNodes[1].gain.value,1.4);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(1)');ev('rainMusic.setDucking(true)');assert.ok(Math.abs(gainNodes[1].gain.value-.616)<.001);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setDucking(false)');assert.equal(gainNodes[1].gain.value,2.8);
 advance(.287);hits=[];advance(.574);assert.deepEqual(hits,['wood']);
 const timer=[...intervals][0];
 order=['bell','wood','cup'];ev("rainMusic.cue('cup')");advance(.861);hits=[];advance(1.148);

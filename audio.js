@@ -62,7 +62,7 @@ const audioEngine=(()=>{
  function changeVoice(){
   const next=voiceChoice()==='a'?'b':'a';storedVoice=next;try{localStorage.setItem('playhouse-voice',next)}catch{}return next;
  }
- function speak(page,text,onState){
+ function speak(page,text,onState,options={}){
   stopSpeech();
   if(!ready()){onState('这台浏览器没有音频播放功能');return false}
   speaking=true;background(scene);const id=token;
@@ -74,7 +74,7 @@ const audioEngine=(()=>{
    const zh=window.speechSynthesis.getVoices().filter(v=>/^zh[-_]CN/i.test(v.lang));if(zh.length)u.voice=zh.find(v=>/natural|premium|enhanced/i.test(v.name))||zh[0];
    u.onstart=()=>{if(id===token)onState('正在读故事')};u.onend=()=>finish('朗读结束');u.onerror=()=>finish('朗读没有播出来，可以再点一次');window.speechSynthesis.speak(u);
   };
-  voice.onended=()=>finish('朗读结束');voice.onerror=null;voice.src=path('voice/'+page+'-'+voiceChoice());
+  voice.onended=()=>finish('朗读结束');voice.onerror=null;voice.src=path('voice/'+page+'-'+(options.voice||voiceChoice()));
   voice.play()?.then(()=>{if(id===token)onState('正在读故事')},e=>{if(e?.name!=='AbortError')fallback()});
   return true;
  }

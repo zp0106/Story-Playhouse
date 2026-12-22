@@ -1,34 +1,78 @@
 'use strict';
 const outline='#405459';
 function animal(kind,x,y,s=1){
- // Four different body drawings; only the interaction wrapper, palette grammar and facial helpers are shared.
- const part=(id,shape)=>'<g data-anatomy="'+id+'">'+shape+'</g>';
- const eye=(x,y)=>'<g class="cute-eye" transform="translate('+x+' '+y+')"><ellipse rx="4.5" ry="6.2" fill="#574b51" stroke="none"/><circle cx="-1.3" cy="-2.2" r="1.5" fill="#fffaf2" stroke="none"/></g>';
- const blush=(x,y)=>'<ellipse class="cheek" cx="'+x+'" cy="'+y+'" rx="6.8" ry="3.8" fill="#ed9e9e" stroke="none" opacity=".62"/>';
- const smile=(y)=>'<path class="cute-smile" d="M-6 '+y+'Q0 '+(y+7)+' 6 '+y+'" stroke="#a2696b" stroke-width="2.3" fill="none"/>';
- const nose=(y)=>'<path d="M-4 '+y+'Q0 '+(y-3)+' 4 '+y+'Q4 '+(y+4)+' 0 '+(y+5)+'Q-4 '+(y+4)+'-4 '+y+'Z" fill="#996b70" stroke="none"/>';
- const wrap=(species,color,stroke,body)=>worldActors.wrap(kind,x,y,s,'<g data-species="'+species+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">'+body+'</g>');
- if(kind==='rabbit'){
-  // Bunny: upright oval body, long soft ears, large hind feet, short cuddly front paws.
-  const paw=(side,f)=>'<g data-anatomy="'+side+'-arm" transform="scale('+f+' 1)"><g class="animal-arm '+side+'"><path d="M19 14Q31 17 31 27Q30 38 24 39Q16 38 17 28Z" fill="#fff5e6"/><path d="M25 35l2-3" fill="none" stroke="#d5b1a6" stroke-width="1.4"/></g></g>';
-  return wrap('rabbit','#fff5e6','#c09c91',part('tail','<circle cx="27" cy="36" r="10" fill="#fffaf1"/>')+part('left-foot','<ellipse class="rabbit-hind-foot" cx="-17" cy="51" rx="17" ry="9"/><path d="M-20 54l-3 2m10-2-2 2" fill="none" stroke="#d5b1a6"/>')+part('right-foot','<ellipse class="rabbit-hind-foot" cx="17" cy="51" rx="17" ry="9"/><path d="M14 54l-2 2m10-2-2 2" fill="none" stroke="#d5b1a6"/>')+'<path d="M-18 5Q-30 12-28 34Q-27 56 0 56Q27 56 28 34Q30 12 18 5Z"/><ellipse cy="32" rx="16" ry="21" fill="#fffaf1" stroke="none"/>'+paw('left',-1)+paw('right',1)+'<g data-head-proportion="natural" transform="translate(0 -8) scale(.83 .84)"><path d="M-26-27C-42-53-36-82-23-82S-8-59-10-37M8-37C6-59 11-82 23-82S42-54 26-27"/><path d="M-23-70q-6 11 3 33m44-33q6 11-3 33" stroke="#e8a8a9" stroke-width="7" fill="none"/><path d="M0-41Q-30-44-38-22Q-48 1-30 16Q-17 27 0 27Q17 27 30 16Q48 1 38-22Q30-44 0-41Z"/><ellipse cy="8" rx="16" ry="12" fill="#fffaf1" stroke="none"/>'+eye(-13,-9)+eye(13,-9)+blush(-23,3)+blush(23,3)+nose(3)+smile(11)+'</g><path d="M-18 19q18 9 36 0l-3 9Q0 35-15 27Z" fill="#e7a3ac" stroke="none"/>');
- }
- if(kind==='tiger'){
-  // Tiger cub: broad shoulders, stocky haunches, round ears, big padded paws, thick striped tail.
-  const arm=(side,f)=>'<g data-anatomy="'+side+'-arm" transform="scale('+f+' 1)"><g class="animal-arm '+side+' tiger-broad-paw"><path d="M24 9Q41 12 42 30Q42 43 32 44Q21 43 20 33Z" fill="#f4b76d"/><path d="M29 17l9 4m-10 4 10 3" stroke="#ac704d" stroke-width="3.7" fill="none"/><ellipse cx="33" cy="37" rx="9" ry="7" fill="#fff1d5" stroke="none"/><path d="M30 40v2m6-2v2" stroke="#c68d63" stroke-width="1.4"/></g></g>';
-  const foot=(side,f)=>part(side+'-foot','<g transform="scale('+f+' 1)"><path d="M14 43Q30 36 34 49L33 55Q24 61 9 57Q5 49 14 43Z" fill="#f4b76d"/><path d="M12 54q10-2 20 0" stroke="#fff1d5" stroke-width="4" fill="none"/><path d="M17 55v3m7-3v3" stroke="#a37155" stroke-width="1.4"/></g>');
-  return wrap('tiger','#f4b76d','#a37155',part('tail','<path d="M26 42Q64 47 57 20" stroke="#a37155" stroke-width="15" fill="none"/><path d="M26 42Q64 47 57 20" stroke="#f4b76d" stroke-width="11" fill="none"/><path d="M44 40l5 6m5-20 9-3" stroke="#a37155" stroke-width="4"/>')+foot('left',-1)+foot('right',1)+'<path d="M-24 6Q-38 16-34 37Q-33 56 0 56Q33 56 34 37Q38 16 24 6Z"/><ellipse cy="33" rx="21" ry="20" fill="#fff1d5" stroke="none"/><path d="M-30 31l10 3m50-3-10 3" fill="none" stroke="#ac704d" stroke-width="4"/>'+arm('left',-1)+arm('right',1)+'<g data-head-proportion="natural"><circle cx="-29" cy="-32" r="12"/><circle cx="29" cy="-32" r="12"/><circle cx="-29" cy="-32" r="6" fill="#dfa087" stroke="none"/><circle cx="29" cy="-32" r="6" fill="#dfa087" stroke="none"/><path d="M-33-18Q-35-40 0-41Q35-40 33-18Q44 10 22 17Q0 26-22 17Q-44 10-33-18Z"/><path d="M-10-34L-4-24M10-34L4-24M-31-15l8 4m54-4-8 4M-34-2l7 4m61-4-7 4" fill="none" stroke="#ac704d" stroke-width="4"/><ellipse cy="5" rx="18" ry="12" fill="#fff1d5" stroke="none"/>'+eye(-12,-10)+eye(12,-10)+blush(-24,3)+blush(24,3)+nose(0)+smile(8)+'</g><path d="M-19 17q19 8 38 0" stroke="#80b8a2" stroke-width="6" fill="none"/>');
- }
- if(kind==='monkey'){
-  // Monkey: slender torso, long curved grasping arms, long toes and a curled tail.
-  const arm=(side,f)=>'<g data-anatomy="'+side+'-arm" transform="scale('+f+' 1)"><g class="animal-arm '+side+' monkey-long-arm"><path d="M14 6Q28 9 33 18L39 34Q42 41 37 46Q31 50 27 43L22 28 12 18Z" fill="#b98770"/><path d="M30 37q7-5 10 1l1 5q-1 7-8 7-6-3-5-7l-4-5q0-3 4-2Z" fill="#f0c4ab"/><path d="M34 43l1 4m3-5 1 4" fill="none" stroke="#a67864" stroke-width="1.4"/></g></g>';
-  const foot=(side,f)=>part(side+'-foot','<g transform="scale('+f+' 1)"><path d="M10 37h11l2 11q11 1 9 8-3 6-14 2L8 54Z" fill="#b98770"/><path d="M14 50q10-3 17 2 0 8-12 6l-7-3Z" fill="#f0c4ab"/><path d="M22 52l1 5m4-4 1 4" stroke="#a67864" stroke-width="1.5" fill="none"/></g>');
-  return wrap('monkey','#b98770','#986c5b',part('tail','<path d="M17 40Q46 55 55 37Q66 15 46 13Q36 13 36 22" fill="none" stroke="#986c5b" stroke-width="10"/><path d="M17 40Q46 55 55 37Q66 15 46 13Q36 13 36 22" fill="none" stroke="#b98770" stroke-width="6"/>')+foot('left',-1)+foot('right',1)+'<path d="M-13 3Q-23 12-21 28Q-20 44-14 48Q0 56 14 48Q20 44 21 28Q23 12 13 3Z"/><ellipse cy="31" rx="12" ry="17" fill="#ffe0bb" stroke="none"/>'+arm('left',-1)+arm('right',1)+'<g data-head-proportion="natural"><circle cx="-32" cy="-15" r="12"/><circle cx="32" cy="-15" r="12"/><circle cx="-32" cy="-15" r="6" fill="#edbc9f" stroke="none"/><circle cx="32" cy="-15" r="6" fill="#edbc9f" stroke="none"/><path d="M0-42Q-26-47-34-26Q-43 3-21 13Q0 26 21 13Q43 3 34-26Q26-47 0-42Z"/><path d="M0-22Q-23-40-28-10Q-30 10 0 17Q30 10 28-10Q23-40 0-22Z" fill="#ffe0bb" stroke="none"/>'+eye(-12,-11)+eye(12,-11)+blush(-19,1)+blush(19,1)+nose(0)+smile(8)+'</g><path d="M-14 13q14 8 28 0" stroke="#e7bd74" stroke-width="5" fill="none"/>');
- }
- // Puppy: seated haunches and forepaws, oversized soft hanging ears, elongated muzzle and wagging tail.
- const front=(side,f)=>'<g data-anatomy="'+side+'-arm" transform="scale('+f+' 1)"><g class="animal-arm '+side+' dog-front-paw"><path d="M11 17Q23 17 24 31L24 47Q27 55 15 56Q5 55 8 48Z" fill="#e2b993"/><path d="M9 49q7-3 15 0v4Q17 57 9 53Z" fill="#fff2d8" stroke="none"/><path d="M14 52v3m5-3v3" fill="none" stroke="#ad8066" stroke-width="1.3"/></g></g>';
- const hind=(side,f)=>part(side+'-foot','<g transform="scale('+f+' 1)"><path d="M22 28Q39 29 42 45Q45 57 27 58Q14 57 17 48Q15 33 22 28Z" fill="#d4a782"/><path d="M24 51q10-3 15 1-2 7-15 5Z" fill="#fff2d8" stroke="none"/></g>');
- return wrap('dog','#e2b993','#a77e66',part('tail','<g class="dog-tail"><path d="M30 44Q53 45 57 20Q47 16 40 31L28 34Z" fill="#bc826e"/></g>')+hind('left',-1)+hind('right',1)+'<path d="M-17 8Q-29 24-29 44Q-28 57 0 57Q28 57 29 44Q29 24 17 8Z"/><path d="M-13 18Q0 12 13 18Q17 38 0 51Q-17 38-13 18Z" fill="#fff2d8" stroke="none"/>'+front('left',-1)+front('right',1)+'<g data-head-proportion="natural"><path d="M-25-30Q-49-36-48-7Q-50 7-39 13Q-27 17-22 1M25-30Q49-36 48-7Q50 7 39 13Q27 17 22 1" fill="#bc826e"/><path d="M-29-25Q0-47 29-25Q38-14 32 3Q31 22 0 23Q-31 22-32 3Q-38-14-29-25Z"/><path d="M-17-31Q-35-21-30-4Q-18 5-11-6Q-8-21-17-31Z" fill="#bc826e" stroke="none"/><path d="M-18 5Q-18-4 0-3Q18-4 18 5Q18 18 0 18Q-18 18-18 5Z" fill="#fff2d8" stroke="none"/>'+eye(-12,-11)+eye(12,-11)+blush(-23,1)+blush(23,1)+nose(2)+smile(10)+'</g><path d="M-18 19q18 9 36 0" stroke="#91b6d5" stroke-width="6" fill="none"/><circle cy="28" r="4" fill="#f4d17d"/>');
+ // Original cut-paper silhouettes (V0.9.1). Individual drawings, common event/animation wrapper only.
+ const art={
+ rabbit:`<g data-art-revision="091-rabbit" data-species="rabbit" stroke="#88776d" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+ <g data-anatomy="tail"><path d="M26 37C36 25 50 28 49 40C48 49 35 52 27 46Z" fill="#f4e4cf"/><path d="M39 34q6 0 7 5" stroke="#fff6e0" stroke-width="3" fill="none"/></g>
+ <g data-anatomy="right-foot"><path class="rabbit-hind-foot" d="M14 42Q31 40 37 52Q36 59 22 59H8Q1 56 6 51Z" fill="#e5d3bc"/></g>
+ <path d="M-12 2C9-3 30 11 36 28C42 45 28 54 12 55H-22C-33 52-34 42-28 31Q-23 14-12 2Z" fill="#f5e7cf"/>
+ <path d="M-12 7C-25 22-24 33-13 42C-3 50 9 47 13 38Q16 19 1 9Z" fill="#fff4df" stroke="none"/>
+ <path d="M21 22C12 26 9 37 16 46" stroke="#dcc3ad" stroke-width="2.7" fill="none"/>
+ <g data-anatomy="left-foot"><path class="rabbit-hind-foot" d="M-12 43C-25 40-37 46-35 55Q-31 59-19 59H2Q8 57 5 53Q-1 48-12 43Z" fill="#fff2dc"/><path d="M-29 54l-1 3m8-2-1 3" stroke="#c6aa98" stroke-width="1.4"/></g>
+ <g data-anatomy="right-arm"><g class="animal-arm right"><path d="M6 14Q17 16 14 28L7 38Q3 43-3 39Q-7 36-3 29Z" fill="#e9d8be"/><path d="M3 34l-1 3" stroke="#c6aa98" stroke-width="1.3"/></g></g>
+ <g data-anatomy="left-arm"><g class="animal-arm left"><path d="M-17 13Q-25 15-28 24L-32 34Q-32 41-24 41Q-18 39-16 32L-9 21Z" fill="#fff2dc"/><path d="M-26 36l-1 3" stroke="#c6aa98" stroke-width="1.3"/></g></g>
+ <g data-head-proportion="natural">
+ <path d="M-18-30C-36-44-42-66-35-78Q-28-88-19-77Q-7-63-6-32Z" fill="#f8ead2"/><path d="M-26-73Q-33-68-23-50L-15-40Q-14-53-21-67Z" fill="#e9b6ab" stroke="none"/>
+ <path d="M-2-35C-6-58 0-83 13-82Q25-82 21-61L10-30Z" fill="#fff3db"/><path d="M13-74Q4-71 6-50L9-41Q17-55 17-67Z" fill="#e9b6ab" stroke="none"/>
+ <path d="M-8-43C10-44 25-35 29-21Q37-5 21 9Q5 20-20 14Q-37 10-39-4Q-43-18-28-32Q-21-42-8-43Z" fill="#fff3dc"/>
+ <path d="M-34 0q12 11 28 12t28-6" fill="none" stroke="#ead6bb" stroke-width="3.5"/>
+ <g class="cute-eye" fill="#544f51" stroke="none"><ellipse cx="-20" cy="-15" rx="3.2" ry="4.7"/><ellipse cx="3" cy="-15" rx="3.8" ry="5.2"/><circle cx="2" cy="-17" r="1.25" fill="#fff8e8"/></g>
+ <ellipse class="cheek" cx="-28" cy="-4" rx="6.2" ry="3" fill="#eab3a6" stroke="none"/><ellipse class="cheek" cx="13" cy="-4" rx="6.1" ry="3" fill="#eab3a6" stroke="none"/>
+ <path d="M-14-6Q-9-9-5-6Q-7-2-10-2Q-13-2-14-6Z" fill="#c89083" stroke="none"/><path class="cute-smile" d="M-10-2v4m0 0q-5 4-8 0m8 0q5 4 8 0" stroke="#a27470" stroke-width="1.9" fill="none"/><path d="M-31-1l-6-2m7 4-7 1" stroke="#bda593" stroke-width="1.05" opacity=".85"/>
+ </g></g>`,
+ tiger:`<g data-art-revision="091-tiger" data-species="tiger" stroke="#916b53" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+ <g data-anatomy="tail"><path d="M29 42Q56 45 59 19Q60 9 52 10Q45 10 46 20Q46 32 27 32" fill="#eab071"/><path d="M47 15l10 4m-16 13 8 6" stroke="#735b50" stroke-width="5" fill="none"/></g>
+ <g data-anatomy="right-foot"><path d="M19 30Q40 33 42 49Q43 59 25 59H11Q4 56 11 49Z" fill="#dca065"/><path d="M29 54h9" stroke="#ffdfaa" stroke-width="3"/></g>
+ <path d="M-19 7C-36 12-38 32-31 45Q-23 57 0 57Q26 55 32 37Q38 17 21 7Z" fill="#efb475"/><path d="M-7 9Q-21 20-16 44Q0 55 15 43Q18 18 7 9Z" fill="#fff0d2" stroke="none"/><path d="M-29 26l9 3m44-6 7-4m-28 32 6-6" fill="none" stroke="#bf8758" stroke-width="3"/>
+ <g data-anatomy="left-foot"><path d="M-25 39Q-36 41-40 50Q-43 58-25 59H-13Q-6 57-12 51Z" fill="#e4a76a"/><path d="M-36 54h15" stroke="#ffdfaa" stroke-width="3"/></g>
+ <g data-anatomy="left-arm"><g class="animal-arm left tiger-broad-paw"><path d="M-19 15Q-29 16-28 31L-27 44Q-35 48-32 55Q-28 61-15 57Q-6 55-10 48L-9 25Z" fill="#efb475"/><path d="M-29 25l11 4m-10 4 10 3" stroke="#765951" stroke-width="3.5" fill="none"/><path d="M-31 51q7-4 16 0v5q-10 4-16-1Z" fill="#ffe5ba" stroke="none"/><path d="M-25 54v3m5-3v3" stroke="#b18461" stroke-width="1.4"/></g></g>
+ <g data-anatomy="right-arm"><g class="animal-arm right tiger-broad-paw"><path d="M15 14Q25 10 29 24L33 41Q37 49 30 55Q22 60 14 53L12 37 8 24Z" fill="#efb475"/><path d="M19 26l10-4m-8 11 10-3" stroke="#765951" stroke-width="3.5" fill="none"/><path d="M15 47q9-5 18 0v6q-11 8-18 0Z" fill="#ffe5ba" stroke="none"/><path d="M22 53v3m5-4v3" stroke="#b18461" stroke-width="1.4"/></g></g>
+ <g data-head-proportion="natural"><path d="M-20-31Q-37-45-43-33Q-48-22-35-16" fill="#d99a65"/><path d="M-26-29Q-38-36-37-27Q-37-23-32-22" fill="#9e7563" stroke="none"/><path d="M21-32Q36-45 41-32Q45-23 33-16" fill="#d99a65"/><path d="M26-29Q37-36 36-27Q36-23 32-22" fill="#9e7563" stroke="none"/>
+ <path d="M-1-39C18-40 31-28 34-15Q41-9 36 2Q32 12 17 15Q-1 22-18 15Q-39 10-38-3Q-40-20-31-29Q-17-40-1-39Z" fill="#f3bc7c"/>
+ <path d="M-26-27l10 7m-5-15 8 7M1-36l-1 11m21-9-8 9m21 1-11 5M-34-8l11 3m56-4-11 3" stroke="#735a50" stroke-width="4" fill="none"/>
+ <path d="M-22 1Q-21-6-8-6Q-3-5 0 0Q5-5 13-6Q23-5 25 3Q25 14 12 16Q5 18 0 14Q-9 20-20 14Q-27 10-22 1Z" fill="#fff0d2" stroke="none"/>
+ <g class="cute-eye" stroke="none" fill="#534b4c"><path d="M-19-15q6-6 10 0-1 7-5 7t-5-7Z"/><path d="M9-15q5-6 10 0-1 7-5 7t-5-7Z"/><circle cx="-15" cy="-16" r="1.3" fill="#fff6df"/><circle cx="13" cy="-16" r="1.3" fill="#fff6df"/></g>
+ <path d="M-16-23l7-2m18 0 7 2" stroke="#a67d57" stroke-width="2.3" fill="none"/><ellipse class="cheek" cx="-24" cy="1" rx="5.4" ry="3" fill="#e2a18b" stroke="none"/><ellipse class="cheek" cx="24" cy="1" rx="5.4" ry="3" fill="#e2a18b" stroke="none"/>
+ <path d="M-5-1Q0-5 6-1Q6 3 0 5Q-6 3-5-1Z" fill="#735a50" stroke="none"/><path class="cute-smile" d="M0 5q-7 6-12 0M0 5q7 6 12 0" fill="none" stroke="#a47b69" stroke-width="1.8"/>
+ <g fill="#b78b6d" stroke="none"><circle cx="-14" cy="2" r="1"/><circle cx="-18" cy="4" r="1"/><circle cx="14" cy="2" r="1"/><circle cx="18" cy="4" r="1"/></g></g></g>`,
+ monkey:`<g data-art-revision="091-monkey" data-species="monkey" stroke="#846758" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <g data-anatomy="tail"><path d="M13 38Q38 58 56 42Q69 29 53 15Q43 9 36 18Q30 25 40 30" fill="none" stroke="#856557" stroke-width="10"/><path d="M13 38Q38 58 56 42Q69 29 53 15Q43 9 36 18Q30 25 40 30" fill="none" stroke="#bf9279" stroke-width="6"/></g>
+ <g data-anatomy="right-foot"><path d="M8 31Q24 32 29 45Q30 48 34 52Q36 59 22 59H13Q9 55 8 48Z" fill="#ab7f67"/><path d="M23 50Q35 49 35 55Q31 60 19 57L17 54Z" fill="#ecc3a3"/><path d="M26 54v3m5-3v2" stroke="#a67c62" stroke-width="1.2"/></g>
+ <path d="M-4 0Q-22 4-22 23Q-25 42-11 51Q0 56 13 46Q25 38 20 17Q20 3 8 0Z" fill="#ba8c72"/>
+ <path d="M-8 10Q-16 22-10 39Q0 49 10 37Q16 18 6 10Z" fill="#e8bfa0" stroke="none"/>
+ <g data-anatomy="left-foot"><path d="M-11 33Q-30 32-33 46Q-39 48-40 54Q-34 62-18 58Q-14 55-14 50Z" fill="#b4876e"/><path d="M-32 49Q-42 48-41 55Q-35 61-25 58L-23 54Z" fill="#ecc3a3"/><path d="M-35 53l-1 4m6-4-1 4" stroke="#a67c62" stroke-width="1.2"/></g>
+ <g data-anatomy="left-arm"><g class="animal-arm left monkey-long-arm"><path d="M-16 8Q-29 6-36 23Q-42 32-45 44Q-45 49-39 50Q-33 49-31 40L-21 25Q-13 22-10 16Z" fill="#ba8c72"/><path d="M-40 42Q-46 41-49 46Q-51 50-46 53Q-42 55-38 53L-34 49Q-30 46-34 43Z" fill="#ecc3a3"/><path d="M-45 49l-1 3m5-3-1 4" stroke="#a67c62" stroke-width="1.3"/></g></g>
+ <g data-anatomy="right-arm"><g class="animal-arm right monkey-long-arm"><path d="M10 8Q25 7 29 20Q32 34 26 39L14 45Q8 46 7 40Q7 36 13 32L18 27 10 20Z" fill="#ba8c72"/><path d="M14 35Q8 33 4 37Q1 40 5 45Q10 48 15 44L20 40Q22 35 17 35Z" fill="#ecc3a3"/><path d="M9 40l-1 3m5-3-1 3" stroke="#a67c62" stroke-width="1.2"/></g></g>
+ <g data-head-proportion="natural"><path d="M-22-31Q-36-42-42-31Q-49-16-34-9Q-28-6-24-12" fill="#ba8c72"/><path d="M-30-29Q-39-34-37-23Q-36-17-30-16" fill="#e5b998" stroke="none"/><path d="M23-29Q36-39 41-27Q47-13 32-8Q27-7 22-13" fill="#ba8c72"/><path d="M30-26Q38-29 36-20Q34-15 29-15" fill="#e5b998" stroke="none"/>
+ <path d="M-10-40Q-5-48 1-45Q4-49 10-42Q28-37 32-22Q38-3 23 11Q11 21-5 16Q-27 15-34-6Q-40-30-10-40Z" fill="#ba8c72"/>
+ <path d="M-3-23Q-20-37-27-19Q-33-2-17 9Q-4 17 14 10Q30 3 23-14Q17-32-3-23Z" fill="#f2d0aa" stroke="none"/>
+ <path d="M-22-15q5-4 9-1m24-2q5-4 9 0" fill="none" stroke="#a67d65" stroke-width="1.8"/>
+ <g class="cute-eye" fill="#4f4750" stroke="none"><ellipse cx="-15" cy="-10" rx="3.1" ry="4.15"/><ellipse cx="13" cy="-10" rx="3.5" ry="4.5"/><circle cx="-16" cy="-12" r="1.1" fill="#fff4dd"/><circle cx="12" cy="-12" r="1.1" fill="#fff4dd"/></g>
+ <ellipse class="cheek" cx="-23" cy="0" rx="5.7" ry="3" fill="#dda08e" stroke="none"/><ellipse class="cheek" cx="21" cy="0" rx="5.7" ry="3" fill="#dda08e" stroke="none"/>
+ <path d="M-5-2q6-4 9 0" fill="none" stroke="#a57968" stroke-width="1.9"/><path class="cute-smile" d="M-10 3Q0 9 10 2Q8 13-1 12Q-8 10-10 3Z" fill="#b4766a" stroke="none"/><path d="M-6 6Q0 8 6 6" fill="none" stroke="#ffe8cc" stroke-width="1.8"/>
+ <path d="M-13-35q5-4 9-4" fill="none" stroke="#d6ad8e" stroke-width="2.4"/></g></g>`,
+ dog:`<g data-art-revision="091-dog" data-species="dog" stroke="#8b715c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+ <g data-anatomy="tail"><g class="dog-tail"><path d="M27 37Q44 35 51 19Q55 12 59 18Q63 30 50 39Q41 47 30 44Z" fill="#d6ad84"/><path d="M53 20q4-7 6-2" stroke="#fff0d5" stroke-width="3" fill="none"/></g></g>
+ <g data-anatomy="right-foot"><path d="M21 36Q40 35 42 49Q43 59 28 59H15Q9 56 17 49Z" fill="#d2a77f"/><path d="M29 55h10" fill="none" stroke="#fff1d7" stroke-width="3"/></g>
+ <path d="M-22 8Q-6 2 13 10Q35 18 36 37Q37 55 16 57H-17Q-35 54-34 36Q-33 18-22 8Z" fill="#dcba92"/>
+ <path d="M-20 11Q-28 28-23 45Q-14 52 1 52Q11 41 5 24Q-1 10-20 11Z" fill="#fff0d8" stroke="none"/><path d="M15 24Q27 29 27 40" fill="none" stroke="#c59a7a" stroke-width="3"/>
+ <g data-anatomy="left-foot"><path d="M12 37Q31 35 34 49Q38 59 22 59H6Q-2 56 6 49Z" fill="#dcba92"/><path d="M11 54q10-3 20 0v4H12Z" fill="#fff1d7" stroke="none"/></g>
+ <g data-anatomy="right-arm"><g class="animal-arm right dog-front-paw"><path d="M-4 12Q9 17 7 30L7 49Q9 56 0 58Q-12 59-13 53L-13 29Z" fill="#d7af88"/><path d="M-10 51q7-3 16 0v6H-10Z" fill="#fff1d7" stroke="none"/><path d="M-7 54v3m5-3v3" stroke="#b48c70" stroke-width="1.3"/></g></g>
+ <g data-anatomy="left-arm"><g class="animal-arm left dog-front-paw"><path d="M-22 15Q-33 26-31 45L-33 51Q-35 59-23 59H-16Q-8 57-12 49L-12 26Z" fill="#e4c39c"/><path d="M-30 51q8-4 16 0v6H-30Z" fill="#fff1d7" stroke="none"/><path d="M-25 54v4m5-4v4" stroke="#b48c70" stroke-width="1.3"/></g></g>
+ <g data-head-proportion="natural">
+ <path d="M-8-30Q-22-46-38-36Q-51-27-42-3Q-36 9-28 3Q-20-5-17-21" fill="#a77e68"/>
+ <path d="M19-30Q28-42 38-31Q48-15 42-3Q36 9 29 4Q23-4 19-16" fill="#a77e68"/>
+ <path d="M-12-39C7-44 25-33 29-17Q34-7 25 5Q14 18-5 19Q-28 17-34 4Q-40-12-28-28Q-21-36-12-39Z" fill="#e6c49c"/>
+ <path d="M-4-38Q6-37 11-29Q17-18 14-9Q9-1 4-4Q-5-20-4-38Z" fill="#b98b72" stroke="none"/>
+ <path d="M-22-3Q-6-8 2 5Q8 13-2 18Q-14 24-30 14Q-37 10-35 3Q-32-2-22-3Z" fill="#fff0d5" stroke="none"/>
+ <g class="cute-eye" fill="#544a49" stroke="none"><ellipse cx="-19" cy="-14" rx="3.7" ry="4.8"/><ellipse cx="12" cy="-14" rx="3.1" ry="4.3"/><circle cx="-20" cy="-16" r="1.3" fill="#fff5e3"/><circle cx="11" cy="-16" r="1.05" fill="#fff5e3"/></g>
+ <ellipse class="cheek" cx="20" cy="-1" rx="6.2" ry="3.2" fill="#deb09a" stroke="none"/><path d="M-33 1Q-25-4-19 0Q-17 4-23 7Q-29 8-33 4Z" fill="#6f5952" stroke="none"/><path d="M-30 1q3-2 5-1" fill="none" stroke="#a88f79" stroke-width="1.3"/>
+ <path class="cute-smile" d="M-24 7Q-19 13-10 8" fill="none" stroke="#856754" stroke-width="1.9"/><path d="M-16 11Q-12 12-10 9L-10 13Q-13 17-16 11Z" fill="#e2a39a" stroke="none"/>
+ <path d="M-30-22q4-5 9-6" stroke="#f3d6b0" stroke-width="2.4" fill="none"/></g></g>`
+ };
+ if(!art[kind])return '';
+ return worldActors.wrap(kind,x,y,s,art[kind]);
 }
 function house(x,y,s,lit=true){return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+outline+'" stroke-width="4" stroke-linejoin="round"><path d="M-59 5v83H54V4" fill="#e6b68f"/><path d="M-69 6L-3-43L64 6L54 17L-3-24L-59 16Z" fill="#ac6e79"/><rect x="-10" y="46" width="30" height="42" rx="12" fill="#67928a"/><rect x="-44" y="34" width="22" height="23" rx="4" fill="'+(lit?'#ffe3a3':'#aa9690')+'"/><rect x="29" y="33" width="17" height="21" rx="4" fill="#ffe3a3"/><g stroke="#a87b61" stroke-width="2"><path d="M-33 36v20m-10-10h20m71-10v19m-10-10h20" opacity=".72"/><path d="M-49 70h24m53-5h19M-9-19l-39 31m51-31 37 27" opacity=".62"/></g><path d="M-59 86H54" stroke="#9c795f" stroke-width="3"/></g>'}
 function bridgeSVG(bits){const panel=(x,w)=>'<g><path d="M'+x+' 296h'+w+'v13h-'+w+'Z" fill="#d79e69" stroke="#495650" stroke-width="3"/><path d="M'+(x+5)+' 302h'+(w-10)+'" stroke="#9e7051" stroke-width="2"/></g>';return (bits&2?'<path d="M340 300h20l13 82h-46Z" fill="#947167" stroke="#4b5856" stroke-width="4"/>':'')+(bits&1?panel(229,243):((bits&4?panel(229,121):'')+(bits&8?panel(350,122):'')))}

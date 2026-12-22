@@ -1,6 +1,6 @@
 // Only cache this game's public, non-personal static assets. Never delete game saves.
 'use strict';
-const CACHE='playhouse-fast-052',VERSION='V0.5.2',TAG='052',ROOT=new URL(self.registration.scope);
+const CACHE='playhouse-fast-060',VERSION='V0.6.0',TAG='060',ROOT=new URL(self.registration.scope);
 const rootPage=new URL('./',ROOT).href,versionPage=new URL('?v='+TAG,ROOT).href;
 const isShell=url=>url.origin===ROOT.origin&&(url.pathname===ROOT.pathname||url.pathname===ROOT.pathname+'index.html');
 const cacheableNav=url=>isShell(url)&&(!url.search||url.searchParams.get('v')===TAG);

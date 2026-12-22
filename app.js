@@ -36,7 +36,7 @@ function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rain
 function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
 function finishPuzzle(){
  const route=storyRoute,order=musicPuzzle.chosen();
- if(route)princessWardrobe.reward('mint');
+ if(route){princessWardrobe.reward('mint');applySettings()}
  rainBand.select(order,0);playAfterNarration=true;
  go('end',route);
 }
@@ -74,7 +74,7 @@ function handleMatch(id){
 }
 function handleAction(b){
  unlock();
- if(b.id==='settings'){$('settingsDialog').showModal?.();return}
+ if(b.id==='settings'){applySettings();$('settingsDialog').showModal?.();return}
  if(b.dataset.character){characterSpeech(b.dataset.character);return}
  if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
  if(b.id==='begin'){restoreMainSelection();if(storyProgress.get().stage==='bridge')bridgeGame.reset();go(storyProgress.get().stage,true);return}

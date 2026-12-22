@@ -14,7 +14,7 @@ tap('left',{board:'4'});tap('world-test',{worldAction:'test'});assert.match(el('
 tap('pier',{board:'2'});tap('right',{board:'8'});tap('world-test',{worldAction:'test'});fire();assert.match(html(),/小姑娘到啦/);assert.equal(state().stage,'puzzle');assert.equal(state().bridge,14);finish();assert.match(html(),/帮伙伴找乐器/);
 assert.equal((html().match(/data-match=/g)||[]).length,4);tap('rabbit',{character:'rabbit'});assert.match(speeches.at(-1)[1],/铃铛/);tap('wrong',{match:'drum'});assert.equal(Object.keys(state().matches).length,0);
 for(const [animal,id] of Object.entries({rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'})){tap(animal,{character:animal});tap(id,{match:id});finish();}
-assert.equal(state().stage,'end');assert.match(html(),/音乐会开始啦/);finish();assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['bell','drum','block','bottle']);
+assert.equal(state().stage,'end');assert.match(html(),/音乐会开始啦/);assert.match(el('wardrobe').innerHTML,/aria-label="雨后公主裙" aria-pressed="false" >/);finish();assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['bell','drum','block','bottle']);
 const before=JSON.stringify(state());settings('replayBridge');assert.match(html(),/让小车过河/);tap('long',{board:'1'});tap('world-test',{worldAction:'test'});fire();finish();assert.match(html(),/帮伙伴找乐器/);assert.equal(JSON.stringify(state()),before);
 settings('resumeMain');assert.match(html(),/音乐会开始啦/);settings('freeMusic');assert.match(html(),/你来指挥/);assert.equal((html().match(/data-track=/g)||[]).length,8);
 tap('wood',{track:'wood'});tap('bell',{track:'bell'});tap('world-returnSong',{worldAction:'returnSong'});finish();assert.deepEqual(JSON.parse(JSON.stringify(lastReplay)),['wood','bell']);assert.equal(JSON.stringify(state()),before);

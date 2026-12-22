@@ -16,14 +16,14 @@ const worldActors=(()=>{
  'princess-end':'我们一起完成了音乐会！你想再编一首新曲子吗？',
  'rabbit-wait-v040':'你好呀，小姑娘！我在对岸等你，帮小车过河吧！',
  'rabbit-arrive-v040':'欢迎你，小姑娘！谢谢你把乐器送过来。',
- 'rabbit-clue':'我想要那个叮叮响的小铃铛。你能帮我找到吗？',
- 'tiger-clue':'吼！我要咚咚响的小手鼓。',
- 'monkey-clue':'我要敲起来哒哒响的木琴！',
- 'dog-clue':'汪汪！我想要清脆的玻璃瓶。'
+ 'rabbit-clue-v050':'我想要叮叮响、亮晶晶的声音。听听看！',
+ 'tiger-clue-v050':'吼！我想要咚咚响的声音。仔细听！',
+ 'monkey-clue-v050':'我喜欢清脆的哒哒声。听听看！',
+ 'dog-clue-v050':'汪汪！我喜欢像水滴一样清脆的声音。听听看！'
  };
- const key=(kind,page)=>kind==='hero'?(page==='puzzle'?'princess-puzzle':page==='band'||page==='end'?'princess-end':'princess'):page==='puzzle'?kind+'-clue':kind==='rabbit'?(page==='arrival'?'rabbit-arrive-v040':page==='band'||page==='end'?'rabbit-band':'rabbit-wait-v040'):kind;
+ const key=(kind,page)=>kind==='hero'?(page==='puzzle'?'princess-puzzle':page==='band'||page==='end'?'princess-end':'princess'):page==='puzzle'?kind+'-clue-v050':kind==='rabbit'?(page==='arrival'?'rabbit-arrive-v040':page==='band'||page==='end'?'rabbit-band':'rabbit-wait-v040'):kind;
  const cue=(kind,page)=>{const k=key(kind,page),text=roleCues[k]||lines[k];return text?{asset:'character-'+k,text,name:names[kind]}:null};
- function wrap(kind,x,y,s,content){return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character" data-character="'+kind+'" role="button" tabindex="0" aria-label="'+names[kind]+'，点我说话"><rect class="character-touch" x="-56" y="-83" width="112" height="139" rx="18" fill="#fff" fill-opacity="0"/><g class="character-body character-'+kind+'">'+content+'</g><g class="match-medallion" transform="translate(0 47)" pointer-events="none"></g></g>'}
+ function wrap(kind,x,y,s,content){return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character" data-character="'+kind+'" role="button" tabindex="0" aria-label="'+names[kind]+'，点我说话"><ellipse class="ground-shadow" cy="59" rx="32" ry="7" fill="#435c55" opacity=".22"/><rect class="character-touch" x="-56" y="-83" width="112" height="139" rx="18" fill="#fff" fill-opacity="0"/><g class="character-body character-'+kind+'">'+content+'</g><g class="match-medallion" transform="translate(0 19)" pointer-events="none"></g></g>'}
  function react(root,kind){const el=root?.querySelector?.('[data-character="'+kind+'"]');if(!el)return;el.classList.remove('talking');void el.getBoundingClientRect?.();el.classList.add('talking')}
  function stop(root){root?.querySelectorAll?.('.world-character')?.forEach(el=>el.classList.remove('talking','dancing'))}
  function beat(root,step,hits){if(!root)return;const active=hits.length>0;root.querySelectorAll?.('.world-character')?.forEach((el,i)=>{el.classList.remove('dancing');if(active&&((step+i)%2===0||step%4===0)){void el.getBoundingClientRect?.();el.classList.add('dancing')}})}

@@ -51,7 +51,7 @@ const rainMusic=(()=>{
   if(!c)return false;
   stop();const bus=c.createGain();bus.gain.value=.83;bus.connect(c.destination);
   const instruments=c.createGain();instruments.gain.value=2.8*volume*duck;
-  if(typeof c.createDynamicsCompressor==='function'){const limiter=c.createDynamicsCompressor();limiter.threshold.value=-11;limiter.knee.value=10;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.18;instruments.connect(limiter);limiter.connect(bus)}else instruments.connect(bus);
+  if(typeof c.createDynamicsCompressor==='function'){const limiter=c.createDynamicsCompressor();limiter.threshold.value=-10;limiter.knee.value=12;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.18;instruments.connect(limiter);limiter.connect(bus)}else instruments.connect(bus);
   const a={c,bus,instruments,step:0,when:c.currentTime+.04,ui:new Set(),sounds:new Set(),rain:null,seq:++seq,pending:[]};
   current=a;ambience(a);
   function later(fn,time){const id=setTimeout(()=>{a.ui.delete(id);if(current===a)fn()},Math.max(0,1000*(time-c.currentTime)));a.ui.add(id)}
@@ -77,7 +77,13 @@ const rainMusic=(()=>{
  function cue(id){if(current)current.pending.push(id)}
  function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
  function setDucking(on){duck=on ? .22 : 1;if(current)current.instruments.gain.setTargetAtTime(2.8*volume*duck,current.c.currentTime,.045)}
- function preview(c,id){if(!c||!kind[id])return false;const instruments=c.createGain();instruments.gain.value=1.65*volume;instruments.connect(c.destination);const run={c,instruments,sounds:new Set()};const when=c.currentTime+.035;[0,4,7].forEach((n,i)=>tone(run,{instrument:id,note:60+n,strength:.7,hold:1,role:'cue'},when+i*.21));setTimeout(()=>{try{instruments.disconnect()}catch{}},1300);return true}
- return {play,stop,running,cue,setVolume,setDucking,preview};
+ const signatures={bell:[[79,0,1],[76,2,2],[79,4,2]],drum:[[45,0,.7],[45,2,.7],[48,3,1]],block:[[60,0,.8],[64,1,.8],[67,3,1.2]],bottle:[[67,0,1],[71,2,1],[74,4,1]],wood:[[60,0,1],[62,2,1],[64,4,1]]};
+ let previews=new Set();
+ function stopPreview(){for(const run of previews){for(const osc of run.sounds)try{osc.stop()}catch{};try{run.instruments.disconnect()}catch{}}previews.clear()}
+ function preview(c,id,onDone=()=>{}){if(!c||!kind[id])return false;stopPreview();const instruments=c.createGain();instruments.gain.value=1.95*volume;instruments.connect(c.destination);const run={c,instruments,sounds:new Set()};previews.add(run);const when=c.currentTime+.035;
+ const phrase=signatures[id]||[[60,0,1],[64,2,1],[67,4,1]];
+ phrase.forEach(([n,beat,hold])=>tone(run,{instrument:id,note:n,strength:.8,hold,role:'cue'},when+beat*.205));
+ setTimeout(()=>{if(previews.delete(run)){try{instruments.disconnect()}catch{};onDone()}},1450);return true}
+ return {play,stop,running,cue,setVolume,setDucking,preview,stopPreview};
 })();
 

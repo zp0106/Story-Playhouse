@@ -1,0 +1,12 @@
+{
+ "rabbit-clue-v050":{"text":"我想要叮叮响、亮晶晶的声音。听听看！","sid":52,"speed":1.0},
+ "tiger-clue-v050":{"text":"吼！我想要咚咚响的声音。仔细听！","sid":65,"speed":1.0},
+ "monkey-clue-v050":{"text":"我喜欢清脆的哒哒声。听听看！","sid":52,"speed":1.02},
+ "dog-clue-v050":{"text":"汪汪！我喜欢像水滴一样清脆的声音。听听看！","sid":65,"speed":1.0},
+ "bridge-retry-v050":{"text":"小车还过不去。看看河上亮起来的缺口，再试一试！","sid":52,"speed":0.99},
+ "bridge-good-v050":{"text":"搭好了！我们坐车出发吧！","sid":52,"speed":1.03},
+ "hint-v050":{"text":"这个声音不太一样。没关系，试试正在发光的乐器。","sid":52,"speed":0.99},
+ "match-need-v050":{"text":"先找一个小伙伴，听听它的声音吧。","sid":52,"speed":1.0},
+ "match-preview-v050":{"text":"听听这个声音，选好了就点绿色的勾。","sid":52,"speed":1.0},
+ "reward-v050":{"text":"恭喜你！这是送给你的新公主裙。点开礼物盒就能试穿啦！","sid":52,"speed":1.0}
+}

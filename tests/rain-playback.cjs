@@ -20,5 +20,6 @@ ev('rainMusic.stop()');assert.equal(intervals.size,0);
 c.currentTime=10;order=['bell','wood'];hits=[];ev('rainMusic.play(c,order,{once:true,onStep:step,onDone:done})');flush();assert.equal(hits[0],'bell');
 for(let i=1;i<68;i++)advance(10+i*.287);
 assert.equal(done,true);assert.equal(intervals.size,0);assert(seen.length>12);
+const startPreview=seen.length;ev("rainMusic.preview(c,'bell')");const bellPreview=seen.slice(startPreview).map(x=>x[0]);ev('rainMusic.stopPreview()');const nextPreview=seen.length;ev("rainMusic.preview(c,'drum')");assert.notDeepEqual(seen.slice(nextPreview).map(x=>x[0]),bellPreview);ev('rainMusic.stopPreview()');
 console.log('PASS: audio scheduler uses the same clock, cues next beat, clears instruments and ends the celebration');
 

@@ -192,3 +192,33 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
 .view-puzzle .puzzle-palette .pictogram{min-height:66px}
 .view-puzzle .puzzle-palette .play-icon{width:min(95%,116px);height:52px}
 @media(orientation:landscape) and (max-height:475px){.view-puzzle .puzzle-palette{grid-template-columns:repeat(4,minmax(0,1fr))}.view-puzzle .puzzle-palette .pictogram{min-height:48px}.view-puzzle .puzzle-palette .play-icon{height:42px}.view-puzzle .copy{display:none}}
+
+/* V0.5.0 sample room polish: grounded cast and purposeful in-scene affordances. */
+.world-character .character-body{animation:grounded-idle 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes grounded-idle{50%{transform:scaleY(.985) rotate(.9deg)}}
+.world-character.talking .character-body{animation:grounded-talk .7s ease-in-out infinite}
+@keyframes grounded-talk{50%{transform:scaleY(1.035) rotate(-2deg)}}
+.world-character.dancing .character-body{transform-origin:center bottom}
+.ground-shadow{pointer-events:none}
+.start-object .world-object{animation:start-bob 2.1s ease-in-out infinite}
+.start-object .start-glow{animation:glow 2s ease-in-out infinite}
+.start-arrow{animation:arrow-down 1.1s ease-in-out infinite}
+@keyframes start-bob{50%{transform:scale(1.055)}}@keyframes glow{50%{opacity:.66}}@keyframes arrow-down{50%{transform:translateY(8px)}}
+.bridge-gap{animation:gap-highlight 1.45s ease-in-out infinite}
+@keyframes gap-highlight{50%{stroke-opacity:.42;fill-opacity:.26}}
+.puzzle-confirm-row{display:grid;grid-template-columns:1fr 1.4fr;gap:9px}
+.puzzle-confirm-row .pictogram{min-height:52px;background:#edf5de;border-color:#87ab94}
+.puzzle-confirm-row .confirm-match:not(:disabled){background:#d4e7b8;box-shadow:0 0 0 2px #7fa98c;animation:confirm-pulse 1.5s ease-in-out infinite}
+.puzzle-confirm-row button:disabled{opacity:.33}
+@keyframes confirm-pulse{50%{box-shadow:0 0 0 4px #a4c9a480}}
+.puzzle-palette .pictogram.hinted{animation:hint-glow .85s ease-in-out infinite alternate;border-color:#d0a257}
+@keyframes hint-glow{to{background:#ffe0a5;box-shadow:0 0 0 3px #f8cd87}}
+.held-instrument{filter:drop-shadow(0 2px 1px #5b624b55)}.trial-instrument{opacity:.58}
+.gift-glimmer{animation:twinkle 1.3s infinite alternate}
+.reward-toast{display:flex;align-items:center;gap:10px;background:#fff0c8;border:1px solid #d4ad66;border-radius:12px;padding:12px;color:#87683e;font-weight:800}.reward-toast span{font-size:1.5rem;color:#c8954e}
+#childWardrobeDialog{background:#fff3d9;border:2px solid #bcaa7c;border-radius:18px;max-height:calc(var(--play-height,100dvh) - 14px);width:min(86vw,520px);padding:16px;color:#435b55}
+#childWardrobeDialog::backdrop{background:#304945b5}
+.child-wardrobe .wardrobe-choice svg{width:min(100%,128px);height:148px}.child-wardrobe .wardrobe-choice span{display:none}.wardrobe-star{font-size:2rem;color:#c8a15c}
+@media(min-height:476px) and (min-width:800px){.spread{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}.view-puzzle .grid .pictogram{min-height:clamp(75px,11vh,116px)}.view-puzzle .grid .play-icon{height:clamp(60px,9vh,94px)}}
+@media(orientation:landscape) and (max-height:475px){.puzzle-confirm-row .pictogram{min-height:42px;padding:0}.puzzle-confirm-row .play-icon{height:34px}.puzzle-progress{padding:2px}.puzzle-progress i{height:12px;width:12px}.child-wardrobe .wardrobe-choice svg{height:100px}.reward-toast{padding:4px;font-size:.75rem}.view-puzzle .panel{gap:3px}.view-puzzle .game-tools{gap:4px}}
+@media(prefers-reduced-motion:reduce){.world-character .character-body,.start-object .world-object,.start-glow,.start-arrow,.bridge-gap,.confirm-match,.puzzle-palette .hinted,.gift-glimmer{animation:none!important}}

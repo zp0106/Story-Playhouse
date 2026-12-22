@@ -1,5 +1,6 @@
 'use strict';
 const gardenVoice={
+ "我最喜欢照顾花草啦！我们一起种出两种不同的魔法花，送给爱发明的小猴吧！先选种子，再点空花坛。":"character-garden-story-v120",
  "我想要小雏菊和郁金香的魔法花。先点一种种子，再点空花坛。": "character-garden-welcome-v100",
  "花园真漂亮！试试其它花朵组合吧。": "character-garden-free-v100",
  "种下刚刚得到的魔法种子，把它养开花吧！": "character-garden-seed-hybrid-v100",

@@ -21,7 +21,7 @@ function say(cue,after,kind){
   }
  },cue.native?{voice:'a',native:true}:kind||cue.fixed?{voice:'a'}:{});
 }
-function speech(after){if(place==='dressing'){say({asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！点衣架、鞋柜和梳妆台，试试喜欢的模样。换好后点门出发吧！',fixed:true},after);return}if(place==='garden'){say(gardenGame.cue(gardenGame.help()),after,'pig');return}const cue=place==='end'&&!princessWardrobe.get().unlocked.includes('mint')?{asset:'guide-end-v040',text:'音乐会开始啦！听听小姑娘和伙伴们的合奏吧！'}:narrationGuide.forPage(place);say(cue,after)}
+function speech(after){if(place==='mechanism'){say(mechanismGame.help(),after,'monkey');return}if(place==='dressing'){say({asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！点衣架、鞋柜和梳妆台，试试喜欢的模样。换好后点门出发吧！',fixed:true},after);return}if(place==='garden'){say(gardenGame.cue(gardenGame.help()),after,'pig');return}const cue=place==='end'&&!princessWardrobe.get().unlocked.includes('mint')?{asset:'guide-end-v040',text:'音乐会开始啦！听听小姑娘和伙伴们的合奏吧！'}:narrationGuide.forPage(place);say(cue,after)}
 function preview(id,after){rainMusic.setDucking?.(true);audioEngine.background('band');const done=()=>{rainMusic.setDucking?.(false);if(place==='puzzle'&&!rainMusic.running())audioEngine.background('puzzle');after?.()};const ok=rainMusic.preview?.(audioEngine.musicContext(),id,done);if(!ok)done()}
 function fx(kind){playFeedback.play(audioEngine.musicContext(),kind,playSettings.get().band/100)}
 function bridgeFeedback(kind){fx(kind);if(kind==='retry')say({asset:'character-bridge-retry-v050',text:'小车还过不去。看看河上亮起来的缺口，再试一试！',fixed:true});if(kind==='solved')say({asset:'character-bridge-good-v050',text:'搭好了！我们坐车出发吧！',fixed:true});}
@@ -29,6 +29,7 @@ function puzzleJam(){audioEngine.background('band');if(!rainMusic.running())rain
 function clueAgain(){const clue=musicPuzzle.clue();if(clue)say(worldActors.cue(clue.animal,place),()=>{if(place==='puzzle')preview(clue.id)},clue.animal)}
 
 function characterSpeech(kind){
+ if(place==='mechanism'){say(kind==='pig'?{text:'我喜欢种花，也喜欢看小猴发明的新机关！',asset:'character-mechanism-pig-v120',fixed:true}:mechanismGame.help(),null,kind==='pig'?'pig':'monkey');return}
  if(place==='garden'){if(kind==='pig')playCollection.meet('pig');say(gardenGame.cue(gardenGame.help()),null,'pig');return}
  playCollection.meet(kind);
  if(place==='puzzle'&&kind!=='hero'){
@@ -41,7 +42,7 @@ function playCelebration(){
  stopVoice();audioEngine.background('band');
  if(rainBand.replay(()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='谢幕啦！还可以自己编一首新曲。'},()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='声音没播出来，再点一次试试。'},$('art')))$('notice').textContent='你的庆典曲正在响。';
 }
-function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return p.stage==='end'?'garden':p.stage}
+function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return p.stage==='chapterComplete'?'mechanism':p.stage==='garden'&&gardenState.get().complete?'mechanism':p.stage==='end'?'garden':p.stage}
 function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
 function finishPuzzle(){
  const route=storyRoute,order=musicPuzzle.chosen();
@@ -50,30 +51,32 @@ function finishPuzzle(){
  go('end',false);
 }
 function go(to,route=storyRoute){
- if(!chapterOne.pages[to]&&to!=='garden'&&to!=='dressing')return;
+ if(!chapterOne.pages[to]&&to!=='garden'&&to!=='dressing'&&to!=='mechanism')return;
  if($('collectionDialog').open)$('collectionDialog').close();
- clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();gardenGame.leave();dressingHouse.leave();stopVoice();
+ clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();gardenGame.leave();dressingHouse.leave();mechanismGame.leave();stopVoice();
  place=to;storyRoute=route;audioEngine.background(to);lastInteraction=Date.now();idleStep=0;
  if(to==='puzzle'||to==='band'||to==='end')for(const k of ['rabbit','tiger','monkey','dog'])playCollection.meet(k);
  if(to==='puzzle'){candidatePrompt=false;musicPuzzle.reset(route?storyProgress.get().matches:{})}
  if(route&&to==='bridge')storyProgress.advance('bridge');
  if(to==='garden'){if(route)storyProgress.advance('garden');playCollection.meet('pig')}
- const v=to==='dressing'?{page:dressingHouse.page,art:dressingHouse.scene(),buttons:[],notice:''}:to==='garden'?{page:gardenGame.page,art:gardenGame.scene(),buttons:[],notice:''}:chapterOne.view(to,route,travel,rainBand.names(rainBand.selection().soundSet)),p={...v.page};if(princessWardrobe.get().equipped.body==='boy'){p.title=p.title.replace(/小姑娘/g,'小伙伴');p.text=p.text.replace(/小姑娘/g,'小伙伴')}
+ if(to==='mechanism'){if(route)storyProgress.advance('mechanism');playCollection.meet('monkey');playCollection.meet('pig');applySettings()}
+ const v=to==='mechanism'?{page:mechanismGame.page,art:mechanismGame.scene(),buttons:[],notice:''}:to==='dressing'?{page:dressingHouse.page,art:dressingHouse.scene(),buttons:[],notice:''}:to==='garden'?{page:gardenGame.page,art:gardenGame.scene(),buttons:[],notice:''}:chapterOne.view(to,route,travel,rainBand.names(rainBand.selection().soundSet)),p={...v.page};if(princessWardrobe.get().equipped.body==='boy'){p.title=p.title.replace(/小姑娘/g,'小伙伴');p.text=p.text.replace(/小姑娘/g,'小伙伴')}
  $('crumb').textContent=to==='home'?'故事冒险 · 翻翻游乐房':p.k;
- const module=to==='bridge'?bridgeGame.markup():to==='puzzle'?musicPuzzle.markup():to==='band'?rainBand.markup():to==='garden'?'<div id="gardenPanel">'+gardenGame.markup()+'</div>':to==='dressing'?'<div id="dressingPanel">'+dressingHouse.markup()+'</div>':'';
+ const module=to==='mechanism'?'<div id="mechanismPanel"></div>':to==='bridge'?bridgeGame.markup():to==='puzzle'?musicPuzzle.markup():to==='band'?rainBand.markup():to==='garden'?'<div id="gardenPanel">'+gardenGame.markup()+'</div>':to==='dressing'?'<div id="dressingPanel">'+dressingHouse.markup()+'</div>':'';
  const gameButtons=to==='band'?v.buttons:[];
  const navButtons=to==='bridge'||to==='end'?v.buttons:[];
  stage.className='view-'+to;
  stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+((to==='end'||to==='garden')&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
  if(to==='dressing')dressingHouse.mount({art:$('art'),panel:$('dressingPanel'),feedback:fx});
- if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards});
+ if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards,complete:finishGarden});
+ if(to==='mechanism')mechanismGame.mount({art:$('art'),panel:$('mechanismPanel'),free:!route||storyProgress.get().stage==='chapterComplete',won:storyProgress.get().stage==='chapterComplete',speak:(cue,kind)=>say(cue,null,kind),feedback:fx,complete:finishMechanism,freeMode:()=>go('mechanism',false)});
  if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
  if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
  stage.focus({preventScroll:true});
  if(to==='arrival')pageTimer=setTimeout(()=>arrivalNext(route),2800);
  if(audioStarted&&to!=='home'){
-  if(to==='arrival'){if(bridgeGiftFresh){fx('reward');say({asset:'character-bridge-gift-v090',text:'小兔送你蝴蝶结啦！',fixed:true},null,'rabbit')}else say({asset:'character-bridge-arrive-v090',text:'到啦，我们去找乐器！',fixed:true})}
+  if(to==='arrival'){if(bridgeGiftFresh){fx('reward');say({asset:'character-bridge-gift-v090',text:'小兔送你蝴蝶结啦！',fixed:true},null,'rabbit')}else say({asset:'character-arrival-story-v120',text:'小兔找到路了，小狗也把乐器送到啦！快来帮大家准备音乐庆典吧！',fixed:true})}
   else if(to==='end'&&playAfterNarration){playAfterNarration=false;pageTimer=setTimeout(()=>{if(place==='end')playCelebration()},14000);const done=()=>{if(place==='end'){clearTimeout(pageTimer);playCelebration()}};if(rewardFresh){fx('reward');say({asset:'character-reward-v060',text:'恭喜你！赢得了公主裙、皇冠和小蓝鞋！点开礼物盒，想怎么搭配都可以。',fixed:true},done)}else speech(done)}
   else speech();
  }
@@ -103,6 +106,8 @@ function animateGardenDiscovery(i,id){
  const source=$('art')?.querySelector?.('[data-world-action="gardenPlot'+i+'"] .garden-plant'),target=$('openCollection');if(!source||!target||!document.createElement||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const a=source.getBoundingClientRect(),b=target.getBoundingClientRect(),token=document.createElement('div');token.className='discovery-flight';token.innerHTML=gardenArt.icon(id);token.style.left=(a.left+a.width/2-32)+'px';token.style.top=(a.top+a.height/2-32)+'px';token.style.setProperty('--fly-x',(b.left+b.width/2-a.left-a.width/2)+'px');token.style.setProperty('--fly-y',(b.top+b.height/2-a.top-a.height/2)+'px');document.body.appendChild(token);let done=false;const end=()=>{if(done)return;done=true;token.remove();target.classList.remove('collection-arrival');void target.offsetWidth;target.classList.add('collection-arrival')};token.addEventListener('animationend',end,{once:true});setTimeout(end,1100);
 }
+function finishGarden(){if(!storyRoute)return;clearTimeout(pageTimer);say({asset:'character-garden-next-v120',text:'魔法花开啦！我们去找小猴！',fixed:true},null,'pig');pageTimer=setTimeout(()=>{if(place==='garden'&&storyRoute){rewardFresh=false;go('mechanism',true)}},3900)}
+function finishMechanism(){if(!storyRoute)return;storyProgress.advance('chapterComplete');princessWardrobe.reward('mechanism');applySettings();fx('reward')}
 function syncGardenRewards(){const fresh=gardenState.rewardIds().filter(id=>princessWardrobe.reward(id));applySettings();return fresh}
 function enterDressing(){if(bridgeGame.busy?.())return;dressingReturn={place,route:storyRoute};go('dressing',storyRoute)}
 function leaveDressing(){const back=dressingReturn||{place:'home',route:true};dressingReturn=null;go(back.place,back.route)}
@@ -118,8 +123,9 @@ function handleAction(b){
  if(b.id==='leaveDressing'&&place==='dressing'){leaveDressing();return}
  if(place==='dressing'&&dressingHouse.press(b))return
  if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
- if(b.id==='gameGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true);return}
+ if(b.id==='gameGarden'){if(['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage))go('garden',true);return}
  if(place==='garden'&&gardenGame.press(b))return
+ if(place==='mechanism'&&mechanismGame.press(b))return
  if(b.id==='begin'||b.id==='resumeStory'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true);return}
  if(b.id==='gameBridge'){bridgeGame.reset();go('bridge',storyRoute);bridgeGame.press({id:'test',dataset:{}},solveBridge);return}
  if(place==='bridge'&&(b.dataset.board||b.id==='test')){stopVoice();audioEngine.background(place);if(bridgeGame.press(b,solveBridge,bridgeFeedback))return}
@@ -137,7 +143,7 @@ $('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data
 $('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character],[data-surprise]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('restartDialog').open&&!$('collectionDialog').open&&!$('gmDialog').open&&place!=='home'){e.preventDefault();if(place==='dressing')leaveDressing();else go('home',true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
-function applySettings(){const gardenButton=$('replayGarden');if(gardenButton)gardenButton.disabled=!['end','garden'].includes(storyProgress.get().stage);const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
+function applySettings(){const ms=storyProgress.get().stage,ready=['mechanism','chapterComplete'].includes(ms)||gardenState.get().complete;for(const id of ['replayMechanism','freeMechanism'])if($(id))$(id).disabled=!ready;const gardenButton=$('replayGarden');if(gardenButton)gardenButton.disabled=!['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage);const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='gmUnlock'){if(gameGM.tap()){openGM()}return}
@@ -146,12 +152,13 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
  if(b.id==='narrator'){stopVoice();audioEngine.changeVoice();applySettings();return}
- if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'){
+ if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'||b.id==='replayMechanism'||b.id==='freeMechanism'){
   $('settingsDialog').close();unlock();
   if(b.id==='resumeMain'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true)}
   else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
   else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
-  else if(b.id==='replayGarden'){if(['end','garden'].includes(storyProgress.get().stage))go('garden',true)}
+  else if(b.id==='replayGarden'){if(['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage))go('garden',!gardenState.get().complete)}
+  else if(b.id==='replayMechanism'||b.id==='freeMechanism'){if(!b.disabled)go('mechanism',b.id==='replayMechanism'&&storyProgress.get().stage!=='chapterComplete')}
   else{rainBand.select([],0);go('band',false)}
  }
 });
@@ -169,7 +176,7 @@ const checkIdle=()=>{
  lastInteraction=Date.now();idleStep++;say({...h,fixed:true});
 };
 if(typeof setInterval==='function')setInterval(checkIdle,1000);
-const savedStage=storyProgress.get().stage;if(['puzzle','end','garden'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(['end','garden'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
+const savedStage=storyProgress.get().stage;if(['puzzle','end','garden','mechanism','chapterComplete'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(savedStage==='chapterComplete')princessWardrobe.reward('mechanism');if(['end','garden','mechanism','chapterComplete'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
 
 // GM is an inspector only. It never calls a gameplay mutation.
 let gmStage=5,gmTimer=null,gmModuleIndex=0,gmDraft=null,gmFilter='dress';
@@ -180,8 +187,9 @@ function gmRender(){
  if(m.kind==='wardrobe'){
   if(!gmDraft)gmDraft={...princessWardrobe.get().equipped};
   $('gmBody').innerHTML=nav+'</div><div class="gm-mix"><div class="gm-mix-doll">'+gmDoll(gmDraft)+'</div><div class="gm-mix-fields">'+m.slots.map(slot=>'<label>'+slot.label+'<select data-gm-slot="'+slot.id+'" aria-label="GM '+slot.label+'">'+slot.ids.map(id=>'<option value="'+id+'" '+(gmDraft[slot.id]===id?'selected':'')+'>'+princessWardrobe.items[id].name+'</option>').join('')+'</select></label>').join('')+'<button id="gmMixReset">恢复当前穿着</button><small>仅预览，不保存</small></div></div><div class="gm-toolbar">'+m.slots.map(slot=>'<button data-gm-filter="'+slot.id+'" aria-pressed="'+(gmFilter===slot.id)+'">'+slot.label+'（'+slot.ids.length+'）</button>').join('')+'</div>'+cards;
- }else if(m.kind==='testing')$('gmBody').innerHTML=nav+'</div>'+gmTestMarkup();else $('gmBody').innerHTML=nav+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div>'+cards;
+ }else if(m.kind==='testing')$('gmBody').innerHTML=nav+'</div>'+gmTestMarkup();else if(m.kind==='mechanism')$('gmBody').innerHTML=nav+'</div>'+cards;else $('gmBody').innerHTML=nav+(m.items[0]?.stages||[]).map((name,i)=>'<button data-gm-stage="'+(i+1)+'" aria-pressed="'+(gmStage===i+1)+'">'+name+'</button>').join('')+'<button id="gmAnimate">播放成长</button></div>'+cards;
 }
+gameGM.register('mechanism',()=>({id:'mechanism',name:'机关道具验收',kind:'mechanism',items:Object.entries(mechanismPhysics.kinds).map(([id,k])=>({id,name:k.label,preview:()=>mechanismArt.icon(id)}))}));
 function gmStop(){clearTimeout(gmTimer);gmTimer=null}
 function openGM(){gmStage=5;gmModuleIndex=0;gmFilter='dress';gmDraft={...princessWardrobe.get().equipped};gmRender();$('gmDialog').showModal()}
 function closeGM(){gmStop();gmDraft=null;gameGM.close();if($('gmDialog').open)$('gmDialog').close()}
@@ -193,14 +201,15 @@ function gmTestMarkup(){
  const test=typeof gameStore!=='undefined'&&gameStore.sandbox;
  if(!test)return '<p class="gm-note">测试台会进入独立的测试存档，所有跳关、解锁、收藏和重置都不会影响孩子的正常游戏。</p><button id="gmOpenSandbox" class="primary">进入独立测试模式</button>';
  const b=(id,label)=>'<button data-gm-action="'+id+'">'+label+'</button>';
- return '<p class="gm-note">GM 独立测试档 · 可随时退出，不影响正常存档。</p><h3>关卡及互动</h3><div class="gm-test-grid">'+[['jump:home','首页'],['jump:bridge','第一关搭桥'],['jump:puzzle','第二关配对'],['jump:band','自由乐队'],['jump:garden','第三关花园'],['jump:dressing','换装小屋']].map(([id,label])=>b(id,label)).join('')+'</div><h3>奖励与收藏</h3><div class="gm-test-grid">'+b('wardrobe','解锁所有服饰')+[['bridge','小兔蝴蝶结'],['mint','庆典奖励'],['garden','种花通关奖励'],['garden-6','六种花奖励'],['garden-10','十种花奖励'],['garden-15','十五种花奖励'],['garden-21','二十一种花奖励']].map(([id,l])=>b('reward:'+id,l)).join('')+b('friends','收齐全部伙伴')+b('discoveries','收齐隐藏收藏')+[0,2,6,10,15,21].map(n=>b('flowers:'+n,'花卉进度 '+n+'/21')).join('')+'</div><h3>单项收藏测试</h3><div class="gm-test-grid">'+Object.keys(exploration.entries).map(id=>b('discover:'+id,exploration.entries[id].name)).join('')+Object.keys(worldActors.names).filter(id=>id!=='hero').map(id=>b('friend:'+id,worldActors.names[id])).join('')+gardenCatalog.all.map(f=>b('flower:'+f.id,f.name)).join('')+'</div><h3>声音及反馈</h3><div class="gm-test-grid">'+b('voice:intro','第一关旁白')+b('voice:puzzle','第二关旁白')+b('voice:garden','小猪旁白')+b('voice:dressing','换装屋旁白')+b('sound:match','正确音效')+b('sound:reward','奖励音效')+b('sound:retry','重试音效')+b('sound:board','搭桥音效')+b('sound:solved','搭桥成功')+Object.keys(exploration.entries).map(id=>b('sound:discover-'+id,exploration.entries[id].name+'音效')).join('')+'</div><h3>乐器试听</h3><div class="gm-test-grid">'+rainScore.instruments.map(id=>b('instrument:'+id.id,id.label)).join('')+'</div><p id="gmTestResult" role="status" class="gm-note">测试指令结果显示在这里</p><button data-gm-action="reset" class="restart-all">仅重置 GM 测试档</button><button data-gm-action="exit">退出测试模式</button>';
+ return '<p class="gm-note">GM 独立测试档 · 可随时退出，不影响正常存档。</p><h3>关卡及互动</h3><div class="gm-test-grid">'+[['jump:home','首页'],['jump:bridge','第一关搭桥'],['jump:puzzle','第二关配对'],['jump:band','自由乐队'],['jump:garden','第三关花园'],['jump:dressing','换装小屋'],['jump:mechanism','第四关机关'],['jump:mechanism-free','自由机关测试']].map(([id,label])=>b(id,label)).join('')+'</div><h3>机关物理校验</h3><div class="gm-test-grid">'+b('physics:missing','缺斜坡 · 不通关')+b('physics:solution','标准机关 · 敲铃')+b('physics:wrong','错误摆法 · 不通关')+'</div><h3>奖励与收藏</h3><div class="gm-test-grid">'+b('wardrobe','解锁所有服饰')+[['bridge','小兔蝴蝶结'],['mint','庆典奖励'],['garden','种花通关奖励'],['garden-6','六种花奖励'],['garden-10','十种花奖励'],['garden-15','十五种花奖励'],['garden-21','二十一种花奖励'],['mechanism','机关小工匠装']].map(([id,l])=>b('reward:'+id,l)).join('')+b('friends','收齐全部伙伴')+b('discoveries','收齐隐藏收藏')+[0,2,6,10,15,21].map(n=>b('flowers:'+n,'花卉进度 '+n+'/21')).join('')+'</div><h3>单项收藏测试</h3><div class="gm-test-grid">'+Object.keys(exploration.entries).map(id=>b('discover:'+id,exploration.entries[id].name)).join('')+Object.keys(worldActors.names).filter(id=>id!=='hero').map(id=>b('friend:'+id,worldActors.names[id])).join('')+gardenCatalog.all.map(f=>b('flower:'+f.id,f.name)).join('')+'</div><h3>声音及反馈</h3><div class="gm-test-grid">'+b('voice:intro','第一关旁白')+b('voice:puzzle','第二关旁白')+b('voice:garden','小猪旁白')+b('voice:dressing','换装屋旁白')+b('voice:mechanism','机关乐园旁白')+b('sound:match','正确音效')+b('sound:reward','奖励音效')+b('sound:retry','重试音效')+b('sound:board','搭桥音效')+b('sound:solved','搭桥成功')+Object.keys(exploration.entries).map(id=>b('sound:discover-'+id,exploration.entries[id].name+'音效')).join('')+'</div><h3>乐器试听</h3><div class="gm-test-grid">'+rainScore.instruments.map(id=>b('instrument:'+id.id,id.label)).join('')+'</div><p id="gmTestResult" role="status" class="gm-note">测试指令结果显示在这里</p><button data-gm-action="reset" class="restart-all">仅重置 GM 测试档</button><button data-gm-action="exit">退出测试模式</button>';
 }
 function gmTestAction(b){
  const test=typeof gameStore!=='undefined'&&gameStore.sandbox;
- if(b.id==='gmOpenSandbox'){window.location.href='?v=110&gmtest=1';return}
+ if(b.id==='gmOpenSandbox'){window.location.href='?v=120&gmtest=1';return}
  if(!test)return;const [action,arg]=String(b.dataset.gmAction||'').split(':');unlock();
- if(action==='exit'){window.location.href='?v=110';return}
- if(action==='jump'){closeGM();$('settingsDialog').close();if(arg==='bridge')bridgeGame.reset();if(arg==='dressing'){dressingReturn={place:'home',route:false};go('dressing',false)}else{go(arg,true)}return}
+ if(action==='exit'){window.location.href='?v=120';return}
+ if(action==='jump'){closeGM();$('settingsDialog').close();if(arg==='bridge')bridgeGame.reset();if(arg==='dressing'){dressingReturn={place:'home',route:false};go('dressing',false)}else if(arg==='mechanism-free'){go('mechanism',false)}else{go(arg,true)}return}
+ if(action==='physics'){const parts=arg==='solution'?mechanismPhysics.solution():arg==='wrong'?mechanismPhysics.solution().map(p=>({...p,y:p.y+100})):[];const out=mechanismPhysics.simulate(parts);$('gmTestResult').textContent='物理实测：'+(out.won?'敲铃成功':'小球没有触碰铃铛')+'。';return}
  if(action==='wardrobe')princessWardrobe.debugUnlockAll();
  if(action==='reward')princessWardrobe.reward(arg);
  if(action==='friends')for(const id of Object.keys(worldActors.names))playCollection.meet(id);
@@ -209,12 +218,12 @@ function gmTestAction(b){
  if(action==='friend')playCollection.meet(arg);
  if(action==='flower'){gardenState.debugDiscoverOne(arg);syncGardenRewards()}
  if(action==='flowers'){gardenState.debugDiscover(Number(arg));syncGardenRewards()}
- if(action==='voice'){const cue=arg==='garden'?gardenGame.cue(gardenGame.help()):arg==='dressing'?{asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！',fixed:true}:narrationGuide.forPage(arg);say(cue)}
+ if(action==='voice'){const cue=arg==='mechanism'?mechanismGame.help():arg==='garden'?gardenGame.cue(gardenGame.help()):arg==='dressing'?{asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！',fixed:true}:narrationGuide.forPage(arg);say(cue)}
  if(action==='sound')fx(arg);
  if(action==='instrument'){stopVoice();rainMusic.preview(audioEngine.musicContext(),arg,()=>audioEngine.background(place))}
  if(action==='reset'){storyProgress.reset();gardenState.reset(true);princessWardrobe.reset();playCollection.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;closeGM();$('settingsDialog').close();go('home',true)}
  applySettings();exploration.updateBadge();if($('gmTestResult'))$('gmTestResult').textContent='测试档：服饰 '+princessWardrobe.get().unlocked.length+' 项，花卉 '+gardenState.get().discovered.length+'/21，隐藏 '+playCollection.discoveries().length+'/'+Object.keys(exploration.entries).length+'。';
 }
-if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=110');document.body.classList.add('is-gm-sandbox')}
+if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=120');document.body.classList.add('is-gm-sandbox')}
 
 syncGardenRewards();fit();exploration.updateBadge();go('home');

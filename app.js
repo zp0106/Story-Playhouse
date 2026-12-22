@@ -65,8 +65,9 @@ function go(to,route=storyRoute){
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
  if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
  stage.focus({preventScroll:true});
+ if(to==='arrival')pageTimer=setTimeout(()=>arrivalNext(route),2800);
  if(audioStarted&&to!=='home'){
-  if(to==='arrival'){pageTimer=setTimeout(()=>arrivalNext(route),15000);if(bridgeGiftFresh){fx('reward');say({asset:'character-bridge-gift-v070',text:'太棒啦！小兔送你一个蝴蝶结！到前面的广场，点礼物盒就能戴上它。我们继续去找乐器吧！',fixed:true},()=>arrivalNext(route),'rabbit')}else speech(()=>arrivalNext(route))}
+  if(to==='arrival'){if(bridgeGiftFresh){fx('reward');say({asset:'character-bridge-gift-v090',text:'小兔送你蝴蝶结啦！',fixed:true},null,'rabbit')}else say({asset:'character-bridge-arrive-v090',text:'到啦，我们去找乐器！',fixed:true})}
   else if(to==='end'&&playAfterNarration){playAfterNarration=false;pageTimer=setTimeout(()=>{if(place==='end')playCelebration()},14000);const done=()=>{if(place==='end'){clearTimeout(pageTimer);playCelebration()}};if(rewardFresh){fx('reward');say({asset:'character-reward-v060',text:'恭喜你！赢得了公主裙、皇冠和小蓝鞋！点开礼物盒，想怎么搭配都可以。',fixed:true},done)}else speech(done)}
   else speech();
  }

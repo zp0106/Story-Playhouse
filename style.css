@@ -446,3 +446,24 @@ html.legacy-modal-active #book{pointer-events:none}
 .gm-clothes .gm-preview svg{height:125px;width:90px}
 .gm-clothes button{font-size:.75rem;min-height:32px;padding:3px 5px}
 @media(orientation:landscape) and (max-height:475px){.gm-mix-doll svg{height:130px}.gm-mix{grid-template-columns:110px 1fr}.gm-mix-fields select{min-height:32px}.next-flower-reward svg{height:21px;width:25px}}
+
+/* V1.1.0: diegetic dressing room and expanded GM studio */
+.dressing-door{cursor:pointer}.dressing-door-glow{animation:door-glow 1.8s ease-in-out infinite alternate;pointer-events:none}
+@keyframes door-glow{to{opacity:.36}}
+.room-hotspot{cursor:pointer}
+.view-dressing .panel{justify-content:flex-start;gap:6px}
+.room-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:5px}
+.room-tabs button,.room-items button{display:grid;place-items:center;min-width:0;border:1px solid #c9b195;background:#fff4de;border-radius:9px;padding:2px 2px 5px;gap:0}
+.room-tabs button svg{height:clamp(27px,5.6vh,50px);width:100%;pointer-events:none}
+.room-tabs button span{font-size:.74rem}
+.room-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:min(37vh,250px);overflow:auto}
+.room-items button svg{height:clamp(49px,9vh,90px);width:100%;pointer-events:none}.room-items button span{font-size:.7rem;line-height:1.12}
+.room-tabs button[aria-pressed="true"],.room-items button[aria-pressed="true"]{background:#f0d998;border-color:#789b87;box-shadow:inset 0 0 0 1.5px #789b87}
+.room-exit{width:100%;background:#aac8b1;border-color:#89a691;color:#466c5c;margin-top:4px;font-size:1rem;min-height:40px}.room-exit span{font-size:1.5rem}
+.gm-test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px}.gm-test-grid button{min-height:36px;font-size:.84rem}
+.gm-note{color:#725e4c;background:#f6e3b9;padding:9px;border-radius:9px}
+.gm-sandbox-exit{background:#f3ca72!important;border-color:#b98f61!important;color:#654f38!important;font-size:.8rem}
+.is-gm-sandbox #book{border:3px solid #e3ad55}
+.gm-mix-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (orientation:landscape) and (max-height:475px){.view-dressing .copy,.view-dressing .kicker{display:none}.view-dressing .panel h1{font-size:21px}.room-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.room-tabs button{min-height:40px}.room-tabs button svg{height:26px}.room-tabs button span{font-size:.65rem}.room-items{max-height:115px;grid-template-columns:repeat(4,minmax(0,1fr))}.room-items button svg{height:44px}.room-items button span{font-size:.65rem}.room-exit{min-height:35px}.gm-mix-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dressing-door-glow{animation:none}}

@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 let store={};const storage={getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v};
-const ctx=vm.createContext({localStorage:storage});for(const p of ['progress.js','princess.js','games/music-puzzle.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx);const run=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
+const ctx=vm.createContext({localStorage:storage});for(const p of ['progress.js','avatar.js','princess.js','games/music-puzzle.js'])vm.runInContext(fs.readFileSync(p,'utf8'),ctx);const run=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
 assert.equal(run('storyProgress.get().stage'),'intro');
 run("storyProgress.advance('bridge')");run("storyProgress.bridge(1)");assert.equal(run('storyProgress.get().stage'),'puzzle');
 run("storyProgress.match('rabbit','bell')");assert.deepEqual(run('storyProgress.get().matches'),{rabbit:'bell'});assert.equal(run('storyProgress.get().stage'),'puzzle');

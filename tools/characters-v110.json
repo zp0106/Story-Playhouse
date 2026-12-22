@@ -1,0 +1,42 @@
+{
+  "dressing-welcome-v110": {
+    "text": "欢迎来到换装小屋！点衣架、鞋柜和梳妆台，试试喜欢的模样。换好后点门出发吧！",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-guide-home-v040-v110": {
+    "text": "欢迎来到翻翻游乐房！点开故事书，跟小伙伴一起去冒险。",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-guide-intro-v040-v110": {
+    "text": "桥被雨水冲走了。小兔正在对岸等小伙伴。点小车，看看怎么安全过河。",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-guide-arrival-v040-v110": {
+    "text": "到对岸啦！小伙伴，快来帮伙伴们找乐器吧！",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-guide-end-v040-v110": {
+    "text": "音乐会开始啦！听听小伙伴和伙伴们的合奏吧！",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-character-rabbit-wait-v040-v110": {
+    "text": "你好呀，小伙伴！我在对岸等你，帮小车过河吧！",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-character-rabbit-arrive-v040-v110": {
+    "text": "欢迎你，小伙伴！谢谢你把乐器送过来。",
+    "sid": 52,
+    "speed": 1.04
+  },
+  "avatar-character-garden-welcome-v101-v110": {
+    "text": "小伙伴，种出两种不同的魔法花，就能完成这一关。先选种子，再点空花坛。",
+    "sid": 52,
+    "speed": 1.04
+  }
+}

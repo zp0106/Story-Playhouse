@@ -58,10 +58,10 @@ const audioEngine=(()=>{
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
  }
  function voiceChoice(){
-  try{return localStorage.getItem('playhouse-voice')==='b'?'b':storedVoice}catch{return storedVoice}
+  try{return (typeof gameStore!=='undefined'?gameStore:localStorage).getItem('playhouse-voice')==='b'?'b':storedVoice}catch{return storedVoice}
  }
  function changeVoice(){
-  const next=voiceChoice()==='a'?'b':'a';storedVoice=next;try{localStorage.setItem('playhouse-voice',next)}catch{}return next;
+  const next=voiceChoice()==='a'?'b':'a';storedVoice=next;try{(typeof gameStore!=='undefined'?gameStore:localStorage).setItem('playhouse-voice',next)}catch{}return next;
  }
  function speak(page,text,onState,options={}){
   stopSpeech();

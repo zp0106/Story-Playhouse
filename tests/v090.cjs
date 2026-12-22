@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const c=vm.createContext({});for(const f of ['princess.js','characters.js','world.js','art.js','collection.js','exploration.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
+const c=vm.createContext({});for(const f of ['avatar.js','princess.js','characters.js','world.js','art.js','collection.js','exploration.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c);
 const v=s=>vm.runInContext(s,c);
 const figures=['rabbit','tiger','monkey','dog'].map(k=>v('animal("'+k+'",0,0,1)'));for(let i=0;i<4;i++)assert.match(figures[i],new RegExp('data-species="'+['rabbit','tiger','monkey','dog'][i]+'"'));
 assert.match(figures[0],/rabbit-hind-foot/);assert.match(figures[1],/tiger-broad-paw/);assert.match(figures[2],/monkey-long-arm/);assert.match(figures[3],/dog-front-paw/);

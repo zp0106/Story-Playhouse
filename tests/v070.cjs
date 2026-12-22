@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 let store={};const ctx=vm.createContext({localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v}});
-for(const f of ['princess.js','collection.js','characters.js','art.js','exploration.js','hints.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+for(const f of ['avatar.js','princess.js','collection.js','characters.js','art.js','exploration.js','hints.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
 const v=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',ctx));
 assert.ok(v("princessWardrobe.get().unlocked").includes('sky'));
 assert.ok(v("princessWardrobe.get().unlocked").includes('cream-shoes'));

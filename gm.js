@@ -13,4 +13,6 @@ gameGM.register('flowers',()=>({id:'flowers',name:'花卉美术验收',items:gar
 
 // Wardrobe inspector: immutable preview values, even for unearned items.
 function gmDoll(e){return '<svg viewBox="-51 -107 102 173" aria-hidden="true">'+princessWardrobe.render(0,0,1,e).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'')+'</svg>'}
-gameGM.register('wardrobe',()=>({id:'wardrobe',name:'服装混搭验收',kind:'wardrobe',slots:princessWardrobe.slots,items:['flower-dress','flower-clip','garden-hat','garden-overalls','butterfly-dress','flower-queen'].map(id=>({id,name:princessWardrobe.items[id].name,stages:['上身'],preview:()=>gmDoll({...princessWardrobe.get().equipped,[princessWardrobe.items[id].slot]:id})}))}));
+gameGM.register('wardrobe',()=>({id:'wardrobe',name:'服装混搭验收',kind:'wardrobe',slots:princessWardrobe.slots,items:Object.keys(princessWardrobe.items).map(id=>({id,slot:princessWardrobe.items[id].slot,name:princessWardrobe.items[id].name,stages:['上身'],preview:()=>gmDoll({...princessWardrobe.get().equipped,[princessWardrobe.items[id].slot]:id})}))}));
+
+gameGM.register('testing',()=>({id:'testing',name:'游戏测试台',kind:'testing',items:[]}));

@@ -2,13 +2,13 @@
 // Paper doll: owned items and equipped slots are independent. Same anchors in every scene.
 const princessWardrobe=(()=>{
  const key='playhouse-princess-v2',legacyKey='playhouse-princess-v1';
- const slots=[
-  {id:'dress',label:'服装',ids:['rose','sky','mint','flower-dress','garden-overalls','butterfly-dress','flower-queen']},
-  {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes']},
-  {id:'hair',label:'发型',ids:['long-hair','bob-hair']},
+ const slots=[...avatarDesign.slots,
+  {id:'dress',label:'服装',ids:['rose','sky','mint','flower-dress','garden-overalls','butterfly-dress','flower-queen','trail-shirt','adventure-vest','comfy-set']},
+  {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes','sneaker']},
+  {id:'hair',label:'发型',ids:['long-hair','bob-hair','pigtail','braid','bun','crop','curly','sidepart']},
   {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip','garden-hat']}
  ];
- const items={
+ const items={...avatarDesign.items,
   'garden-hat':{slot:'headwear',name:'小园丁草帽',need:6},
   'garden-overalls':{slot:'dress',name:'小园丁背带裤',need:10},
   'butterfly-dress':{slot:'dress',name:'蝴蝶礼裙',need:15},
@@ -28,9 +28,9 @@ const princessWardrobe=(()=>{
   bow:{slot:'headwear',name:'小兔蝴蝶结'},
   crown:{slot:'headwear',name:'小皇冠'}
  };
- const starter=['rose','sky','rose-shoes','cream-shoes','long-hair','bob-hair','none','clip'];
+ const starter=[...Object.keys(avatarDesign.items),'rose','sky','rose-shoes','cream-shoes','long-hair','bob-hair','none','clip'];
  const rewardItems=['mint','mint-shoes','crown'];
- const defaults=()=>({unlocked:[...starter],equipped:{dress:'rose',shoes:'rose-shoes',hair:'long-hair',headwear:'clip'}});
+ const defaults=()=>({unlocked:[...starter],equipped:{body:'girl',face:'face-round',eyes:'eyes-round',mouth:'mouth-smile',skin:'skin-light',dress:'rose',shoes:'rose-shoes',hair:'long-hair',headwear:'clip'}});
  let v=defaults();
  function normalize(record){
   const d=defaults();if(!record)return d;
@@ -38,20 +38,22 @@ const princessWardrobe=(()=>{
   for(const slot of slots){const id=record.equipped?.[slot.id];if(id&&items[id]?.slot===slot.id&&d.unlocked.includes(id))d.equipped[slot.id]=id}
   return d;
  }
- function save(){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+ function save(){try{(typeof gameStore!=='undefined'?gameStore:localStorage).setItem(key,JSON.stringify(v))}catch{}}
  try{
-  const stored=JSON.parse(localStorage.getItem(key)||'null');
+  const stored=JSON.parse((typeof gameStore!=='undefined'?gameStore:localStorage).getItem(key)||'null');
   if(stored)v=normalize(stored);
-  else {const legacy=JSON.parse(localStorage.getItem(legacyKey)||'null');if(legacy?.unlocked?.includes('mint')){
-    v.unlocked.push(...rewardItems);if(legacy.outfit==='mint')v.equipped={dress:'mint',shoes:'mint-shoes',hair:'long-hair',headwear:'crown'};
+  else {const legacy=JSON.parse((typeof gameStore!=='undefined'?gameStore:localStorage).getItem(legacyKey)||'null');if(legacy?.unlocked?.includes('mint')){
+    v.unlocked.push(...rewardItems);if(legacy.outfit==='mint')v.equipped={...v.equipped,dress:'mint',shoes:'mint-shoes',hair:'long-hair',headwear:'crown'};
    }save()}
  }catch{}
  function get(){return {outfit:v.equipped.dress,unlocked:v.unlocked.slice(),equipped:{...v.equipped}}}
  function equip(id){const i=items[id];if(!i||!v.unlocked.includes(id))return false;v.equipped[i.slot]=id;save();return true}
+ function preset(role){if(!['girl','boy'].includes(role))return false;v.equipped={...v.equipped,body:role,hair:role==='boy'?'crop':'long-hair',dress:role==='boy'?'trail-shirt':'rose',shoes:role==='boy'?'sneaker':'rose-shoes',headwear:role==='boy'?'none':'clip'};save();return true}
  function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:({'garden-6':['garden-hat'],'garden-10':['garden-overalls'],'garden-15':['butterfly-dress'],'garden-21':['flower-queen']}[id]||[]);let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
- function reset(){v=defaults();save();try{localStorage.setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
+ function reset(){v=defaults();save();try{(typeof gameStore!=='undefined'?gameStore:localStorage).setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
  function dressArt(id){
+  if(avatarDesign.outfits[id])return '<g data-style="'+id+'">'+avatarDesign.outfits[id]+'</g>';
   switch(id){
    case 'garden-overalls': return '<g data-style="garden-overalls"><path d="M-15-15Q-23-18-30-8L-26 3-17 4H17L26 3 30-8Q23-18 15-15Z" fill="#f3e4ba"/><path d="M-27-7l5 4m49-4-5 4" stroke="#d5c095" stroke-width="1.5"/><path d="M-13-16h6v14H7v-14h6l5 20 4 13 3 22Q15 43 5 39L0 20-5 39Q-15 43-25 39L-22 17-18 4Z" fill="#86aa9c" stroke="#6f8f83"/><path d="M-18 12Q-14 15-11 15M18 12Q14 15 11 15M-5 39v-8M5 39v-8" fill="none" stroke="#537f73" stroke-width="1.6"/><path d="M-25 34Q-14 37-6 34L-5 40Q-16 43-25 40ZM5 34Q14 37 25 34V40Q15 43 5 40Z" fill="#b6cbb4" stroke="#6f8f83" stroke-width="1.5"/><rect x="-10" y="0" width="20" height="13" rx="4" fill="#a5c2ad" stroke="#668679" stroke-width="1.6"/><path d="M0 9V3M0 6q-7-6-7-1 1 4 7 3m0-2q7-7 7-1-1 4-7 3" stroke="#f7e1a0" stroke-width="1.4" fill="none"/><circle cx="-9" cy="-6" r="2.5" fill="#e6c87d"/><circle cx="9" cy="-6" r="2.5" fill="#e6c87d"/><path d="M-20 18q4 3 7 0M20 18q-4 3-7 0" fill="none" stroke="#c9dbc0" stroke-width="1.5"/></g>';
    case 'butterfly-dress': return '<g data-style="butterfly"><path d="M-13-8Q-44-30-43-8Q-44 9-25 11L-13 5M13-8Q44-30 43-8Q44 9 25 11L13 5" fill="#c6b7da" stroke="#9c88b5"/><path d="M-33-10Q-27-14-18-6M33-10Q27-14 18-6M-33 2l11-2M33 2l-11-2" stroke="#ece0ee" fill="none" stroke-width="2"/><path d="M-13-14Q0-5 13-14L16 7Q30 13 35 31Q21 38 0 28Q-21 38-35 31Q-30 13-16 7Z" fill="#aa9bcf" stroke="#8b7da9"/><path d="M-16 9Q-24 17-30 29Q-14 31 0 21Q14 31 30 29Q24 17 16 9Z" fill="#d9c6e5" stroke="#a292bd" stroke-width="1.4"/><path d="M-12 8Q0 15 12 8L15 13Q0 20-15 13Z" fill="#f5d2ac" stroke="#bd9d91" stroke-width="1.5"/><path d="M-5 9Q-16-2-18 6Q-20 13-5 12Q0 16 5 12Q20 13 18 6Q16-2 5 9Z" fill="#f3d6a1" stroke="#bb9a77" stroke-width="1.5"/><circle cy="10" r="3" fill="#d49bab"/><g fill="#fff2d3" stroke="none"><circle cx="-23" cy="26" r="1.9"/><circle cx="23" cy="26" r="1.9"/><circle cy="24" r="1.7"/><circle cx="-27" cy="-7" r="2"/><circle cx="27" cy="-7" r="2"/></g></g>';
@@ -63,6 +65,7 @@ const princessWardrobe=(()=>{
   }
  }
  function shoeArt(id){
+  if(id==='sneaker')return '<g data-style="sneaker">'+avatarDesign.sneaker+'</g>';
   switch(id){
    case 'cream-shoes': return '<g data-style="boots" fill="#d5b78c"><path d="M-18 35h14l1 15q1 5-4 5H-26q-1-7 8-11ZM8 35h14l2 14q3 6-3 6H5q-4-3 3-13Z"/><path d="M-18 39H-4M8 39h14" stroke="#f9ebc7" stroke-width="4"/><path d="M-16 45l9 3m-9-3 9-3M9 45l9 3m-9-3 9-3" stroke="#a38568" stroke-width="1.4" fill="none"/></g>';
    case 'mint-shoes': return '<g data-style="ballet" fill="#547c9a"><path d="M-17 47q7-2 14 1v6q-9 3-22 0-2-5 8-7ZM8 48q7-3 14-1l3 7q-9 3-20 0-2-4 3-6Z"/><path d="M-16 38l11 9m-11 0 11-9M10 38l11 9m-11 0 11-9" stroke="#88afc7" stroke-width="2.5"/><path d="M-21 50l-4-3m4 3 4-3M19 50l-4-3m4 3 4-3" stroke="#e8d3a4" stroke-width="1.7"/></g>';
@@ -70,15 +73,15 @@ const princessWardrobe=(()=>{
   }
  }
  function layers(e=v.equipped){
-  const o=items[e.dress]||items.rose,shoe=items[e.shoes]||items['rose-shoes'],bob=e.hair==='bob-hair';
+  const o=items[e.dress]||items.rose,shoe=items[e.shoes]||items['rose-shoes'],bob=e.hair==='bob-hair',skin=avatarDesign.skin(e).color;
   return {
-   'hair-back':bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-27Q18-21 13-29H-13Q-31-21-33-30Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-8Q39 7 27 14Q15 13 13 5L-13 5Q-24 15-36 9Q-43 2-33-12Z" fill="'+hair+'"/>',
+   'hair-back':avatarDesign.back[e.hair]|| (bob?'<path d="M-28-34Q-41-57-26-75Q-12-88 6-81Q29-86 33-62L31-27Q18-21 13-29H-13Q-31-21-33-30Z" fill="'+hair+'"/>':'<path d="M-28-34Q-44-57-27-76Q-12-91 6-85Q28-88 33-62L34-8Q39 7 27 14Q15 13 13 5L-13 5Q-24 15-36 9Q-43 2-33-12Z" fill="'+hair+'"/>'),
    legs:'<g fill="'+skin+'"><path d="M-14 20l-2 27h12l5-26M5 21l5 26h12l-4-27"/></g>',
    shoes:shoeArt(e.shoes),
    arms:'<g fill="'+skin+'"><path d="M-17-10q-12 1-17 14l-6 10q-4 7 3 10 5 2 9-5l12-15M16-10q12-1 17 11l6 10q4 7-2 10-5 3-9-4L16 4"/></g>',
    outfit:dressArt(e.dress),
-   head:'<ellipse cy="-40" rx="28" ry="30" fill="'+skin+'"/><ellipse cx="-28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><ellipse cx="28" cy="-39" rx="5" ry="8" fill="'+skin+'"/><g class="cute-eye"><ellipse cx="-10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><ellipse cx="10" cy="-40" rx="4.1" ry="5.9" fill="#574b51" stroke="none"/><circle cx="-11.2" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/><circle cx="8.8" cy="-42" r="1.4" fill="#fffaf2" stroke="none"/></g><circle cx="-15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><circle cx="15" cy="-31" r="4.1" fill="#e99f99" stroke="none" opacity=".7"/><path d="M-5-29q5 6 10 0" fill="none" stroke="#a26766" stroke-width="2"/>',
-   'hair-front':bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>',
+   head:avatarDesign.face(e),
+   'hair-front':avatarDesign.front[e.hair]||(bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>'),
    accessory:e.headwear==='garden-hat'?'<g data-style="garden-hat"><path d="M-26-72Q-28-90-15-95Q0-101 15-95Q28-90 26-72Z" fill="#edce8d" stroke="#b49869"/><path d="M-24-79Q0-73 24-79L26-72Q0-66-26-72Z" fill="#88a88a" stroke="#78947a" stroke-width="1.5"/><path d="M-36-73Q-22-80 0-77Q22-80 36-73Q48-66 36-63Q0-54-36-63Q-48-66-36-73Z" fill="#f1da9d" stroke="#b49869"/><path d="M-32-66Q0-60 32-66M-16-92q16-5 31 0" fill="none" stroke="#c4a36e" stroke-width="1.4"/><g transform="translate(20 -73)" stroke="#b28d68" stroke-width="1" fill="#f9e0ab"><circle cy="-4" r="4"/><circle cx="4" r="4"/><circle cy="4" r="4"/><circle cx="-4" r="4"/><circle r="2.5" fill="#df9e82"/></g></g>':e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
@@ -86,11 +89,13 @@ const princessWardrobe=(()=>{
  function render(x,y,s=1,override=null){
   const e=override&&typeof override==='object'?override:v.equipped,l=layers(e);
   const body='<g '+gStyle+'>'+Object.entries(l).map(([name,part])=>'<g data-layer="'+name+'">'+part+'</g>').join('')+'</g>';
-  return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character princess" data-character="hero" role="button" tabindex="0" aria-label="小姑娘，点我说话"><ellipse class="ground-shadow" cy="56" rx="29" ry="7" fill="#435c55" opacity=".26"/><rect class="character-touch" x="-46" y="-98" width="92" height="157" fill="#fff" fill-opacity="0" rx="18"/><g class="character-body character-hero">'+body+'</g></g>'
+  return '<g transform="translate('+x+' '+y+') scale('+s+')" class="world-character princess" data-character="hero" role="button" tabindex="0" aria-label="'+(e.body==='boy'?'小伙伴':'小姑娘')+'，点我说话"><ellipse class="ground-shadow" cy="56" rx="29" ry="7" fill="#435c55" opacity=".26"/><rect class="character-touch" x="-46" y="-98" width="92" height="157" fill="#fff" fill-opacity="0" rx="18"/><g class="character-body character-hero">'+body+'</g></g>'
  }
  function thumbnail(id){
   const slot=items[id].slot,e={...v.equipped,[slot]:id},l=layers(e);let box='',body='';
-  if(slot==='dress'){box='-48 -30 96 80';body=l.outfit}
+  if(slot==='body'){return '<svg viewBox="-51 -107 102 173" aria-hidden="true">'+render(0,0,1,{...e,hair:id==='boy'?'crop':'long-hair',dress:id==='boy'?'trail-shirt':'rose',headwear:'none'})+'</svg>'}
+  if(['skin','face','eyes','mouth'].includes(slot)){box='-45 -95 90 85';body=l['hair-back']+l.head+l['hair-front']}
+  else if(slot==='dress'){box='-48 -30 96 80';body=l.outfit}
   else if(slot==='shoes'){box='-32 31 64 29';body=l.shoes}
   else if(slot==='hair'){box='-41 -91 82 81';body=l['hair-back']+l.head+l['hair-front']}
   else {box='-48 -105 96 86';body=l['hair-back']+l.head+l['hair-front']+l.accessory}
@@ -101,5 +106,6 @@ const princessWardrobe=(()=>{
   const preview=render(0,0,1).replace(/ role="button" tabindex="0" aria-label="[^"]+"/,'');
   return '<div class="wardrobe-panel"><div class="doll-preview"><svg viewBox="-50 -105 100 169" aria-hidden="true">'+preview+'</svg></div><div class="wardrobe-categories">'+slots.map(slot=>'<section class="wardrobe-category" aria-label="'+slot.label+'"><span class="category-label">'+slot.label+'</span><div class="wardrobe-items">'+slot.ids.map(id=>{const item=items[id],owned=v.unlocked.includes(id);return '<button type="button" class="wardrobe-choice" data-outfit="'+id+'" aria-label="'+item.name+(owned?'':id==='bow'?'，过桥后解锁':item.need?'，收集'+item.need+'种不同花卉后解锁':id==='flower-dress'||id==='flower-clip'?'，完成两种魔法花后解锁':'，庆典后解锁')+'" aria-pressed="'+(v.equipped[slot.id]===id)+'" '+(owned?'':'disabled')+'>'+thumbnail(id)+'<span>'+item.name+(owned?'':' 🔒')+'</span></button>'}).join('')+'</div></section>').join('')+'</div></div>'
  }
- return {get,reward,equip,render,wardrobeMarkup,thumbnail,outfits:items,items,slots,reset};
+ function debugUnlockAll(){if(typeof gameStore==='undefined'||!gameStore.sandbox)return false;v.unlocked=Object.keys(items);save();return true}
+ return {get,reward,equip,preset,render,wardrobeMarkup,thumbnail,outfits:items,items,slots,reset,debugUnlockAll};
 })();

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
-let store={};function load(){const ctx=vm.createContext({localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v}});for(const f of ['princess.js','characters.js','art.js','collection.js','exploration.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);return ctx}
+let store={};function load(){const ctx=vm.createContext({localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v}});for(const f of ['avatar.js','princess.js','characters.js','art.js','collection.js','exploration.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);return ctx}
 let c=load();const v=s=>JSON.parse(vm.runInContext('JSON.stringify('+s+')',c));const run=s=>vm.runInContext(s,c);
 const a=v("exploration.markup('bridge')"),b=v("exploration.markup('puzzle')");assert.match(a,/data-surprise="fish"/);assert.match(a,/data-surprise="hollow"/);assert.doesNotMatch(a,/data-surprise="chime"/);assert.match(b,/data-surprise="chime"/);assert.match(b,/data-surprise="songbird"/);assert.doesNotMatch(b,/data-surprise="fish"/);
 assert.equal(v("playCollection.discover('fish')"),true);assert.equal(v("playCollection.discover('fish')"),false);assert.doesNotMatch(v("exploration.markup('bridge')"),/data-surprise="fish"/);assert.match(v("playCollection.markup()"),/小金鱼，已发现/);

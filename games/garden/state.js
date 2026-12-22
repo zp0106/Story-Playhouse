@@ -2,8 +2,8 @@
 const gardenState=(()=>{
  const key='playhouse-garden-v100',empty=()=>({plots:[null,null,null],seeds:[],discovered:[],runHybrids:[],complete:false});
  let v=empty();const valid=id=>!!gardenCatalog.byId(id),unique=a=>Array.isArray(a)?[...new Set(a.filter(valid))]:[];
- try{const d=JSON.parse(localStorage.getItem(key)||'null');if(d){v.discovered=unique(d.discovered);v.seeds=unique(d.seeds).filter(id=>!gardenCatalog.base.includes(id));v.plots=[0,1,2].map(i=>{const p=d.plots?.[i];return p&&valid(p.id)&&Number.isInteger(p.stage)&&p.stage>=1&&p.stage<=5?{id:p.id,stage:p.stage}:null});v.runHybrids=unique(Array.isArray(d.runHybrids)?d.runHybrids:v.discovered).filter(id=>!gardenCatalog.base.includes(id));v.complete=v.runHybrids.length>=2||!!d.complete}}catch{}
- function save(){try{localStorage.setItem(key,JSON.stringify(v))}catch{}}
+ try{const d=JSON.parse((typeof gameStore!=='undefined'?gameStore:localStorage).getItem(key)||'null');if(d){v.discovered=unique(d.discovered);v.seeds=unique(d.seeds).filter(id=>!gardenCatalog.base.includes(id));v.plots=[0,1,2].map(i=>{const p=d.plots?.[i];return p&&valid(p.id)&&Number.isInteger(p.stage)&&p.stage>=1&&p.stage<=5?{id:p.id,stage:p.stage}:null});v.runHybrids=unique(Array.isArray(d.runHybrids)?d.runHybrids:v.discovered).filter(id=>!gardenCatalog.base.includes(id));v.complete=v.runHybrids.length>=2||!!d.complete}}catch{}
+ function save(){try{(typeof gameStore!=='undefined'?gameStore:localStorage).setItem(key,JSON.stringify(v))}catch{}}
  function get(){return {plots:v.plots.map(p=>p?{...p}:null),seeds:v.seeds.slice(),discovered:v.discovered.slice(),runHybrids:v.runHybrids.slice(),complete:v.complete}}
  const available=()=>[...gardenCatalog.base,...v.seeds];
  function plant(i,id){if(!Number.isInteger(i)||i<0||i>2||v.plots[i]||!available().includes(id))return false;v.plots[i]={id,stage:1};save();return true}
@@ -14,5 +14,7 @@ const gardenState=(()=>{
  function reset(all){const prior=v;v=empty();if(!all){v.discovered=prior.discovered.slice();v.seeds=prior.seeds.slice()}save();return get()}
  function hybridCount(){return v.runHybrids.length}
  function rewardIds(){return [...(v.complete?['garden']:[]),...[6,10,15,21].filter(n=>v.discovered.length>=n).map(n=>'garden-'+n)]}
- return {get,available,plant,care,careTool,breed,clear,reset,hybridCount,rewardIds};
+ function debugDiscover(count){if(typeof gameStore==='undefined'||!gameStore.sandbox)return false;v.discovered=gardenCatalog.all.slice(0,Math.max(0,Math.min(21,Math.floor(count)))).map(f=>f.id);v.seeds=v.discovered.filter(id=>!gardenCatalog.base.includes(id));v.runHybrids=v.seeds.slice();v.complete=v.runHybrids.length>=2;save();return true}
+ function debugDiscoverOne(id){if(typeof gameStore==='undefined'||!gameStore.sandbox||!valid(id))return false;if(!v.discovered.includes(id))v.discovered.push(id);if(!gardenCatalog.base.includes(id)){if(!v.seeds.includes(id))v.seeds.push(id);if(!v.runHybrids.includes(id))v.runHybrids.push(id);if(v.runHybrids.length>=2)v.complete=true}save();return true}
+ return {get,available,plant,care,careTool,breed,clear,reset,hybridCount,rewardIds,debugDiscover,debugDiscoverOne};
 })();

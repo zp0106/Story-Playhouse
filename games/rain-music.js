@@ -3,10 +3,10 @@
 const rainMusic=(()=>{
  const eighth=.287, timeToMidi=n=>440*2**((n-69)/12);
  const colors={glass:[[1,1,.30],[2,.2,.22],[3,.07,.09]],wood:[[.5,.8,.12],[1.5,.23,.055]],bell:[[1,.8,.39],[2.32,.32,.20],[4.1,.1,.075]],metal:[[.76,.6,.21],[1.95,.32,.13],[3.6,.22,.08]],cup:[[1,.76,.22],[2.75,.20,.13]],drum:[[.25,.8,.18],[.52,.30,.105]],chimes:[[2,.67,.41],[2.99,.22,.24]],block:[[1,.85,.19],[3.98,.19,.08]]};
- let current=null, seq=0, cachedRain=null;
+ let current=null, seq=0, cachedRain=null, volume=1;
  const kind=Object.fromEntries(rainScore.instruments.map(v=>[v.id,v.type]));
  function tone(run,event,when){
-  const {c,bus,sounds}=run;
+  const {c,instruments,sounds}=run;
   // Pitched phrases retain their tune even when led by a drum or metal basin.
   const isLead=event.role==='lead';
   const profile=kind[event.instrument];
@@ -24,7 +24,7 @@ const rainMusic=(()=>{
    volume.gain.exponentialRampToValueAtTime(peak,when+.018);
    if(duration>.16)volume.gain.exponentialRampToValueAtTime(Math.max(.00013,peak*(ratio===1?.42:.16)),when+duration*.66);
    volume.gain.exponentialRampToValueAtTime(.0001,when+duration);
-   osc.connect(volume);volume.connect(bus);
+   osc.connect(volume);volume.connect(instruments);
    sounds.add(osc);osc.onended=()=>{sounds.delete(osc);osc.disconnect();volume.disconnect()};
    osc.start(when);osc.stop(when+duration+.03);
   }
@@ -50,7 +50,9 @@ const rainMusic=(()=>{
  function play(c,getOrder,{once=false,seed=0,onStep=()=>{},onDone=()=>{}}={}){
   if(!c)return false;
   stop();const bus=c.createGain();bus.gain.value=.83;bus.connect(c.destination);
-  const a={c,bus,step:0,when:c.currentTime+.04,ui:new Set(),sounds:new Set(),rain:null,seq:++seq,pending:[]};
+  const instruments=c.createGain();instruments.gain.value=2.8*volume;
+  if(typeof c.createDynamicsCompressor==='function'){const limiter=c.createDynamicsCompressor();limiter.threshold.value=-11;limiter.knee.value=10;limiter.ratio.value=5;limiter.attack.value=.003;limiter.release.value=.18;instruments.connect(limiter);limiter.connect(bus)}else instruments.connect(bus);
+  const a={c,bus,instruments,step:0,when:c.currentTime+.04,ui:new Set(),sounds:new Set(),rain:null,seq:++seq,pending:[]};
   current=a;ambience(a);
   function later(fn,time){const id=setTimeout(()=>{a.ui.delete(id);if(current===a)fn()},Math.max(0,1000*(time-c.currentTime)));a.ui.add(id)}
   function pump(){
@@ -73,5 +75,7 @@ const rainMusic=(()=>{
   a.timer=setInterval(pump,25);pump();return true;
  }
  function cue(id){if(current)current.pending.push(id)}
- return {play,stop,running,cue};
+ function setVolume(v){volume=Math.max(0,Math.min(1,v));if(current)current.instruments.gain.setTargetAtTime(2.8*volume,current.c.currentTime,.045)}
+ return {play,stop,running,cue,setVolume};
 })();
+

@@ -3,11 +3,12 @@ const narrationGuide=(()=>{
  const lines={
   "home": "欢迎来到翻翻游乐房。小镇要开音乐会啦。点打开的书，开始听故事；点小车，直接搭桥；点音符，直接去玩乐队。",
   "intro": "溪水把桥冲走了。小兔在对岸等着呢，小车上还载着乐器。点小车图标，我们一起搭一座桥。",
-  "bridge": "先点最长的木板，再点小车试试。也可以点石头桥墩，再点左边、右边这两块短木板。别着急，小车会等你。",
+  "bridge": "先点那块大木板，再点小车试试。也可以点石头桥墩，再点左边、右边这两块短木板。别着急，小车会等你。",
   "arrival": "小车过桥啦！小狗搬来乐器，小猴举起指挥棒。点音符，去指挥乐队；想换一种桥，就点转圈的小箭头。",
   "band": "把乐器请上台，点过的先后顺序，就是演奏顺序。点木盒再点铃铛，木盒就先开口。想重摆，点转圈的箭头。点小旗子，把曲子带到庆典。",
   "bandDirect": "先点的乐器坐左边，后点的往右坐。你可以反过来点，听听它们怎么接话。点转圈的箭头清空；点小房子回到第一页。",
   "end": "桥还在，灯也亮了。点小喇叭，听你刚才组好的乐队。点转圈的小箭头，可以再摆一次。点小房子，就回到第一页。"
 };
- return {forPage(page,storyRoute){const k=page==='band'&&!storyRoute?'bandDirect':page;return {asset:'guide-'+k,text:lines[k]}}};
+ return {forPage(page,storyRoute){const k=page==='band'&&!storyRoute?'bandDirect':page;return {asset:'guide-'+k+(k==='bridge'?'-v023':''),text:lines[k]}}};
 })();
+

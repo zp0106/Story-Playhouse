@@ -79,3 +79,39 @@ html,body{min-height:0}body{height:var(--play-height,100dvh);min-height:0}
  header #crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 @media (orientation:landscape) and (max-height:238px){.view-band .band-palette .pictogram{min-height:43px}.view-band .band-palette .play-icon{height:39px}}
+
+
+/* V0.2.3: full scene on all displays; adult controls in one dialog. */
+.header-controls{display:flex;gap:8px;align-items:center;flex:none}
+#settings{font-size:1.5rem;line-height:1;width:46px;padding:3px;min-height:38px;border:1px solid var(--line);background:#fff7e7}
+#settingsDialog{width:min(92vw,500px);max-height:calc(var(--play-height,100dvh) - 16px);overflow:auto;border:1px solid #a48b74;border-radius:16px;background:var(--paper);color:var(--ink);padding:16px}
+#settingsDialog::backdrop{background:#263a3cc7}
+.settings-head,.setting-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.settings-head h2{margin:0;font-size:1.3rem}
+.setting-row{border-bottom:1px solid var(--line);padding:10px 0;font-size:.95rem}
+.setting-row span{flex:1}.setting-row input{width:38%;accent-color:#416b65}.setting-row output{width:3em;text-align:right;font-size:.85rem}
+#settingsDialog #install{margin-top:12px;width:100%}
+.art{background:linear-gradient(#a6abc7,#eec0ae 60%,#75988a 60%);grid-template-rows:minmax(0,1fr);align-content:stretch}
+.art>svg{width:100%;height:100%;min-width:0;min-height:0;display:block}
+.view-band .art{grid-template-rows:auto minmax(0,1fr)}
+.view-band #lineup{position:static;grid-row:1;align-self:start;width:100%;padding:4px;pointer-events:none}
+.view-band .art>svg{grid-row:2}
+@media (min-height:476px) and (min-width:800px){
+ body{background:var(--paper)}
+ #book{width:100%;height:var(--play-height,100dvh);border:0;border-radius:0;box-shadow:none;padding:clamp(10px,1.2vw,24px)}
+ .spread{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(12px,1.5vw,26px)}
+ .panel{justify-content:safe center;padding:clamp(8px,1.3vw,22px);gap:clamp(8px,1.8vh,18px)}
+ .panel h1{font-size:clamp(29px,3.3vw,62px)}
+ .panel .grid .pictogram{min-height:clamp(66px,10vh,110px)}
+ .panel .grid .play-icon{height:clamp(54px,8.5vh,90px);width:min(100%,140px)}
+ .panel .actions .pictogram{min-height:55px;flex:1}
+ .panel .actions .play-icon{height:45px;width:80px}
+}
+@media (max-height:475px){
+ #settings{font-size:1.35rem;min-height:33px;width:40px}
+ .header-controls{gap:4px}
+ .view-band #lineup{padding:2px}
+ .view-band .band-stage{padding:2px 4px}
+ #settingsDialog{padding:10px}
+ .setting-row{padding:4px 0}
+}

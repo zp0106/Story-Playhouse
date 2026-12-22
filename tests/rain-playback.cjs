@@ -1,16 +1,16 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const seen=[],callbacks=[],intervals=new Set();
+const gainNodes=[],seen=[],callbacks=[],intervals=new Set();
 const ctx=vm.createContext({setInterval(fn){intervals.add(fn);return fn},clearInterval(fn){intervals.delete(fn)},setTimeout(fn){callbacks.push(fn);return fn},clearTimeout(fn){const i=callbacks.indexOf(fn);if(i>=0)callbacks.splice(i,1)}});
 for(const file of ['games/rain-score.js','games/rain-music.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
 const node=()=>({connect(){},disconnect(){},start(){},stop(){}});
 const param=()=>({value:0,setValueAtTime(){},exponentialRampToValueAtTime(){},cancelScheduledValues(){},setTargetAtTime(){}});
-const c={state:'running',currentTime:0,sampleRate:8000,destination:{},createGain:()=>({...node(),gain:param()}),createBiquadFilter:()=>({...node(),frequency:param()}),createBuffer:()=>({getChannelData:()=>new Float32Array(16000)}),createBufferSource:node,createOscillator:()=>({...node(),frequency:{...param(),setValueAtTime(f,t){seen.push([f,t])}}})};
+const c={state:'running',currentTime:0,sampleRate:8000,destination:{},createGain:()=>{const g={...node(),gain:param()};g.gain.setTargetAtTime=v=>g.gain.value=v;gainNodes.push(g);return g},createBiquadFilter:()=>({...node(),frequency:param()}),createBuffer:()=>({getChannelData:()=>new Float32Array(16000)}),createBufferSource:node,createOscillator:()=>({...node(),frequency:{...param(),setValueAtTime(f,t){seen.push([f,t])}}})};
 let order=['wood','bell'], hits=[], done=false;
 Object.assign(ctx,{c,order:()=>order,step:(h)=>hits.push(...h),done:()=>{done=true}});
 const ev=s=>vm.runInContext(s,ctx);
 const flush=()=>{for(const f of callbacks.splice(0))f()};
 const advance=t=>{c.currentTime=t;for(const f of [...intervals])f();flush()};
-ev('rainMusic.play(c,order,{onStep:step})');flush();assert.equal(hits[0],'wood');
+ev('rainMusic.play(c,order,{onStep:step})');flush();assert.equal(hits[0],'wood');assert.equal(gainNodes[0].gain.value,.83);assert.equal(gainNodes[1].gain.value,2.8);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(.5)');assert.equal(gainNodes[1].gain.value,1.4);assert.equal(gainNodes[2].gain.value,.018);ev('rainMusic.setVolume(1)');
 advance(.287);hits=[];advance(.574);assert.deepEqual(hits,['wood']);
 const timer=[...intervals][0];
 order=['bell','wood','cup'];ev("rainMusic.cue('cup')");advance(.861);hits=[];advance(1.148);
@@ -21,3 +21,4 @@ c.currentTime=10;order=['bell','wood'];hits=[];ev('rainMusic.play(c,order,{once:
 for(let i=1;i<68;i++)advance(10+i*.287);
 assert.equal(done,true);assert.equal(intervals.size,0);assert(seen.length>12);
 console.log('PASS: audio scheduler uses the same clock, cues next beat, clears instruments and ends the celebration');
+

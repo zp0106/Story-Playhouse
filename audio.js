@@ -1,6 +1,6 @@
 'use strict';
 const audioEngine=(()=>{
- let bg,voice,muted=false,scene='home',enabled=false,speaking=false,retry=false,token=0,storedVoice='a';
+ let bg,voice,muted=false,scene='home',enabled=false,speaking=false,retry=false,token=0,storedVoice='a', musicVolume=1;
  let context,gain,loop,loading,webAudioFailed=false;
  const path=(asset)=>'media/'+asset+'.mp3';
  function setPlaybackSession(){
@@ -14,7 +14,7 @@ const audioEngine=(()=>{
   if(status&&!speaking)status.textContent='配乐未启动，可再点配乐按钮。';
  }
  function updateGain(){
-  if(gain&&context)gain.gain.setTargetAtTime(active()?1:0,context.currentTime,.035);
+  if(gain&&context)gain.gain.setTargetAtTime(active()?musicVolume:0,context.currentTime,.035);
  }
  function unlockMusic(){
   if(webAudioFailed)return;
@@ -38,7 +38,7 @@ const audioEngine=(()=>{
  }
  function ready(){
   if(typeof Audio==='undefined')return false;
-  if(!bg){bg=new Audio(path('bg'));bg.preload='auto';bg.loop=true;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
+  if(!bg){bg=new Audio(path('bg'));bg.preload='auto';bg.loop=true;bg.volume=musicVolume;voice=new Audio();voice.preload='none';bg.id='bg-player';voice.id='narrator-player';bg.hidden=voice.hidden=true;document.body.append(bg,voice)}
   setPlaybackSession();enabled=true;unlockMusic();return true
  }
  function background(view){
@@ -48,6 +48,7 @@ const audioEngine=(()=>{
   if(!enabled||!bg.paused)return;
   const attempt=bg.play();attempt?.then(()=>{retry=false},playFailure)
  }
+ function setVolume(v){musicVolume=Math.max(0,Math.min(1,v));if(bg)bg.volume=musicVolume;updateGain()}
  function setMusic(on){muted=!on;retry=false;background(scene)}
  function needsRetry(){return retry}
  function stopSpeech(){
@@ -78,5 +79,6 @@ const audioEngine=(()=>{
   return true;
  }
  function musicContext(){ready();return context||null}
- return {musicContext,ready,background,setMusic,needsRetry,speak,stopSpeech,voiceChoice,changeVoice,setPlaybackSession};
+ return {musicContext,ready,background,setMusic,setVolume,needsRetry,speak,stopSpeech,voiceChoice,changeVoice,setPlaybackSession};
 })();
+

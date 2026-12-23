@@ -6,6 +6,14 @@ const mechanismPhysics=(()=>{
  const fixed=[{id:'start-ramp',kind:'ramp',x:100,y:97,a:14},{id:'end-ramp',kind:'ramp',x:455,y:220,a:14},{id:'goal-ledge',kind:'bumper',x:575,y:294,a:0}];
  const goal={x:580,y:259,w:38,h:47};
  const solution=()=>[{id:'p1',kind:'ramp',x:278,y:158,a:14}];
+ // Five reproducible starting ideas, not a whitelist: goal is always the real sensor.
+ const designs=()=>[
+ {id:'ramp',label:'斜坡滑行',parts:solution()},
+ {id:'spring',label:'弹簧跳跃',parts:[{id:'p1',kind:'spring',x:250,y:125,a:0}]},
+ {id:'bumper',label:'双挡板接力',parts:[{id:'p1',kind:'bumper',x:215,y:125,a:15},{id:'p2',kind:'bumper',x:300,y:150,a:15}]},
+ {id:'combo',label:'弹簧和挡板',parts:[{id:'p1',kind:'spring',x:210,y:115,a:0},{id:'p2',kind:'bumper',x:290,y:120,a:15}]},
+ {id:'angled',label:'斜向弹簧',parts:[{id:'p1',kind:'spring',x:195,y:110,a:30}]}
+ ];
  const normalize=p=>({...p,x:Math.max(15,Math.min(W-15,p.x)),y:Math.max(15,Math.min(H-15,p.y)),a:Number.isFinite(p.a)?p.a:0});
  function create(parts,onEvent=()=>{},free=false){
   const {Engine,Bodies,Body,Composite,Events}=Matter, engine=Engine.create({enableSleeping:false,positionIterations:8,velocityIterations:8});engine.gravity.y=1;
@@ -23,7 +31,7 @@ const mechanismPhysics=(()=>{
    const a=pair.bodyA,b=pair.bodyB;if(a!==ball&&b!==ball){if(objs.get(a.label)?.part.kind==='domino'||objs.get(b.label)?.part.kind==='domino')onEvent('domino');continue;}
    const other=a===ball?b:a,p=objs.get(other.label)?.part;
    if(other===g){if(!won){won=true;onEvent('goal')}continue}
-   if(!p)continue;if(p.kind==='spring'){Body.setVelocity(ball,{x:Math.max(2.1,ball.velocity.x),y:-9});onEvent('spring')}
+   if(!p)continue;if(p.kind==='spring'){const angle=other.angle,forward=Math.max(2.1,ball.velocity.x);Body.setVelocity(ball,{x:forward*Math.cos(angle)+9*Math.sin(angle),y:forward*Math.sin(angle)-9*Math.cos(angle)});onEvent('spring')}
    else if(p.kind==='bell'){if(!hit.has(p.id)){hit.add(p.id);onEvent('bell',p.id)}}
    else onEvent(p.kind);
   }});
@@ -32,5 +40,5 @@ const mechanismPhysics=(()=>{
   return {step,snapshot};
  }
  function simulate(parts){const s=create(parts);let f;for(let i=0;i<600;i++){f=s.step();if(f.won||f.done)break}return f}
- return {W,H,kinds,fixed,goal,solution,normalize,create,simulate};
+ return {W,H,kinds,fixed,goal,solution,designs,normalize,create,simulate};
 })();

@@ -473,3 +473,17 @@ html.legacy-modal-active #book{pointer-events:none}
 .friend-specialty{display:block;font-size:.74rem;line-height:1.15;color:#526c59;overflow-wrap:anywhere}
 .mechanism-award{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:4px;background:#f2dfb4;border-radius:9px}.mechanism-award svg{height:46px;width:46px;flex:none}.mechanism-award span{font-size:.8rem;line-height:1.1;font-weight:700}.mechanism-award button{font-size:.8rem;min-height:36px}
 @media(orientation:landscape) and (max-height:475px){.view-mechanism .spread{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.mechanism-award svg{width:31px;height:31px}.mechanism-award button{min-height:28px;padding:2px;font-size:.7rem}.mechanism-award span{font-size:.66rem}}
+
+/* V1.3 bridge: five accessible tools stay in one compact row on phones. */
+.view-bridge .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.view-bridge .bridge-sling{transform-origin:350px 296px}
+.view-bridge:has(.bridge-sling) .car-action.roll .vehicle-suspension{animation:van-bounce .52s ease-in-out infinite}
+@media (orientation:landscape) and (max-height:475px){.view-bridge .grid .play-icon{width:min(100%,70px)}}
+
+.garden-together{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;min-height:38px;background:#d9e6bd;color:#405d48;border:1px solid #8ca277;font-weight:700}
+.garden-together svg{width:30px;height:29px}
+.garden-together:disabled{opacity:.45;cursor:default}
+
+.mechanism-mode{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#mechHint{font-size:.75rem;padding:3px 5px;min-height:27px}
+#mechanism-board:focus-visible{stroke:#508477;stroke-width:3;stroke-dasharray:8 6}

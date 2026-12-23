@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const css=fs.readFileSync('style.css','utf8'),source=fs.readFileSync('index.source.html','utf8');
 assert.match(css,/dialog:not\(\[open\]\)\s*\{\s*display:\s*none\s*!important/,'unsupported native dialog must never be shown on boot');
-assert.match(source,/<script src="dialog-compat\.js\?v=120"><\/script>[\s\S]*<script src="app\.js\?v=120"/,'compat must be initialized ahead of application events');
+assert.match(source,/<script src="dialog-compat\.js\?v=130"><\/script>[\s\S]*<script src="app\.js\?v=130"/,'compat must be initialized ahead of application events');
 function element(){
  const attrs=new Map(),events={};
  return {attrs,events,children:[],classList:{add(){},remove(){},toggle(){}},setAttribute(k,v){attrs.set(k,String(v))},getAttribute(k){return attrs.has(k)?attrs.get(k):null},hasAttribute(k){return attrs.has(k)},removeAttribute(k){attrs.delete(k)},addEventListener(k,f){events[k]=f},dispatchEvent(){},focus(){this.focused=true},querySelectorAll(){return this.children},contains(node){return node===this||this.children.includes(node)}};

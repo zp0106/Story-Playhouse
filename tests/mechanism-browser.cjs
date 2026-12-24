@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 for(const [width,height] of [[1440,850],[844,390],[667,260]]){
  const p=await browser.newPage({viewport:{width,height},isMobile:width<900,hasTouch:width<900}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.addInitScript(()=>{if(!localStorage.getItem('playhouse-progress-v040')){localStorage.setItem('playhouse-progress-v040',JSON.stringify({stage:'garden',bridge:1,matches:{rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'}}));localStorage.setItem('playhouse-garden-v100',JSON.stringify({complete:true,runHybrids:['mix-daisy-tulip','mix-daisy-blue'],discovered:['daisy','tulip','blue','mix-daisy-tulip','mix-daisy-blue']}));}});
- await p.goto(process.env.TEST_URL||'http://127.0.0.1:8329');assert.equal(await p.locator('#version').innerText(),'V1.4.0');
+ await p.goto(process.env.TEST_URL||'http://127.0.0.1:8329');assert.equal(await p.locator('#version').innerText(),'V1.4.1');
  await p.locator('[data-world-action="begin"] > rect').click({force:true});assert.match(await p.locator('#title').innerText(),/一起造机关/);
  const at=async(x,y)=>p.evaluate(([x,y])=>{const m=document.querySelector('#mechanism-board').getScreenCTM();return [m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]},[x,y]);
  const touch=async(x,y)=>{const a=await at(x,y);if(width<900)await p.touchscreen.tap(...a);else await p.mouse.click(...a)};

@@ -213,9 +213,9 @@ function gmTestMarkup(){
 }
 function gmTestAction(b){
  const test=typeof gameStore!=='undefined'&&gameStore.sandbox;
- if(b.id==='gmOpenSandbox'){window.location.href='?v=140&gmtest=1';return}
+ if(b.id==='gmOpenSandbox'){window.location.href='?v=141&gmtest=1';return}
  if(!test)return;const [action,arg]=String(b.dataset.gmAction||'').split(':');unlock();
- if(action==='exit'){window.location.href='?v=140';return}
+ if(action==='exit'){window.location.href='?v=141';return}
  if(action==='jump'){closeGM();$('settingsDialog').close();if(arg==='bridge')bridgeGame.reset();if(arg==='dressing'){dressingReturn={place:'home',route:false};go('dressing',false)}else if(arg==='mechanism-free'){go('mechanism',false)}else{go(arg,true)}return}
  if(action==='bridge'){$('gmTestResult').textContent='搭桥规则实测：'+(bridgeGame.crossing(Number(arg))?'可通关':'不能通关')+'。';return}
  if(action==='music'){rainMusic.stop();if(arg==='stop'){$('gmTestResult').textContent='已停止试听。';return}stopVoice();const order=rainScore.clean(arg.split(','));gmMusicActive=rainMusic.play(audioEngine.musicContext(),()=>order,{once:true,seed:0,onDone:()=>{gmMusicActive=false;audioEngine.background(place)}});$('gmTestResult').textContent='试听：'+order.length+' 个声部。';return}
@@ -235,6 +235,6 @@ function gmTestAction(b){
  if(action==='reset'){storyProgress.reset();gardenState.reset(true);princessWardrobe.reset();playCollection.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;closeGM();$('settingsDialog').close();go('home',true)}
  applySettings();exploration.updateBadge();if($('gmTestResult'))$('gmTestResult').textContent='测试档：服饰 '+princessWardrobe.get().unlocked.length+' 项，花卉 '+gardenState.get().discovered.length+'/21，隐藏 '+playCollection.discoveries().length+'/'+Object.keys(exploration.entries).length+'。';
 }
-if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=140');document.body.classList.add('is-gm-sandbox')}
+if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=141');document.body.classList.add('is-gm-sandbox')}
 
 syncGardenRewards();fit();exploration.updateBadge();go('home');

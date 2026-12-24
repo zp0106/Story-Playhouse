@@ -7,7 +7,7 @@
 - [立项及验收](docs/PROJECT.md)
 - [原创美术概念图](assets/屋顶上的小兔.svg)
 
-正式试玩仅使用原有 GitHub Pages 地址：https://zp0106.github.io/Story-Playhouse/ 。本仓库的 main 分支作为发布来源，线上版本以网页显示为准。
+正式试玩仅使用原有 GitHub Pages 地址：https://zp0106.github.io/Story-Playhouse/ 。本仓库的 main 分支维护源码，gh-pages 分支作为实际发布来源，线上版本以网页显示为准。
 
 ## 清楚分工
 - `book/chapter-one.js`：章节对白、插图引用、流程入口。

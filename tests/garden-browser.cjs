@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  for(const [w,h] of [[1440,850],[844,390],[667,260]]){
   const p=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900});const errors=[];p.on('pageerror',error=>errors.push(error.message));
   await p.addInitScript(()=>{if(!localStorage.getItem('playhouse-progress-v040'))localStorage.setItem('playhouse-progress-v040',JSON.stringify({stage:'end',bridge:1,matches:{rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'}}))});
-  await p.goto(process.env.TEST_URL||'http://127.0.0.1:8319');assert.equal(await p.locator('#version').innerText(),'V1.4.1');await p.locator('[data-world-action="begin"] > rect').click({force:true});
+  await p.goto(process.env.TEST_URL||'http://127.0.0.1:8319');assert.equal(await p.locator('#version').innerText(),'V1.4.2');await p.locator('[data-world-action="begin"] > rect').click({force:true});
   assert.match(await p.locator('#title').innerText(),/一起种魔法花/);
   const plot=i=>p.locator('[data-world-action="gardenPlot'+i+'"] > rect').click({force:true});
   const tool=id=>p.locator('[data-garden-tool="'+id+'"]').click();

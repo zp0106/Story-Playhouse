@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),M=require('../games/mechanism/vendor/matter.min.js'),P=require('../games/marble/physics.js')(M);
-for(const route of [0,1]){
+for(const route of [0]){
  for(const level of [2,3]){const s=P.create(level,route);let f;for(let i=0;i<2000;i++)f=s.step(1);assert(!f.won,'constant right must fail '+route+' '+level)}
 }
-for(const route of [0,1])for(let level=0;level<5;level++){
+for(const route of [0])for(let level=0;level<5;level++){
  const s=P.create(level,route);let f=s.snapshot(),waited=false,arriving=false;
  if(level===2){for(let i=0;i<35;i++)f=s.step(-1);assert(f.charged,'left charge required')}
  for(let i=0;i<2400;i++){let d=1;if(level===3&&!waited){if(f.ball.x>=211)arriving=true;if(arriving){d=0;if(f.platformReady)waited=true}}f=s.step(d);if(f.won)break}

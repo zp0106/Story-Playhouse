@@ -1,6 +1,6 @@
 'use strict';
 // Safari before 15.4 has no native dialog API. Keep the native path on new browsers.
-// This adapter supplies only the methods used by our five existing dialogs.
+// This adapter supplies only the methods used by our existing dialogs.
 function installLegacyDialogs(doc){
  const dialogs=Array.from(doc.querySelectorAll('dialog'));
  if(!dialogs.length||dialogs.every(d=>typeof d.showModal==='function'&&typeof d.close==='function'))return false;

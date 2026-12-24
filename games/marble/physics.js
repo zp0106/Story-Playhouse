@@ -7,6 +7,18 @@
   if(!Number.isFinite(gamma))return null;const g=Math.sin(gamma*r)*(Number.isFinite(beta)?Math.cos(beta*r):1)*(a===180?-1:1);return Math.asin(Math.max(-1,Math.min(1,g)))/r
  }
  const names=['坡道','跷跷板','弹射踏板','移动平台','摆动挡杆'], mountainNames=['山腰刹车','飞跃山谷','山间升降梯','回声洞寻宝','山顶停车'], namesFor=r=>r?mountainNames:names,W=760,H=400;
+ function goalSurface(parts,x=695){
+  const floors=parts.filter(p=>p.id==='floor'&&Math.abs(Math.cos(p.a))>.1&&Math.abs(x-p.x)<=p.w*Math.abs(Math.cos(p.a))/2);
+  if(!floors.length)return null;
+  return Math.min(...floors.map(p=>p.y+Math.tan(p.a)*(x-p.x)-p.h/2/Math.cos(p.a)));
+ }
+ function freeChallenge(random=Math.random,previous=[]){
+  const deck=[];for(let route=0;route<2;route++)for(let level=0;level<5;level++)deck.push({route,level});
+  for(let i=deck.length-1;i>0;i--){const j=Math.min(i,Math.max(0,Math.floor(random()*(i+1))));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  const picked=deck.slice(0,5);if(picked.every(x=>x.route===picked[0].route))picked[4]=deck.find(x=>x.route!==picked[0].route);
+  if(picked.every((x,i)=>x.route===previous[i]?.route&&x.level===previous[i]?.level))picked.push(picked.shift());
+  return picked;
+ }
  function create(level,route=0){
   const {Engine,Bodies,Body,Composite,Events}=M;const engine=Engine.create({enableSleeping:false});engine.gravity.y=.95;
   const world=engine.world,parts=[],hits=new Set();let frame=0,won=false,stars=0,ride=false,used=false,charged=false,waitFrames=0,dockRequested=false,platformReady=false,failures=0,brakeDone=false,liftDone=false,keyFound=false,keyReturned=false,stopFrames=0,star={x:route?560:620,y:180,got:false};
@@ -65,5 +77,5 @@
   }
   return {step,snapshot,reset}
  }
- return {create,names,namesFor,screenTilt};
+ return {create,names,namesFor,screenTilt,goalSurface,freeChallenge};
 });

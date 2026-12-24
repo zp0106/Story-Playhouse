@@ -6,6 +6,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.locator('[data-character="dog"] .character-touch').click({force:true});await p.locator('[data-match="bottle"]').click();await p.locator('#confirmMatch').click();
  await p.waitForFunction(()=>document.querySelector('#stage').className==='view-garden',{},{timeout:4000});
  assert.equal(await p.evaluate(()=>storyProgress.get().stage),'garden');assert.ok(await p.evaluate(()=>princessWardrobe.get().unlocked.includes('mint')));
- await p.locator('#settings').click();await p.locator('#freeMusic').click();assert.match(await p.locator('#title').innerText(),/你来指挥/);
+ await p.locator('#openLevelMap').click();await p.locator('#freeMusic').click();assert.match(await p.locator('#title').innerText(),/你来指挥/);
  assert.equal(await p.evaluate(()=>storyProgress.get().stage),'garden');await p.close();console.log('PASS real final match automatically opens third level and free music stays separate',width,height)
 }}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

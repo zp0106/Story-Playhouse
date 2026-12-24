@@ -51,10 +51,11 @@ function finishPuzzle(){
  rainBand.select(order,0);playAfterNarration=true;
  go('end',false);
 }
-function go(to,route=storyRoute){
+function go(to,route=storyRoute,marbleFree=false){
  if(!chapterOne.pages[to]&&to!=='garden'&&to!=='dressing'&&to!=='mechanism'&&to!=='marble')return;
+ if(to==='marble'&&marbleFree&&storyProgress.get().stage!=='marbleComplete')return;
  if(to==='marble'&&!['chapterComplete','marbleComplete'].includes(storyProgress.get().stage)&&!(typeof gameStore!=='undefined'&&gameStore.sandbox))return;
- if($('collectionDialog').open)$('collectionDialog').close();
+ if($('collectionDialog').open)$('collectionDialog').close();if($('levelMapDialog').open)$('levelMapDialog').close();
  clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();gardenGame.leave();dressingHouse.leave();mechanismGame.leave();if(typeof marbleGame!=='undefined')marbleGame.leave();stopVoice();
  place=to;storyRoute=route;audioEngine.background(to);lastInteraction=Date.now();idleStep=0;
  if(to==='puzzle'||to==='band'||to==='end')for(const k of ['rabbit','tiger','monkey','dog'])playCollection.meet(k);
@@ -72,7 +73,7 @@ function go(to,route=storyRoute){
  stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+((to==='end'||to==='garden')&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
  if(to==='dressing')dressingHouse.mount({art:$('art'),panel:$('dressingPanel'),feedback:fx});
  if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards,complete:finishGarden});
- if(to==='marble')marbleGame.mount({art:$('art'),panel:$('marblePanel'),feedback:fx,speak:(cue,kind)=>say(cue,null,kind),complete:finishMarble,wardrobe:()=>{dressingReturn={place:'marble',route:storyRoute};go('dressing',storyRoute)}});
+ if(to==='marble')marbleGame.mount({art:$('art'),panel:$('marblePanel'),free:marbleFree,freeMode:()=>go('marble',false,true),feedback:fx,speak:(cue,kind)=>say(cue,null,kind),complete:finishMarble,wardrobe:()=>{dressingReturn={place:'marble',route:storyRoute};go('dressing',storyRoute)}});
  if(to==='mechanism')mechanismGame.mount({art:$('art'),panel:$('mechanismPanel'),free:!route||['chapterComplete','marbleComplete'].includes(storyProgress.get().stage),won:['chapterComplete','marbleComplete'].includes(storyProgress.get().stage),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,complete:finishMechanism,freeMode:()=>go('mechanism',false)});
  if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
@@ -121,6 +122,7 @@ function handleAction(b){
  lastInteraction=Date.now();
  unlock();
  if(b.id==='openCollection'){$('collectionBody').innerHTML=playCollection.markup();$('collectionDialog').showModal?.();return}
+ if(b.id==='openLevelMap'){const p=storyProgress.get();$('levelMapCards').innerHTML=levelMap.markup(p.stage,gardenState.get().complete);$('levelMapDialog').showModal?.();return}
  if(b.id==='settings'){applySettings();$('settingsDialog').showModal?.();return}
  if(b.dataset.character){characterSpeech(b.dataset.character);return}
  if(b.id==='wardrobe'){showWardrobe();return}
@@ -148,9 +150,9 @@ function handleAction(b){
 }
 $('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data-world-action],[data-character],[data-surprise]');if(!el)return;if(el.dataset?.surprise){lastInteraction=Date.now();unlock();const discovery=el.dataset.surprise;if(exploration.activate(el))fx('discover-'+discovery);return}if(el.dataset?.worldAction)handleAction({id:el.dataset.worldAction,dataset:el.dataset,setAttribute:(...args)=>el.setAttribute(...args)});else handleAction(el)});
 $('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character],[data-surprise]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('restartDialog').open&&!$('collectionDialog').open&&!$('gmDialog').open&&place!=='home'){e.preventDefault();if(place==='dressing')leaveDressing();else go('home',true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('restartDialog').open&&!$('collectionDialog').open&&!$('levelMapDialog').open&&!$('gmDialog').open&&place!=='home'){e.preventDefault();if(place==='dressing')leaveDressing();else go('home',true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
-function applySettings(){const ms=storyProgress.get().stage,ready=['mechanism','chapterComplete','marbleComplete'].includes(ms)||gardenState.get().complete;for(const id of ['replayMechanism','freeMechanism'])if($(id))$(id).disabled=!ready;if($('replayMarble'))$('replayMarble').disabled=!['chapterComplete','marbleComplete'].includes(ms);const gardenButton=$('replayGarden');if(gardenButton)gardenButton.disabled=!['end','garden','mechanism','chapterComplete','marbleComplete'].includes(storyProgress.get().stage);const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
+function applySettings(){const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='gmUnlock'){if(gameGM.tap()){openGM()}return}
@@ -159,22 +161,28 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
  if(b.id==='narrator'){stopVoice();audioEngine.changeVoice();applySettings();return}
- if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'||b.id==='replayMechanism'||b.id==='freeMechanism'||b.id==='replayMarble'){
-  $('settingsDialog').close();unlock();
-  if(b.id==='resumeMain'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true)}
-  else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
-  else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
-  else if(b.id==='replayGarden'){if(['end','garden','mechanism','chapterComplete','marbleComplete'].includes(storyProgress.get().stage))go('garden',!gardenState.get().complete)}
-  else if(b.id==='replayMarble'){if(!b.disabled)go('marble',true)}
-  else if(b.id==='replayMechanism'||b.id==='freeMechanism'){if(!b.disabled)go('mechanism',b.id==='replayMechanism'&&!['chapterComplete','marbleComplete'].includes(storyProgress.get().stage))}
-  else{rainBand.select([],0);go('band',false)}
+});
+$('levelMapDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.id==='levelMapClose'){$('levelMapDialog').close();return}
+ const ms=storyProgress.get().stage,garden=gardenState.get().complete;if(b.disabled||!levelMap.available(b.id,ms,garden))return;
+ $('levelMapDialog').close();unlock();rewardFresh=false;
+ switch(b.id){
+ case 'resumeMain':{const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true);break}
+ case 'replayBridge':bridgeGame.reset();travel=0;go('bridge',levelMap.current(ms,garden)===0);break;
+ case 'replayPuzzle':go('puzzle',levelMap.current(ms,garden)===1);break;
+ case 'replayGarden':go('garden',!garden);break;
+ case 'replayMechanism':go('mechanism',!['chapterComplete','marbleComplete'].includes(ms));break;
+ case 'freeMechanism':go('mechanism',false);break;
+ case 'replayMarble':go('marble',true);break;
+ case 'freeMarble':go('marble',false,true);break;
+ case 'freeMusic':rainBand.select([],0);go('band',false);break;
  }
 });
 $('restartDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='restartCancel'){$('restartDialog').close();return}if(b.id==='restartConfirm'){$('restartDialog').close();$('settingsDialog').close();storyProgress.reset();gardenState.reset(restartMode==='all');if(restartMode==='all'){princessWardrobe.reset();playCollection.reset();exploration.updateBadge();try{(typeof gameStore!=='undefined'?gameStore:localStorage).removeItem('playhouse-ch1')}catch{};}bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;rewardFresh=false;playAfterNarration=false;applySettings();unlock();go('intro',true)}});
 $('settingsDialog').addEventListener('input',ev=>{if(ev.target.id==='bgVolume')playSettings.patch({bg:Number(ev.target.value)});else if(ev.target.id==='bandVolume')playSettings.patch({band:Number(ev.target.value)});else return;applySettings()});
 $('collectionDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.id==='collectionClose'){stopVoice();$('collectionDialog').close();return}if(b.dataset.friend&&!b.disabled){unlock();if(b.dataset.friend==='pig'){say(gardenGame.cue('你好呀！我是爱种花的小猪。'));return}say({asset:'character-friend-'+b.dataset.friend+'-v070',text:worldActors.names[b.dataset.friend]+'，你好呀！',fixed:true})}});
 const checkIdle=()=>{
- if(!audioStarted||document.hidden||canOrient.matches||narrating||activeCharacter||$('settingsDialog').open||$('collectionDialog').open||$('restartDialog').open||$('installDialog').open||$('gmDialog').open||Date.now()-lastInteraction<20000||idleStep>=2)return;
+ if(!audioStarted||document.hidden||canOrient.matches||narrating||activeCharacter||$('settingsDialog').open||$('collectionDialog').open||$('levelMapDialog').open||$('restartDialog').open||$('installDialog').open||$('gmDialog').open||Date.now()-lastInteraction<20000||idleStep>=2)return;
  if(place==='bridge'&&bridgeGame.busy?.()||place==='puzzle'&&musicPuzzle.chosen().length===4)return;
  let h=idleHints.next(place,idleStep);if(!h)return;
  if(place==='bridge'&&bridgeGame.isReady?.())h=idleHints.next(place,1);
@@ -213,9 +221,9 @@ function gmTestMarkup(){
 }
 function gmTestAction(b){
  const test=typeof gameStore!=='undefined'&&gameStore.sandbox;
- if(b.id==='gmOpenSandbox'){window.location.href='?v=142&gmtest=1';return}
+ if(b.id==='gmOpenSandbox'){window.location.href='?v=143&gmtest=1';return}
  if(!test)return;const [action,arg]=String(b.dataset.gmAction||'').split(':');unlock();
- if(action==='exit'){window.location.href='?v=142';return}
+ if(action==='exit'){window.location.href='?v=143';return}
  if(action==='jump'){closeGM();$('settingsDialog').close();if(arg==='bridge')bridgeGame.reset();if(arg==='dressing'){dressingReturn={place:'home',route:false};go('dressing',false)}else if(arg==='mechanism-free'){go('mechanism',false)}else{go(arg,true)}return}
  if(action==='bridge'){$('gmTestResult').textContent='搭桥规则实测：'+(bridgeGame.crossing(Number(arg))?'可通关':'不能通关')+'。';return}
  if(action==='music'){rainMusic.stop();if(arg==='stop'){$('gmTestResult').textContent='已停止试听。';return}stopVoice();const order=rainScore.clean(arg.split(','));gmMusicActive=rainMusic.play(audioEngine.musicContext(),()=>order,{once:true,seed:0,onDone:()=>{gmMusicActive=false;audioEngine.background(place)}});$('gmTestResult').textContent='试听：'+order.length+' 个声部。';return}
@@ -235,6 +243,6 @@ function gmTestAction(b){
  if(action==='reset'){storyProgress.reset();gardenState.reset(true);princessWardrobe.reset();playCollection.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;closeGM();$('settingsDialog').close();go('home',true)}
  applySettings();exploration.updateBadge();if($('gmTestResult'))$('gmTestResult').textContent='测试档：服饰 '+princessWardrobe.get().unlocked.length+' 项，花卉 '+gardenState.get().discovered.length+'/21，隐藏 '+playCollection.discoveries().length+'/'+Object.keys(exploration.entries).length+'。';
 }
-if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=142');document.body.classList.add('is-gm-sandbox')}
+if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=143');document.body.classList.add('is-gm-sandbox')}
 
 syncGardenRewards();fit();exploration.updateBadge();go('home');

@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  for(const [w,h] of [[1440,850],[844,390],[667,260]]){
   const p=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900});const errors=[];p.on('pageerror',error=>errors.push(error.message));
   await p.addInitScript(()=>{if(!localStorage.getItem('playhouse-progress-v040'))localStorage.setItem('playhouse-progress-v040',JSON.stringify({stage:'end',bridge:1,matches:{rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'}}))});
-  await p.goto(process.env.TEST_URL||'http://127.0.0.1:8319');assert.equal(await p.locator('#version').innerText(),'V1.4.2');await p.locator('[data-world-action="begin"] > rect').click({force:true});
+  await p.goto(process.env.TEST_URL||'http://127.0.0.1:8319');assert.equal(await p.locator('#version').innerText(),'V1.4.3');await p.locator('[data-world-action="begin"] > rect').click({force:true});
   assert.match(await p.locator('#title').innerText(),/一起种魔法花/);
   const plot=i=>p.locator('[data-world-action="gardenPlot'+i+'"] > rect').click({force:true});
   const tool=id=>p.locator('[data-garden-tool="'+id+'"]').click();
@@ -22,7 +22,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await p.locator('[data-gm-stage="5"]').click();await p.locator('[data-gm-module="1"]').click();await p.locator('[data-gm-slot="dress"]').selectOption('flower-queen');await p.locator('[data-gm-slot="headwear"]').selectOption('garden-hat');await p.locator('[data-gm-slot="shoes"]').selectOption('mint-shoes');assert.equal(await p.locator('.gm-mix-doll [data-style="flower-queen"]').count(),1);assert.equal(await p.locator('.gm-mix-doll [data-style="garden-hat"]').count(),1);if(w===1440)await p.screenshot({path:'/tmp/garden101-real-gm.png'});
   await p.locator('#gmClose').click();await p.locator('#settingsClose').click();
   assert.deepEqual(await p.evaluate(()=>Object.fromEntries(Object.entries(localStorage))),before);
-  await p.reload();await p.locator('[data-world-action="begin"] > rect').click({force:true});assert.match(await p.locator('#title').innerText(),/一起造机关/);await p.locator('#settings').click();await p.locator('#replayGarden').click();assert.match(await p.locator('#title').innerText(),/一起种魔法花/);assert.equal(await p.locator('#art .garden-plant[data-stage="5"]').count(),3);
+  await p.reload();await p.locator('[data-world-action="begin"] > rect').click({force:true});assert.match(await p.locator('#title').innerText(),/一起造机关/);await p.locator('#openLevelMap').click();await p.locator('#replayGarden').click();assert.match(await p.locator('#title').innerText(),/一起种魔法花/);assert.equal(await p.locator('#art .garden-plant[data-stage="5"]').count(),3);
   assert.deepEqual(errors,[]);await p.close();console.log('PASS',w,h,'actual garden, hybrid, wardrobe, GM, reload and horizontal layout');
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

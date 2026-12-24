@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});try{
 for(const [w,h] of [[1440,850],[844,390],[667,260]]){
  const p=await browser.newPage({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900});const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(process.env.TEST_URL);assert.equal(await p.locator('#version').innerText(),'V1.4.3');await p.evaluate(()=>go('bridge',true));
+ await p.goto(process.env.TEST_URL);assert.equal(await p.locator('#version').innerText(),'V1.5.0');await p.evaluate(()=>go('bridge',true));
  const board=k=>p.locator('[data-board="'+k+'"]').click();
  await board(4);await board(8);await p.locator('#world-test').click({force:true});assert.match(await p.locator('#notice').innerText(),/先停/);await board(16);
  assert.equal(await p.locator('.bridge-sling').count(),1);assert.equal(await p.locator('.bridge-gap').count(),0);

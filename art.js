@@ -1,6 +1,6 @@
 'use strict';
 const outline='#405459';
-function animal(kind,x,y,s=1){
+function animal(kind,x,y,s=1,decoration=""){
  // Original cut-paper silhouettes (V0.9.1). Individual drawings, common event/animation wrapper only.
  const art={
  rabbit:`<g data-art-revision="091-rabbit" data-species="rabbit" stroke="#88776d" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
@@ -72,7 +72,7 @@ function animal(kind,x,y,s=1){
  <path d="M-30-22q4-5 9-6" stroke="#f3d6b0" stroke-width="2.4" fill="none"/></g></g>`
  };
  if(!art[kind])return '';
- return worldActors.wrap(kind,x,y,s,art[kind]);
+ return worldActors.wrap(kind,x,y,s,art[kind]+decoration);
 }
 function house(x,y,s,lit=true){return '<g transform="translate('+x+' '+y+') scale('+s+')" stroke="'+outline+'" stroke-width="4" stroke-linejoin="round"><path d="M-59 5v83H54V4" fill="#e6b68f"/><path d="M-69 6L-3-43L64 6L54 17L-3-24L-59 16Z" fill="#ac6e79"/><rect x="-10" y="46" width="30" height="42" rx="12" fill="#67928a"/><rect x="-44" y="34" width="22" height="23" rx="4" fill="'+(lit?'#ffe3a3':'#aa9690')+'"/><rect x="29" y="33" width="17" height="21" rx="4" fill="#ffe3a3"/><g stroke="#a87b61" stroke-width="2"><path d="M-33 36v20m-10-10h20m71-10v19m-10-10h20" opacity=".72"/><path d="M-49 70h24m53-5h19M-9-19l-39 31m51-31 37 27" opacity=".62"/></g><path d="M-59 86H54" stroke="#9c795f" stroke-width="3"/></g>'}
 function bridgeSVG(bits){const panel=(x,w)=>'<g><path d="M'+x+' 296h'+w+'v13h-'+w+'Z" fill="#d79e69" stroke="#495650" stroke-width="3"/><path d="M'+(x+5)+' 302h'+(w-10)+'" stroke="#9e7051" stroke-width="2"/></g>';return (bits&16?'<g class="bridge-sling"><path d="M226 313V218M474 313V218" fill="none" stroke="#9d7156" stroke-width="11" stroke-linecap="round"/><path d="M226 223Q350 294 474 223M260 241V296M305 255V296M350 259V296M395 255V296M440 241V296" fill="none" stroke="#6e8178" stroke-width="4" stroke-linecap="round"/><path d="M216 218h20m228 0h20" stroke="#dbb77f" stroke-width="8" stroke-linecap="round"/></g>':'')+(bits&2?'<path d="M340 300h20l13 82h-46Z" fill="#947167" stroke="#4b5856" stroke-width="4"/>':'')+(bits&1?panel(229,243):((bits&4?panel(229,121):'')+(bits&8?panel(350,122):'')))}

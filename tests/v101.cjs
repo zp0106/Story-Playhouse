@@ -10,7 +10,7 @@ r('gardenState.clear(2)');grow(2,a);assert.equal(r('gardenState.hybridCount()'),
 r('gardenState.clear(1)');grow(1,'blue');const b=r('gardenState.breed(0,1)');r('gardenState.clear(2)');grow(2,b);assert.equal(r('gardenState.hybridCount()'),2);assert.equal(r('gardenState.get().complete'),true);
 const keys=['garden','garden-6','garden-10','garden-15','garden-21'];const items=['flower-dress','garden-hat','garden-overalls','butterfly-dress','flower-queen'];
 for(let i=0;i<keys.length;i++){assert.equal(r(`princessWardrobe.equip('${items[i]}')`),false);assert.equal(r(`princessWardrobe.reward('${keys[i]}')`),true);assert.equal(r(`princessWardrobe.reward('${keys[i]}')`),false);assert.equal(r(`princessWardrobe.equip('${items[i]}')`),true)}
-assert.equal(r('gameGM.modules().length'),3);assert.equal(r("gameGM.modules()[1].items.length"),47);
+assert.equal(r('gameGM.modules().length'),3);assert.equal(r("gameGM.modules()[1].items.length"),50);
 for(const id of ['marble-outfit','marble-boots','marble-hat'])assert.equal(r(`princessWardrobe.equip('${id}')`),false);
 const before=JSON.stringify(cache);for(let i=0;i<6;i++)assert.match(r(`gameGM.modules()[1].items[${i}].preview(1)`),/data-character="hero"/);assert.equal(JSON.stringify(cache),before);
 r('gardenState.reset(false)');assert.equal(r('gardenState.hybridCount()'),0);assert.equal(r('gardenState.get().complete'),false);assert.ok(r('gardenState.get().discovered.length')>=4);assert.ok(r("princessWardrobe.get().unlocked.includes('flower-queen')"));

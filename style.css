@@ -506,3 +506,16 @@ html.legacy-modal-active #book{pointer-events:none}
 .map-card small{font-size:11px;color:#59776b}.map-free{width:100%;font-size:clamp(12px,1.5vw,15px);min-height:35px;margin-top:5px;padding:3px;background:#f5dfac;color:#4e685d}
 @media(orientation:landscape) and (max-height:475px){#levelMapDialog{padding:7px}.map-head{gap:6px;margin-bottom:4px}.map-head small{display:none}.map-head button{min-height:34px;padding:4px 7px}.map-path{gap:8px;padding-bottom:7px}.map-card{flex-basis:135px;padding:4px}.map-level svg{height:64px}.map-free{min-height:30px;margin-top:3px}.map-open{min-width:32px;min-height:34px;padding:2px 3px}.map-open svg{width:25px;height:23px}}
 @media(orientation:landscape) and (max-height:270px){.map-level svg{height:52px}.map-head h2{font-size:19px}.map-name{font-size:11px}.map-card small{font-size:10px}.map-path{gap:5px}.map-card{flex-basis:128px}}
+/* Sixth chapter: a child-friendly theatrical stage, with large touch targets. */
+.view-shadow .spread{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.view-shadow .art{background:#3b344e}
+.shadow-scene{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.shadow-scene [data-shadow-pick],.shadow-scene [data-shadow-creative],.shadow-scene [data-shadow-target]{cursor:pointer}
+.view-shadow .panel{gap:6px;justify-content:center}.view-shadow h1{font-size:clamp(23px,3.6vw,42px)}
+#shadowPanel{display:grid;gap:7px}.shadow-progress{font-weight:800;color:#8262a0;letter-spacing:.08em;text-align:center;font-size:1.1rem}
+.shadow-actions,.shadow-tabs{display:flex;gap:5px}.shadow-actions button,.shadow-tabs button{flex:1;padding:4px 8px;min-width:0;background:#f5ebff;border-color:#b29bc1}.shadow-tabs button[aria-pressed="true"]{background:#edd096;border-color:#a67852}
+.shadow-status{font-size:.9rem!important;line-height:1.25!important;color:#705982;min-height:2.5em}
+.shadow-award{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;border-radius:12px;padding:5px;background:#e8d9f2;color:#604a74}.shadow-award svg{width:44px;height:44px}.shadow-award button{min-height:34px;padding:4px 8px}
+.shadow-wave .character-body{transform-box:fill-box;transform-origin:center bottom;animation:shadowWave .8s ease-in-out 2}@keyframes shadowWave{25%{transform:rotate(9deg) translateY(-5px)}75%{transform:rotate(-9deg) translateY(-5px)}}
+@media(orientation:landscape) and (max-height:475px){.view-shadow .spread{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}.view-shadow .kicker,.view-shadow .copy{display:none}.view-shadow h1{font-size:20px}.view-shadow .panel{gap:3px;padding:3px}.view-shadow .game-tools{gap:3px}#shadowPanel{gap:4px}.shadow-actions button,.shadow-tabs button{min-height:34px;padding:3px 5px;font-size:.78rem}.shadow-progress{font-size:.9rem}.shadow-status{font-size:.76rem!important;min-height:1.6em}.shadow-award svg{width:30px;height:30px}.shadow-award button{min-height:27px;font-size:.73rem}.shadow-award strong{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.shadow-wave .character-body{animation:none}}

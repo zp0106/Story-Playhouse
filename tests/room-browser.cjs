@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage']});try{
  for(const [width,height] of [[1440,850],[844,390],[667,260]]){
  const p=await browser.newPage({viewport:{width,height},isMobile:width<900,hasTouch:width<900});const errors=[];p.on('pageerror',e=>errors.push(e.message));
- await p.goto(process.env.TEST_URL||'http://127.0.0.1:8328');assert.equal(await p.locator('#version').innerText(),'V1.3.0');
+ await p.goto(process.env.TEST_URL||'http://127.0.0.1:8328');assert.equal(await p.locator('#version').innerText(),'V1.4.0');
  await p.locator('[data-world-action="begin"] > rect').click({force:true});
  assert.match(await p.locator('#title').innerText(),/桥不见了/);
  await p.locator('[data-world-action="enterDressing"]').click({force:true});assert.match(await p.locator('#title').innerText(),/我的换装小屋/);

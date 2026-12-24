@@ -489,7 +489,12 @@ html.legacy-modal-active #book{pointer-events:none}
 #mechHint{font-size:.75rem;padding:3px 5px;min-height:27px}
 #mechanism-board:focus-visible{stroke:#508477;stroke-width:3;stroke-dasharray:8 6}
 
-</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴、服饰和隐藏发现图鉴">★ <small id="discoveryCount" aria-hidden="true">0/5</small></button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><button id="gmSandboxExit" type="button" class="gm-sandbox-exit" hidden>退出测试</button><span id="version" class="version-badge" aria-label="游戏版本 V1.3.0">V1.3.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button><button id="replayGarden">第三关 · 小猪花园</button><button id="replayMechanism">第四关 · 机关乐园</button><button id="freeMechanism">自由机关</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><button id="install" type="button">怎样全屏游玩</button><button id="gmUnlock" type="button" class="gm-version" aria-label="游戏版本 V1.3.0">V1.3.0</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><dialog id="gmDialog" aria-label="GM 美术验收"><div class="settings-head"><h2>GM 美术验收</h2><button id="gmClose" aria-label="关闭GM">✕</button></div><div id="gmBody"></div></dialog><script>
+/* Fifth level: wide playfield, compact always-visible controls in landscape. */
+.view-marble .spread{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.view-marble .panel{gap:6px;justify-content:center}.view-marble h1{font-size:clamp(22px,3.2vw,42px)}
+.marble-scene{touch-action:none;user-select:none}.marble-route,.marble-controls,.marble-options{display:flex;gap:6px;justify-content:center}.marble-route button,.marble-options button{flex:1;min-width:0;font-size:clamp(11px,1.7vw,16px);min-height:36px;padding:4px}.marble-controls button{touch-action:none;user-select:none;flex:1;min-width:0;min-height:52px;font-size:clamp(20px,3vw,32px);background:#f9e7b9;color:#48665f}.marble-controls #marbleMotion{font-size:clamp(12px,1.9vw,18px);background:#d4ebdb}.marble-route button[aria-pressed=true]{outline:2px solid #4b8b77;background:#d6eabb}.marble-steps{display:flex;gap:6px;justify-content:center;margin:4px 0}.marble-steps i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;font-style:normal;background:#e9e2d5;color:#6c736b}.marble-steps i.active{background:#eec06f;color:#705343}.marble-steps i.done{background:#8bc7a8;color:#fff}.marble-status{margin:3px 0;color:#476d64;font-size:clamp(12px,1.7vw,18px);min-height:2em}.marble-award{display:flex;align-items:center;gap:5px;background:#ffebbc;border-radius:10px;padding:4px}.marble-award svg{width:45px;height:45px}.marble-award button{font-size:12px;min-height:32px}.marble-award strong{font-size:12px}
+@media(orientation:landscape) and (max-height:475px){.view-marble .spread{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.view-marble .kicker,.view-marble .copy{display:none}.view-marble .panel{gap:3px}.view-marble h1{font-size:22px}.view-marble .game-tools{gap:3px}.marble-controls button{min-height:40px}.marble-route button,.marble-options button{min-height:30px}.marble-steps i{height:22px;width:22px}.marble-status{font-size:12px}.marble-award svg{width:30px;height:30px}}
+
+</style><body><aside id="turn" hidden><span aria-hidden="true">▭</span><p>把手机横过来吧</p></aside><div id="book"><header><button id="home" class="quiet" aria-label="翻翻游乐房，回首页"><span aria-hidden="true">⌂</span> 翻翻游乐房</button><span id="crumb"></span><div class="header-controls"><button id="openCollection" type="button" class="quiet collection-open" aria-label="打开伙伴图鉴" title="伙伴、服饰和隐藏发现图鉴">★ <small id="discoveryCount" aria-hidden="true">0/5</small></button><button id="settings" type="button" class="quiet" aria-label="设置" title="设置">⚙</button><button id="gmSandboxExit" type="button" class="gm-sandbox-exit" hidden>退出测试</button><span id="version" class="version-badge" aria-label="游戏版本 V1.4.0">V1.4.0</span></div></header><main id="stage" tabindex="-1"></main><p id="audioStatus" class="sr" aria-live="polite"></p></div><dialog id="settingsDialog" aria-labelledby="settingsTitle"><div class="settings-head"><h2 id="settingsTitle">家长设置</h2><button id="settingsClose" type="button" aria-label="关闭设置">✕</button></div><label class="setting-row" for="music"><span>背景音乐</span><button id="music" type="button" aria-pressed="true">开</button></label><label class="setting-row" for="bgVolume"><span>背景音乐音量</span><input id="bgVolume" type="range" min="0" max="100" value="100"><output id="bgValue">100%</output></label><label class="setting-row" for="bandVolume"><span>乐队音量</span><input id="bandVolume" type="range" min="0" max="100" value="100"><output id="bandValue">100%</output></label><div class="setting-row"><span>旁白</span><button id="narrator" type="button">A 女声</button></div><p class="section-label">关卡选择</p><div class="level-select"><button id="resumeMain">继续主线</button><button id="replayBridge">第一关 · 搭桥</button><button id="replayPuzzle">第二关 · 找乐器</button><button id="freeMusic">自由乐队</button><button id="replayGarden">第三关 · 小猪花园</button><button id="replayMechanism">第四关 · 机关乐园</button><button id="freeMechanism">自由机关</button><button id="replayMarble">第五关 · 体感弹珠</button></div><button id="restartMain" type="button" class="restart-main">重新开始主线</button><button id="restartAll" type="button" class="restart-all">全新开始（含已收藏服装）</button><button id="install" type="button">怎样全屏游玩</button><button id="gmUnlock" type="button" class="gm-version" aria-label="游戏版本 V1.4.0">V1.4.0</button></dialog><dialog id="restartDialog" aria-labelledby="restartTitle"><h2 id="restartTitle">重新开始主线？</h2><p id="restartCopy">清空故事进度，从第一关重新开始。已获得的衣服和音量设置会保留。</p><div class="restart-actions"><button id="restartCancel">取消</button><button id="restartConfirm" class="primary">确认重新开始</button></div></dialog><dialog id="collectionDialog" aria-label="伙伴和服饰图鉴"><div class="settings-head"><span class="wardrobe-star" aria-hidden="true">★</span><button id="collectionClose" aria-label="关闭图鉴">✕</button></div><div id="collectionBody"></div></dialog><dialog id="installDialog"><h2>主屏幕游玩</h2><p>在 iPhone 的 Safari 点「分享」→「添加到主屏幕」；如果有「作为网页 App 打开」，请打开它。以后点主屏幕上的图标，再横拿手机。</p><form method="dialog"><button class="primary">知道了</button></form></dialog><dialog id="gmDialog" aria-label="GM 美术验收"><div class="settings-head"><h2>GM 美术验收</h2><button id="gmClose" aria-label="关闭GM">✕</button></div><div id="gmBody"></div></dialog><script>
 /* dialog-compat.js */
 'use strict';
 // Safari before 15.4 has no native dialog API. Keep the native path on new browsers.
@@ -700,7 +705,7 @@ const playIcons=(()=>{
 'use strict';
 // Canonical chapter progress. Replay routes never call these mutations.
 const storyProgress=(()=>{
- const key='playhouse-progress-v040',stages=['intro','bridge','puzzle','end','garden','mechanism','chapterComplete'];
+ const key='playhouse-progress-v040',stages=['intro','bridge','puzzle','end','garden','mechanism','chapterComplete','marbleComplete'];
  let v={stage:'intro',bridge:0,matches:{},soundSet:[],bandSeed:0};
  const targets={rabbit:'bell',tiger:'drum',monkey:'block',dog:'bottle'};
  try{const d=JSON.parse((typeof gameStore!=='undefined'?gameStore:localStorage).getItem(key)||'null');if(d&&stages.includes(d.stage)){v.stage=d.stage;v.bridge=Number(d.bridge)&31;for(const [k,id] of Object.entries(d.matches||{}))if(targets[k]===id)v.matches[k]=id;v.soundSet=Object.values(v.matches);v.bandSeed=Number.isInteger(d.bandSeed)?d.bandSeed:0}}catch{}
@@ -776,13 +781,16 @@ const avatarDesign=(()=>{
 const princessWardrobe=(()=>{
  const key='playhouse-princess-v2',legacyKey='playhouse-princess-v1';
  const slots=[...avatarDesign.slots,
-  {id:'dress',label:'服装',ids:['rose','sky','mint','flower-dress','garden-overalls','butterfly-dress','flower-queen','trail-shirt','adventure-vest','comfy-set','mechanic-outfit']},
-  {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes','sneaker']},
+  {id:'dress',label:'服装',ids:['rose','sky','mint','flower-dress','garden-overalls','butterfly-dress','flower-queen','trail-shirt','adventure-vest','comfy-set','mechanic-outfit','marble-outfit']},
+  {id:'shoes',label:'鞋子',ids:['rose-shoes','cream-shoes','mint-shoes','sneaker','marble-boots']},
   {id:'hair',label:'发型',ids:['long-hair','bob-hair','pigtail','braid','bun','crop','curly','sidepart']},
-  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip','garden-hat']}
+  {id:'headwear',label:'头饰',ids:['none','clip','bow','crown','flower-clip','garden-hat','marble-hat']}
  ];
  const items={...avatarDesign.items,
   'mechanic-outfit':{slot:'dress',name:'机关小工匠装'},
+  'marble-outfit':{slot:'dress',name:'弹珠小探险家背带裤'},
+  'marble-boots':{slot:'shoes',name:'弹珠探险靴'},
+  'marble-hat':{slot:'headwear',name:'虎纹探险帽'},
   'garden-hat':{slot:'headwear',name:'小园丁草帽',need:6},
   'garden-overalls':{slot:'dress',name:'小园丁背带裤',need:10},
   'butterfly-dress':{slot:'dress',name:'蝴蝶礼裙',need:15},
@@ -823,12 +831,13 @@ const princessWardrobe=(()=>{
  function get(){return {outfit:v.equipped.dress,unlocked:v.unlocked.slice(),equipped:{...v.equipped}}}
  function equip(id){const i=items[id];if(!i||!v.unlocked.includes(id))return false;v.equipped[i.slot]=id;save();return true}
  function preset(role){if(!['girl','boy'].includes(role))return false;v.equipped={...v.equipped,body:role,hair:role==='boy'?'crop':'long-hair',dress:role==='boy'?'trail-shirt':'rose',shoes:role==='boy'?'sneaker':'rose-shoes',headwear:role==='boy'?'none':'clip'};save();return true}
- function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:({'garden-6':['garden-hat'],'garden-10':['garden-overalls'],'garden-15':['butterfly-dress'],'garden-21':['flower-queen'],'mechanism':['mechanic-outfit']}[id]||[]);let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
+ function reward(id){const parts=id==='bridge'?['bow']:id==='mint'?rewardItems:id==='garden'?['flower-dress','flower-clip']:({'garden-6':['garden-hat'],'garden-10':['garden-overalls'],'garden-15':['butterfly-dress'],'garden-21':['flower-queen'],'mechanism':['mechanic-outfit'],'marble':['marble-outfit','marble-boots','marble-hat']}[id]||[]);let fresh=false;for(const p of parts)if(!v.unlocked.includes(p)){v.unlocked.push(p);fresh=true}if(fresh)save();return fresh}
  function reset(){v=defaults();save();try{(typeof gameStore!=='undefined'?gameStore:localStorage).setItem(legacyKey,JSON.stringify({outfit:'rose',unlocked:['rose']}))}catch{}return get()}
  const S='#9a7465',skin='#ffe2c0',hair='#a2715b';
  function dressArt(id){
   if(avatarDesign.outfits[id])return '<g data-style="'+id+'">'+avatarDesign.outfits[id]+'</g>';
   switch(id){
+   case 'marble-outfit':return '<g data-style="marble-outfit"><path d="M-16-16Q-27-21-31-7L-25 5H25L31-7Q27-21 16-16Z" fill="#f0b55d"/><path d="M-14-15h5v15H9v-15h5L19 10 25 33Q16 43 5 35L0 24-5 35Q-16 43-25 33L-19 10Z" fill="#76a9cd" stroke="#527eac"/><rect x="-12" y="7" width="24" height="11" rx="3" fill="#a2c6e1"/><circle cx="8" cy="-1" r="5" fill="#83daed" stroke="#497ca9"/><circle cx="6" cy="-3" r="1.5" fill="#fff" stroke="none"/></g>';
    case 'mechanic-outfit': return '<g data-style="mechanic-outfit"><path d="M-15-16Q-25-21-32-9L-26 5-17 2H17L26 5 32-9Q25-21 15-16Z" fill="#edc487"/><path d="M-16-16L-5-10 0-7 5-10 16-16L18 9 26 32Q15 42 5 34L0 22-5 34Q-15 42-26 32L-18 9Z" fill="#6e9f9c" stroke="#4e7c79"/><path d="M-16-16L0-7 16-16M0-7V12" fill="none" stroke="#d8c69b" stroke-width="2"/><rect x="-17" y="-2" width="11" height="9" rx="2" fill="#e7d5ae" stroke="#77958b" stroke-width="1.4"/><path d="M7 1h9v7H7Z" fill="#91b6af"/><path d="M-18 13H18L20 18H-20Z" fill="#b88c65"/><rect x="-4" y="12" width="8" height="7" rx="2" fill="#f1d18c"/><path d="M-21 22q5-4 10 0v8h-9ZM11 22q5-4 10 0l-1 8H11Z" fill="#a6c4b7"/><path d="M-22 33l16 3m12 0 16-3" stroke="#e5cb91" stroke-width="2"/><path d="M10 4l3-3 3 3-2 3-3-1Z" fill="#e9c47d" stroke="#b79564" stroke-width="1"/></g>';
    case 'garden-overalls': return '<g data-style="garden-overalls"><path d="M-15-15Q-23-18-30-8L-26 3-17 4H17L26 3 30-8Q23-18 15-15Z" fill="#f3e4ba"/><path d="M-27-7l5 4m49-4-5 4" stroke="#d5c095" stroke-width="1.5"/><path d="M-13-16h6v14H7v-14h6l5 20 4 13 3 22Q15 43 5 39L0 20-5 39Q-15 43-25 39L-22 17-18 4Z" fill="#86aa9c" stroke="#6f8f83"/><path d="M-18 12Q-14 15-11 15M18 12Q14 15 11 15M-5 39v-8M5 39v-8" fill="none" stroke="#537f73" stroke-width="1.6"/><path d="M-25 34Q-14 37-6 34L-5 40Q-16 43-25 40ZM5 34Q14 37 25 34V40Q15 43 5 40Z" fill="#b6cbb4" stroke="#6f8f83" stroke-width="1.5"/><rect x="-10" y="0" width="20" height="13" rx="4" fill="#a5c2ad" stroke="#668679" stroke-width="1.6"/><path d="M0 9V3M0 6q-7-6-7-1 1 4 7 3m0-2q7-7 7-1-1 4-7 3" stroke="#f7e1a0" stroke-width="1.4" fill="none"/><circle cx="-9" cy="-6" r="2.5" fill="#e6c87d"/><circle cx="9" cy="-6" r="2.5" fill="#e6c87d"/><path d="M-20 18q4 3 7 0M20 18q-4 3-7 0" fill="none" stroke="#c9dbc0" stroke-width="1.5"/></g>';
    case 'butterfly-dress': return '<g data-style="butterfly"><path d="M-13-8Q-44-30-43-8Q-44 9-25 11L-13 5M13-8Q44-30 43-8Q44 9 25 11L13 5" fill="#c6b7da" stroke="#9c88b5"/><path d="M-33-10Q-27-14-18-6M33-10Q27-14 18-6M-33 2l11-2M33 2l-11-2" stroke="#ece0ee" fill="none" stroke-width="2"/><path d="M-13-14Q0-5 13-14L16 7Q30 13 35 31Q21 38 0 28Q-21 38-35 31Q-30 13-16 7Z" fill="#aa9bcf" stroke="#8b7da9"/><path d="M-16 9Q-24 17-30 29Q-14 31 0 21Q14 31 30 29Q24 17 16 9Z" fill="#d9c6e5" stroke="#a292bd" stroke-width="1.4"/><path d="M-12 8Q0 15 12 8L15 13Q0 20-15 13Z" fill="#f5d2ac" stroke="#bd9d91" stroke-width="1.5"/><path d="M-5 9Q-16-2-18 6Q-20 13-5 12Q0 16 5 12Q20 13 18 6Q16-2 5 9Z" fill="#f3d6a1" stroke="#bb9a77" stroke-width="1.5"/><circle cy="10" r="3" fill="#d49bab"/><g fill="#fff2d3" stroke="none"><circle cx="-23" cy="26" r="1.9"/><circle cx="23" cy="26" r="1.9"/><circle cy="24" r="1.7"/><circle cx="-27" cy="-7" r="2"/><circle cx="27" cy="-7" r="2"/></g></g>';
@@ -842,6 +851,7 @@ const princessWardrobe=(()=>{
  function shoeArt(id){
   if(id==='sneaker')return '<g data-style="sneaker">'+avatarDesign.sneaker+'</g>';
   switch(id){
+   case 'marble-boots':return '<g data-style="marble-boots" fill="#b7794d"><path d="M-18 34H-4v17Q-5 56-26 56Q-29 50-18 45ZM7 34h14v11q11 5 9 11H7Q2 53 7 45Z"/><path d="M-18 39H-4M7 39H21" stroke="#f6d98d" stroke-width="4"/><path d="M-23 52h17m13 0h20" fill="none" stroke="#674c40" stroke-width="2"/></g>';
    case 'cream-shoes': return '<g data-style="boots" fill="#d5b78c"><path d="M-18 35h14l1 15q1 5-4 5H-26q-1-7 8-11ZM8 35h14l2 14q3 6-3 6H5q-4-3 3-13Z"/><path d="M-18 39H-4M8 39h14" stroke="#f9ebc7" stroke-width="4"/><path d="M-16 45l9 3m-9-3 9-3M9 45l9 3m-9-3 9-3" stroke="#a38568" stroke-width="1.4" fill="none"/></g>';
    case 'mint-shoes': return '<g data-style="ballet" fill="#547c9a"><path d="M-17 47q7-2 14 1v6q-9 3-22 0-2-5 8-7ZM8 48q7-3 14-1l3 7q-9 3-20 0-2-4 3-6Z"/><path d="M-16 38l11 9m-11 0 11-9M10 38l11 9m-11 0 11-9" stroke="#88afc7" stroke-width="2.5"/><path d="M-21 50l-4-3m4 3 4-3M19 50l-4-3m4 3 4-3" stroke="#e8d3a4" stroke-width="1.7"/></g>';
    default: return '<g data-style="maryjane" fill="#ad6c90"><path d="M-17 43q7 4 14 0v12h-22q-2-8 8-12ZM9 43q6 4 13 0l3 12H6q-2-8 3-12Z"/><path d="M-16 44l13 4M9 44l13 4" stroke="#774f70" stroke-width="3"/><circle cx="-4" cy="48" r="2" fill="#f0d7b3"/><circle cx="21" cy="48" r="2" fill="#f0d7b3"/></g>';
@@ -857,7 +867,7 @@ const princessWardrobe=(()=>{
    outfit:dressArt(e.dress),
    head:avatarDesign.face(e),
    'hair-front':avatarDesign.front[e.hair]||(bob?'<path d="M-29-39Q-39-69-12-77Q20-85 30-59L31-37Q20-50 13-58Q-5-46-27-46Z" fill="'+hair+'"/><path d="M-26-48q-9 15-3 25m55-24q8 12 5 23" fill="none" stroke="#936a59" stroke-width="5" stroke-linecap="round"/>':'<path d="M-28-38Q-39-73-11-78Q19-89 31-56L29-35Q21-46 10-56Q-6-43-27-45Z" fill="'+hair+'"/><path d="M-21-67Q-6-75 8-72" stroke="#c08b72" stroke-width="3" fill="none"/>'),
-   accessory:e.headwear==='garden-hat'?'<g data-style="garden-hat"><path d="M-26-72Q-28-90-15-95Q0-101 15-95Q28-90 26-72Z" fill="#edce8d" stroke="#b49869"/><path d="M-24-79Q0-73 24-79L26-72Q0-66-26-72Z" fill="#88a88a" stroke="#78947a" stroke-width="1.5"/><path d="M-36-73Q-22-80 0-77Q22-80 36-73Q48-66 36-63Q0-54-36-63Q-48-66-36-73Z" fill="#f1da9d" stroke="#b49869"/><path d="M-32-66Q0-60 32-66M-16-92q16-5 31 0" fill="none" stroke="#c4a36e" stroke-width="1.4"/><g transform="translate(20 -73)" stroke="#b28d68" stroke-width="1" fill="#f9e0ab"><circle cy="-4" r="4"/><circle cx="4" r="4"/><circle cy="4" r="4"/><circle cx="-4" r="4"/><circle r="2.5" fill="#df9e82"/></g></g>':e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
+   accessory:e.headwear==='marble-hat'?'<g data-style="marble-hat"><path d="M-30-69Q-33-89-19-96Q0-104 20-96Q34-87 29-69Z" fill="#efab63" stroke="#b47e50"/><path d="M-25-86l9 6-11 7M0-99l-4 13 8 2 5-12M25-86l-10 6 13 6" fill="#6f5149" stroke="none"/><path d="M-35-72Q0-80 35-72L41-64Q0-57-41-64Z" fill="#f6cb86"/></g>':e.headwear==='garden-hat'?'<g data-style="garden-hat"><path d="M-26-72Q-28-90-15-95Q0-101 15-95Q28-90 26-72Z" fill="#edce8d" stroke="#b49869"/><path d="M-24-79Q0-73 24-79L26-72Q0-66-26-72Z" fill="#88a88a" stroke="#78947a" stroke-width="1.5"/><path d="M-36-73Q-22-80 0-77Q22-80 36-73Q48-66 36-63Q0-54-36-63Q-48-66-36-73Z" fill="#f1da9d" stroke="#b49869"/><path d="M-32-66Q0-60 32-66M-16-92q16-5 31 0" fill="none" stroke="#c4a36e" stroke-width="1.4"/><g transform="translate(20 -73)" stroke="#b28d68" stroke-width="1" fill="#f9e0ab"><circle cy="-4" r="4"/><circle cx="4" r="4"/><circle cy="4" r="4"/><circle cx="-4" r="4"/><circle r="2.5" fill="#df9e82"/></g></g>':e.headwear==='flower-clip'?'<g transform="translate(19 -67)" fill="#f1b7a5"><circle cy="-5" r="5"/><circle cx="5" r="5"/><circle cy="5" r="5"/><circle cx="-5" r="5"/><circle r="3.5" fill="#fce3a5"/></g>':e.headwear==='crown'?'<path d="M-20-77l-5-11 12 4 13-13 12 13 13-4-5 15Z" fill="#edc575"/><circle cy="-84" r="4" fill="#6eaa96"/>':e.headwear==='bow'?'<path d="M17-65Q4-82 2-68Q0-58 17-64Q32-82 35-68Q38-55 17-65Z" fill="#e69ba9" stroke="#b47b87"/><circle cx="17" cy="-65" r="4" fill="#ffe2a0"/>':e.headwear==='clip'?'<path d="M14-65l13-4" stroke="#b18c6b" stroke-width="3"/><g transform="translate(20 -66)" fill="#f6ce88" stroke="#b18c6b" stroke-width="1"><circle cy="-4" r="3"/><circle cx="4" r="3"/><circle cy="4" r="3"/><circle cx="-4" r="3"/><circle r="2.5" fill="#f2ac91"/></g>':''
   }
  }
  const gStyle='stroke="'+S+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
@@ -1808,7 +1818,7 @@ const mechanismGame=(()=>{
  const phrases={intro:'小猴喜欢发明机关！选木斜坡，放到发光的位置，再点绿色按钮，让小球敲响铃铛。',free:'想怎么摆就怎么摆！点一个道具，再点机关板放置它。试试小球会怎样滚。',win:'叮铃！你让小球敲响铃铛啦！小猴送给你一件机关小工匠装！',retry:'小球没有碰到铃铛。没关系，换个位置或转一转斜坡，再试试吧！'};
  const cue=key=>({text:phrases[key]||phrases.intro,asset:'character-mechanism-'+key+'-v120',fixed:true});
  const help=()=>cue(free?'free':'intro');
- function markup(){return '<div class="mechanism-mode">'+(free?'自由机关模式':'目标：让小球敲响铃铛')+(!free?'<button id="mechHint" aria-label="换一种机关提示" '+(active?'disabled':'')+'>💡 '+(hintIndex<0?'无提示':mechanismPhysics.designs()[hintIndex].label)+'</button>':'')+'</div><div class="mechanism-tools">'+Object.entries(mechanismPhysics.kinds).map(([k,v])=>'<button data-mech-tool="'+k+'" aria-label="'+v.label+'" aria-pressed="'+(tool===k&&!selected)+'" '+(active?'disabled':'')+'>'+mechanismArt.icon(k)+'<small>'+v.label+'</small></button>').join('')+'</div><div class="mechanism-actions"><button id="mechRotate" aria-label="旋转所选机关" '+(!selected||active?'disabled':'')+'>↻</button><button id="mechRemove" aria-label="移除所选机关" '+(!selected||active?'disabled':'')+'>✕</button><button id="mechReset" aria-label="恢复机关板">⟲</button><button class="primary mech-run" id="mechRun" aria-label="'+(active?'停止':'启动小球')+'">'+(active?'■':'▶')+'</button></div><p id="mechanism-notice" class="mechanism-hint" role="status">'+(notice|| (free?'选道具，点机关板；可以拖动和旋转。':'自由摆放，或参考虚线提示；点绿色三角试一试。'))+'</p>'+(won&&!free?'<div class="mechanism-award">'+princessWardrobe.thumbnail('mechanic-outfit')+'<span>小工匠装 已获得！</span><button id="mechFree" class="primary" aria-label="自由机关">★ 自由机关</button></div>':'');}
+ function markup(){return '<div class="mechanism-mode">'+(free?'自由机关模式':'目标：让小球敲响铃铛')+(!free?'<button id="mechHint" aria-label="换一种机关提示" '+(active?'disabled':'')+'>💡 '+(hintIndex<0?'无提示':mechanismPhysics.designs()[hintIndex].label)+'</button>':'')+'</div><div class="mechanism-tools">'+Object.entries(mechanismPhysics.kinds).map(([k,v])=>'<button data-mech-tool="'+k+'" aria-label="'+v.label+'" aria-pressed="'+(tool===k&&!selected)+'" '+(active?'disabled':'')+'>'+mechanismArt.icon(k)+'<small>'+v.label+'</small></button>').join('')+'</div><div class="mechanism-actions"><button id="mechRotate" aria-label="旋转所选机关" '+(!selected||active?'disabled':'')+'>↻</button><button id="mechRemove" aria-label="移除所选机关" '+(!selected||active?'disabled':'')+'>✕</button><button id="mechReset" aria-label="恢复机关板">⟲</button><button class="primary mech-run" id="mechRun" aria-label="'+(active?'停止':'启动小球')+'">'+(active?'■':'▶')+'</button></div><p id="mechanism-notice" class="mechanism-hint" role="status">'+(notice|| (free?'选道具，点机关板；可以拖动和旋转。':'自由摆放，或参考虚线提示；点绿色三角试一试。'))+'</p>'+(won&&!free?'<div class="mechanism-award">'+princessWardrobe.thumbnail('mechanic-outfit')+'<span>小工匠装 已获得！</span><button id="mechFree" class="primary" aria-label="自由机关">★ 自由机关</button><button id="mechNext" class="primary">第五关 ▶</button></div>':'');}
  function scene(){return mechanismArt.scene()}
  function node(id){return refs?.art.querySelector('#'+id)}
  function draw(frame){if(!refs)return;const ghost=node('mechanism-ghost');const plan=!free&&!active&&hintIndex>=0?mechanismPhysics.designs()[hintIndex].parts:[];ghost.innerHTML=plan.filter(p=>!parts.some(q=>q.kind===p.kind&&Math.hypot(p.x-q.x,p.y-q.y)<20)).map(p=>{const k=mechanismPhysics.kinds[p.kind];return '<g data-mechanism-ghost="'+p.kind+'" transform="translate('+p.x+' '+p.y+') rotate('+p.a+')"><rect x="'+(-k.w/2-4)+'" y="'+(-k.h/2-4)+'" width="'+(k.w+8)+'" height="'+(k.h+8)+'" rx="7" fill="#d8e8bf" fill-opacity=".6" stroke="#6f9b75" stroke-width="3" stroke-dasharray="8 6"/><g opacity=".24" pointer-events="none">'+mechanismArt.shape(p.kind)+'</g></g>'}).join('')+(cursor&&!active?'<circle cx="'+cursor.x+'" cy="'+cursor.y+'" r="11" fill="none" stroke="#467d71" stroke-width="3" pointer-events="none"/>':'');node('mechanism-parts').innerHTML=(frame?.parts||parts).map(p=>mechanismArt.render(p,p.id===selected&&!active)).join('');if(frame&&frame.frames%3===0&&trace.length<150)trace.push([frame.ball.x,frame.ball.y]);const trail=node('mechanism-trail');if(trail)trail.innerHTML=trace.length>1?'<polyline points="'+trace.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#b87b65" stroke-width="2.6" stroke-dasharray="3 6" stroke-linecap="round" opacity=".45"/>':'';let ball=frame?.ball||{x:39,y:57,a:0};node('mechanism-ball').setAttribute('transform','translate('+ball.x+' '+ball.y+') rotate('+ball.a*180/Math.PI+')');}
@@ -1831,6 +1841,94 @@ const mechanismGame=(()=>{
  }
  function press(b){if(!refs)return false;const k=b.dataset?.mechTool;if(k&&!active){tool=k;selected=null;notice='点机关板放置'+mechanismPhysics.kinds[k].label;refresh();return true}switch(b.id){case 'mechHint':if(!active&&!free){hintIndex=hintIndex>=mechanismPhysics.designs().length-1?-1:hintIndex+1;selected=null;if(hintIndex>=0)tool=mechanismPhysics.designs()[hintIndex].parts[0].kind;notice=hintIndex<0?'不看提示也可以自由发明！':'试试'+mechanismPhysics.designs()[hintIndex].label+'，也可以自己改摆法。';refresh();refs.speak?.({text:notice,native:true,fixed:true},'monkey')}return true;case 'mechRun':start();return true;case 'mechReset':reset();return true;case 'mechRotate':if(selected&&!active){let p=parts.find(p=>p.id===selected);if(p)p.a=(p.a+15)%360;refresh()}return true;case 'mechRemove':if(!active){parts=parts.filter(p=>p.id!==selected);selected=null;refresh()}return true;case 'mechFree':refs.freeMode?.();return true;default:return false}}
  return {page,scene,markup,mount,leave,press,cue,help,reset};
+})();
+
+</script><script>
+/* games/marble/physics.js */
+'use strict';
+// Fifth-level station simulator. Reuses the existing Matter engine.
+(function(root,factory){if(typeof module==='object'&&module.exports)module.exports=factory;else root.marblePhysics=factory(root.Matter)})(globalThis,function(M){
+ const names=['坡道','跷跷板','弹射踏板','移动平台','摆动挡杆'], W=760,H=400;
+ function create(level,route=0){
+  const {Engine,Bodies,Body,Composite,Events}=M;const engine=Engine.create({enableSleeping:false});engine.gravity.y=.95;
+  const world=engine.world,parts=[],hits=new Set();let frame=0,won=false,stars=0,ride=false,used=false,failures=0,star={x:route?560:620,y:180,got:false};
+  const add=(x,y,w,h,a=0,id='floor',extra={})=>{const body=Bodies.rectangle(x,y,w,h,{isStatic:true,angle:a,friction:.03,restitution:0,...extra});Composite.add(world,body);parts.push({id,body,w,h});return body};
+  const line=(x1,y1,x2,y2,id='floor')=>{const a=Math.atan2(y2-y1,x2-x1),w=Math.hypot(x2-x1,y2-y1);return add((x1+x2)/2-Math.sin(a)*8,(y1+y2)/2+Math.cos(a)*8,w+3,16,a,id)};
+  let platform=null,seesaw=null,gate=null,spring=null;
+  if(level===0){const h=route?298:281;line(20,225,160,225);line(160,225,335,h);line(335,h,530,234);line(530,234,740,234);star={x:345,y:h-18,got:false}}
+  if(level===1){line(20,248,242,248);seesaw=add(350,256,224,15,0,'seesaw');line(458,248,740,248);star={x:350,y:224,got:false}}
+  if(level===2){const gap=route?500:478;line(20,248,315,248);spring=add(338,256,46,16,0,'spring');line(gap,248,740,248);star={x:425,y:140,got:false}}
+  if(level===3){line(20,248,282,248);platform=add(333,256,105,16,0,'platform');line(488,248,740,248);star={x:400,y:231,got:false}}
+  if(level===4){line(20,248,740,248);gate=add(420,194,18,108,0,'gate');star={x:450,y:230,got:false}}
+  add(7,200,16,360,0,'wall');add(753,200,16,360,0,'wall');
+  const startY=level===0?195:218;const ball=Bodies.circle(72,startY,14,{friction:.02,frictionAir:.035,restitution:.04,density:.002});Composite.add(world,ball);
+  function reset(){Body.setPosition(ball,{x:72,y:startY});Body.setVelocity(ball,{x:0,y:0});Body.setAngularVelocity(ball,0);ride=false;used=false;failures++;if(platform)Body.setPosition(platform,{x:333,y:256})}
+  function snapshot(){return {frame,won,failures,stars,star:{...star},hits:[...hits],ball:{x:ball.position.x,y:ball.position.y,a:ball.angle},parts:parts.map(({id,body,w,h})=>({id,x:body.position.x,y:body.position.y,w,h,a:body.angle}))}}
+  function step(input=0){
+   if(won)return snapshot();frame++;input=Math.max(-1,Math.min(1,Number(input)||0));
+   const p=ball.position,v=ball.velocity;
+   if(seesaw){const target=p.x>235&&p.x<465&&p.y<280?Math.max(-.055,Math.min(.055,(p.x-350)/1850)):0;Body.setAngle(seesaw,seesaw.angle+(target-seesaw.angle)*.12);if(p.x>250&&p.x<450&&p.y<265)hits.add('跷跷板')}
+   if(gate){const open=frame%230>75;Body.setAngle(gate,gate.angle+((open?-1.45:0)-gate.angle)*.14);Body.setPosition(gate,{x:420-Math.sin(gate.angle)*54,y:140+Math.cos(gate.angle)*54});if(p.x>400)hits.add('摆动挡杆')}
+   if(platform){
+    if(!ride&&p.x>=281&&p.x<=380&&p.y>190&&p.y<260&&platform.position.x<340){ride=true;hits.add('移动平台')}
+    if(ride){const x=Math.min(440,platform.position.x+(route?1.35:1.8));Body.setPosition(platform,{x,y:256});Body.setPosition(ball,{x:x+15,y:230});Body.setVelocity(ball,{x:0,y:0});if(x>=440){ride=false;used=true;Body.setVelocity(ball,{x:4.8,y:0})}}
+    else if(!used)Body.setPosition(platform,{x:333,y:256})
+   }
+   if(!ride){
+    const speed=Math.max(-6,Math.min(6,v.x+input*.48));Body.setVelocity(ball,{x:Math.abs(input)<.03?speed*.89:speed,y:v.y});
+    if(spring&&!used&&p.x>=315&&p.x<=362&&p.y>=208&&p.y<=248){used=true;hits.add('弹射踏板');Body.setVelocity(ball,{x:Math.max(4.8,speed),y:-8.2})}
+   }
+   if(level===0&&p.x>290)hits.add('坡道');
+   Engine.update(engine,1000/60);
+   if(!star.got&&Math.hypot(ball.position.x-star.x,ball.position.y-star.y)<35){star.got=true;stars++}
+   if(ball.position.y>H||ball.position.x<0||ball.position.x>W)reset();
+   if(ball.position.x>=672&&ball.position.y>110&&ball.position.y<310&&hits.has(names[level]))won=true;
+   return snapshot()
+  }
+  return {step,snapshot,reset}
+ }
+ return {create,names};
+});
+
+</script><script>
+/* games/marble/game.js */
+'use strict';
+const marbleGame=(()=>{
+ const page={k:'第五关 · 摇摇滚滚乐',title:'送弹珠去花园',text:'小虎把弹珠送来啦！左右倾斜或按方向键，让小球通过五个机关，滚到小狗身边。'};
+ let refs=null,sim=null,level=0,route=0,total=0,finished=false,raf=0,last=0,acc=0,keys=new Set(),touch=0,motion=false,neutral=null,tilt=0,tiltSeen=false,token=0,done=false,lastFails=0,nextAt=0;
+ const labels=['坡道滑行','跷跷板','弹射踏板','移动平台','摆动挡杆'];
+ const tips=['向右倾斜，滚下坡再上坡','慢慢滚上跷跷板，它会随小球倾斜','滚到与轨道齐平的金色踏板上，自动弹跳','滚上小船，它会带你越过空隙','等挡杆打开再滚过去，碰到也没关系'];
+ const help=()=>({text:finished?'小狗接到弹珠啦！获得弹珠小探险家服装！':tips[level]+'。用左、右箭头也可以。',native:true,fixed:true});
+ function scene(){return '<svg class="marble-scene" viewBox="0 0 760 400" role="img" aria-label="体感弹珠赛道"><defs><linearGradient id="marbleSky" x2="0" y2="1"><stop stop-color="#cfeaf0"/><stop offset="1" stop-color="#fdf1cb"/></linearGradient><radialGradient id="marbleBall" cx=".25" cy=".2"><stop stop-color="#f6fdff"/><stop offset=".26" stop-color="#8cd9ea"/><stop offset="1" stop-color="#496fb2"/></radialGradient></defs><rect width="760" height="400" rx="18" fill="url(#marbleSky)"/><path d="M0 285Q110 190 240 302Q360 211 490 294Q620 190 760 278V400H0Z" fill="#b5d3b1"/><path d="M0 330Q130 240 290 322Q490 240 760 325V400H0Z" fill="#8ebb9d"/><g fill="#fff9ed" opacity=".82"><ellipse cx="135" cy="95" rx="65" ry="23"/><ellipse cx="180" cy="82" rx="39" ry="30"/><ellipse cx="540" cy="92" rx="61" ry="22"/></g><g id="marbleTrack"></g><g id="marbleStar"></g><g id="marbleBallNode"><circle r="14" fill="url(#marbleBall)" stroke="#385c88" stroke-width="2"/><path d="M-10 6Q0 14 10 5" fill="none" stroke="#bdecec" stroke-width="2"/></g><g transform="translate(695 203)"><path d="M-30 39V-14Q0-47 30-14V39" stroke="#78aa77" stroke-width="8" fill="none"/><circle cy="-28" r="14" fill="#fbd275" stroke="#bd9d58" stroke-width="2"/><path d="M-5-29l4 5 9-9" fill="none" stroke="#71926c" stroke-width="3"/></g>'+animal('tiger',83,330,.75)+animal('dog',681,330,.75)+'<text id="marbleSceneLabel" x="380" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#40565b"></text></svg>'}
+ const find=id=>refs?.art.querySelector('#'+id);
+ const starPath='M0-15L4-4 16-4 7 3 10 15 0 8-10 15-7 3-16-4-4-4Z';
+ function draw(f){if(!refs||!f)return;find('marbleSceneLabel').textContent=(level+1)+'/5 · '+labels[level]+(route?' · 山丘路线':' · 花园路线');
+  find('marbleTrack').innerHTML=f.parts.filter(p=>p.id!=='wall').map(p=>{let c=p.id==='spring'?'#fbd66e':p.id==='platform'?'#86c9ba':p.id==='gate'?'#d5a7c1':p.id==='seesaw'?'#e39979':'#e8b77b';return '<g transform="translate('+p.x+' '+p.y+') rotate('+p.a*180/Math.PI+')"><rect x="'+(-p.w/2)+'" y="'+(-p.h/2)+'" width="'+p.w+'" height="'+p.h+'" rx="6" fill="'+c+'" stroke="#997b66" stroke-width="2"/>'+(p.id==='spring'?'<path d="M-13 2l9-6 10 6 9-6" stroke="#95733e" stroke-width="3" fill="none"/>':p.id==='platform'?'<path d="M-40 0H40" stroke="#e5f6ed" stroke-width="4" stroke-dasharray="8 5"/>':'')+'</g>'}).join('')+(level===1?'<path d="M325 292L350 264 375 292Z" fill="#bd9777" stroke="#97765f"/>':level===4?'<path d="M420 140V96H450" fill="none" stroke="#937f66" stroke-width="7" stroke-linecap="round"/><circle cx="420" cy="140" r="9" fill="#d6b88b" stroke="#937f66" stroke-width="2"/>':'');
+  find('marbleBallNode').setAttribute('transform','translate('+f.ball.x+' '+f.ball.y+') rotate('+f.ball.a*180/Math.PI+')');
+  find('marbleStar').innerHTML=f.star.got?'':'<path d="'+starPath+'" transform="translate('+f.star.x+' '+f.star.y+')" fill="#ffd76a" stroke="#c49b45" stroke-width="2"/>';
+  const state=refs.panel.querySelector('.marble-status');if(state)state.textContent='★ '+(total+(nextAt||finished?0:f.stars))+' · '+(finished?'全部完成！':tips[level]);
+ }
+ function clearInput(){keys.clear();touch=0;tilt=0}
+ function init(){sim=marblePhysics.create(level,route);last=acc=0;lastFails=0;nextAt=0;draw(sim.snapshot())}
+ function updatePanel(){if(!refs)return;refs.panel.innerHTML='<div class="marble-route"><button id="marbleRouteA" aria-pressed="'+(route===0)+'">🌷 花园</button><button id="marbleRouteB" aria-pressed="'+(route===1)+'">⛰ 山丘</button></div><div class="marble-steps" aria-label="五段机关">'+labels.map((s,i)=>'<i class="'+(finished||i<level?'done':i===level?'active':'')+'" title="'+s+'">'+(i<level||finished?'✓':i+1)+'</i>').join('')+'</div><div class="marble-controls"><button id="marbleLeft" aria-label="向左滚">◀</button><button id="marbleMotion" aria-label="开启手机体感">'+(motion?'✓ 体感':'📱 体感')+'</button><button id="marbleRight" aria-label="向右滚">▶</button></div><div class="marble-options"><button id="marbleReset">↻ 重试本段</button><button id="marbleStartOver">重玩全关</button></div><p class="marble-status" role="status"></p>'+(finished?'<div class="marble-award">'+princessWardrobe.thumbnail('marble-outfit')+'<strong>弹珠小探险家装！</strong><button id="marbleWardrobe">去衣柜</button></div>':'');
+  for(const [id,d]of [['marbleLeft',-1],['marbleRight',1]]){const b=refs.panel.querySelector('#'+id);b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);touch=d};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>{touch=0};b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();touch=d}};b.onkeyup=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();touch=0}}}
+  draw(sim?.snapshot())
+ }
+ function orientation(e){if(!motion||!refs)return;const a=screen.orientation?.angle??window.orientation??0,raw=Math.abs(a)===90||a===270?(a===90?-e.beta:e.beta):e.gamma;if(!Number.isFinite(raw))return;tiltSeen=true;if(neutral===null)neutral=raw;let d=raw-neutral;tilt=Math.abs(d)<3?0:Math.max(-1,Math.min(1,d/25))}
+ async function enable(){if(!refs)return;const ticket=token;if(motion){motion=false;neutral=null;tilt=0;updatePanel();return}try{if(typeof DeviceOrientationEvent==='undefined')throw Error('unsupported');if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error('permission');if(!refs||ticket!==token)return;motion=true;neutral=null;tiltSeen=false;tilt=0;updatePanel();setTimeout(()=>{if(ticket===token&&refs&&motion&&!tiltSeen){motion=false;updatePanel();refs.panel.querySelector('.marble-status').textContent='没有取得体感信号，使用左右按钮继续。'}},2200)}catch{if(refs&&ticket===token)refs.panel.querySelector('.marble-status').textContent='体感不可用，用左右按钮也能完整通关。'}}
+ function kd(e){if(!refs||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName)||document.querySelector('dialog[open]'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();keys.add(e.key)}}
+ function ku(e){keys.delete(e.key)}
+ function resetAll(r){route=r;level=0;total=0;finished=false;done=false;clearInput();init();updatePanel()}
+ function tick(t){if(!refs)return;if(!last)last=t;let paused=document.hidden||document.querySelector('dialog[open]')||window.matchMedia('(pointer: coarse) and (orientation: portrait) and (max-width: 680px)').matches;
+  if(paused){clearInput();last=t;acc=0;raf=requestAnimationFrame(tick);return}
+  if(!finished){if(nextAt){if(t>=nextAt){level++;if(level>=5){level=4;finished=true;clearInput();if(!done){done=true;refs.complete?.();refs.feedback?.('reward');refs.speak?.(help(),'dog')}refs.art.querySelector('[data-character="dog"]')?.classList.add('dancing');updatePanel()}else{init();refs.panel.querySelectorAll('.marble-steps i').forEach((n,i)=>{n.className=i===level?'active':i<level?'done':'';n.textContent=i<level?'✓':i+1});refs.feedback?.('match')}}}
+   else {acc+=Math.min(64,t-last);let f=sim.snapshot();let input=touch||(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0)||tilt;while(acc>=1000/60){f=sim.step(input);acc-=1000/60;if(f.won)break}draw(f);if(f.failures>lastFails){lastFails=f.failures;refs.feedback?.('retry')}if(f.won){total+=f.stars;nextAt=t+700;refs.feedback?.('match');if(refs.panel.querySelector('.marble-status'))refs.panel.querySelector('.marble-status').textContent='太棒啦！过了这一段！'}}}
+  last=t;raf=requestAnimationFrame(tick)
+ }
+ function mount(r){leave();refs=r;token++;level=0;route=0;total=0;finished=false;done=false;motion=false;neutral=null;clearInput();init();updatePanel();document.addEventListener('keydown',kd);document.addEventListener('keyup',ku);window.addEventListener('blur',clearInput);window.addEventListener('deviceorientation',orientation);raf=requestAnimationFrame(tick)}
+ function leave(){token++;if(raf)cancelAnimationFrame(raf);raf=0;if(!refs)return;document.removeEventListener('keydown',kd);document.removeEventListener('keyup',ku);window.removeEventListener('blur',clearInput);window.removeEventListener('deviceorientation',orientation);refs=null;clearInput();motion=false}
+ function press(b){if(!refs)return false;switch(b.id){case 'marbleRouteA':resetAll(0);return true;case 'marbleRouteB':resetAll(1);return true;case 'marbleMotion':enable();return true;case 'marbleReset':if(!finished){clearInput();init();updatePanel()}return true;case 'marbleStartOver':resetAll(route);return true;case 'marbleWardrobe':if(finished)refs.wardrobe?.();return true;case 'marbleLeft':case 'marbleRight':return true;default:return false}}
+ return {page,scene,help,mount,leave,press};
 })();
 
 </script><script>
@@ -1858,7 +1956,7 @@ function say(cue,after,kind){
   }
  },cue.native?{voice:'a',native:true}:kind||cue.fixed?{voice:'a'}:{});
 }
-function speech(after){if(place==='mechanism'){say(mechanismGame.help(),after,'monkey');return}if(place==='dressing'){say({asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！点衣架、鞋柜和梳妆台，试试喜欢的模样。换好后点门出发吧！',fixed:true},after);return}if(place==='garden'){say(gardenGame.cue(gardenGame.help()),after,'pig');return}const cue=place==='end'&&!princessWardrobe.get().unlocked.includes('mint')?{asset:'guide-end-v040',text:'音乐会开始啦！听听小姑娘和伙伴们的合奏吧！'}:narrationGuide.forPage(place);say(cue,after)}
+function speech(after){if(place==='marble'){say(marbleGame.help(),after,'tiger');return}if(place==='mechanism'){say(mechanismGame.help(),after,'monkey');return}if(place==='dressing'){say({asset:'character-dressing-welcome-v110',text:'欢迎来到换装小屋！点衣架、鞋柜和梳妆台，试试喜欢的模样。换好后点门出发吧！',fixed:true},after);return}if(place==='garden'){say(gardenGame.cue(gardenGame.help()),after,'pig');return}const cue=place==='end'&&!princessWardrobe.get().unlocked.includes('mint')?{asset:'guide-end-v040',text:'音乐会开始啦！听听小姑娘和伙伴们的合奏吧！'}:narrationGuide.forPage(place);say(cue,after)}
 function preview(id,after){rainMusic.setDucking?.(true);audioEngine.background('band');const done=()=>{rainMusic.setDucking?.(false);if(place==='puzzle'&&!rainMusic.running())audioEngine.background('puzzle');after?.()};const ok=rainMusic.preview?.(audioEngine.musicContext(),id,done);if(!ok)done()}
 function fx(kind){playFeedback.play(audioEngine.musicContext(),kind,playSettings.get().band/100)}
 function bridgeFeedback(kind){fx(kind==='sling'?'board':kind);if(kind==='sling')say({text:'吊索会从上面拉住两块短木板。试试把两块短板都接上，再点小车！',native:true,fixed:true},null,'rabbit');if(kind==='retry')say({asset:'character-bridge-retry-v050',text:'小车还过不去。看看河上亮起来的缺口，再试一试！',fixed:true});if(kind==='solved')say({asset:'character-bridge-good-v050',text:'搭好了！我们坐车出发吧！',fixed:true});}
@@ -1866,6 +1964,7 @@ function puzzleJam(){audioEngine.background('band');if(!rainMusic.running())rain
 function clueAgain(){const clue=musicPuzzle.clue();if(clue)say(worldActors.cue(clue.animal,place),()=>{if(place==='puzzle')preview(clue.id)},clue.animal)}
 
 function characterSpeech(kind){
+ if(place==='marble'){say({text:kind==='tiger'?'来吧，把弹珠送给小狗！':'我在终点等你哦！',native:true,fixed:true},null,kind);return}
  if(place==='mechanism'){say(kind==='pig'?{text:'我喜欢种花，也喜欢看小猴发明的新机关！',asset:'character-mechanism-pig-v120',fixed:true}:mechanismGame.help(),null,kind==='pig'?'pig':'monkey');return}
  if(place==='garden'){if(kind==='pig')playCollection.meet('pig');say(gardenGame.cue(gardenGame.help()),null,'pig');return}
  playCollection.meet(kind);
@@ -1879,7 +1978,7 @@ function playCelebration(){
  stopVoice();audioEngine.background('band');
  if(rainBand.replay(()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='谢幕啦！还可以自己编一首新曲。'},()=>{audioEngine.background('end');if($('notice'))$('notice').textContent='声音没播出来，再点一次试试。'},$('art')))$('notice').textContent='你的庆典曲正在响。';
 }
-function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return p.stage==='chapterComplete'?'mechanism':p.stage==='garden'&&gardenState.get().complete?'mechanism':p.stage==='end'?'garden':p.stage}
+function restoreMainSelection(){const p=storyProgress.get();travel=p.bridge;rainBand.select(p.soundSet,p.bandSeed);return ['chapterComplete','marbleComplete'].includes(p.stage)?'marble':p.stage==='garden'&&gardenState.get().complete?'mechanism':p.stage==='end'?'garden':p.stage}
 function arrivalNext(expected){if(place!=='arrival'||storyRoute!==expected)return;clearTimeout(pageTimer);go('puzzle',expected)}
 function finishPuzzle(){
  const route=storyRoute,order=musicPuzzle.chosen();
@@ -1888,25 +1987,28 @@ function finishPuzzle(){
  go('end',false);
 }
 function go(to,route=storyRoute){
- if(!chapterOne.pages[to]&&to!=='garden'&&to!=='dressing'&&to!=='mechanism')return;
+ if(!chapterOne.pages[to]&&to!=='garden'&&to!=='dressing'&&to!=='mechanism'&&to!=='marble')return;
+ if(to==='marble'&&!['chapterComplete','marbleComplete'].includes(storyProgress.get().stage)&&!(typeof gameStore!=='undefined'&&gameStore.sandbox))return;
  if($('collectionDialog').open)$('collectionDialog').close();
- clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();gardenGame.leave();dressingHouse.leave();mechanismGame.leave();stopVoice();
+ clearTimeout(pageTimer);pageTimer=null;bridgeGame.leave();rainBand.leave();gardenGame.leave();dressingHouse.leave();mechanismGame.leave();if(typeof marbleGame!=='undefined')marbleGame.leave();stopVoice();
  place=to;storyRoute=route;audioEngine.background(to);lastInteraction=Date.now();idleStep=0;
  if(to==='puzzle'||to==='band'||to==='end')for(const k of ['rabbit','tiger','monkey','dog'])playCollection.meet(k);
  if(to==='puzzle'){candidatePrompt=false;musicPuzzle.reset(route?storyProgress.get().matches:{})}
  if(route&&to==='bridge')storyProgress.advance('bridge');
  if(to==='garden'){if(route)storyProgress.advance('garden');playCollection.meet('pig')}
  if(to==='mechanism'){if(route)storyProgress.advance('mechanism');playCollection.meet('monkey');playCollection.meet('pig');applySettings()}
- const v=to==='mechanism'?{page:mechanismGame.page,art:mechanismGame.scene(),buttons:[],notice:''}:to==='dressing'?{page:dressingHouse.page,art:dressingHouse.scene(),buttons:[],notice:''}:to==='garden'?{page:gardenGame.page,art:gardenGame.scene(),buttons:[],notice:''}:chapterOne.view(to,route,travel,rainBand.names(rainBand.selection().soundSet)),p={...v.page};if(princessWardrobe.get().equipped.body==='boy'){p.title=p.title.replace(/小姑娘/g,'小伙伴');p.text=p.text.replace(/小姑娘/g,'小伙伴')}
+ if(to==='marble'){playCollection.meet('tiger');playCollection.meet('dog')}
+ const v=to==='marble'?{page:marbleGame.page,art:marbleGame.scene(),buttons:[],notice:''}:to==='mechanism'?{page:mechanismGame.page,art:mechanismGame.scene(),buttons:[],notice:''}:to==='dressing'?{page:dressingHouse.page,art:dressingHouse.scene(),buttons:[],notice:''}:to==='garden'?{page:gardenGame.page,art:gardenGame.scene(),buttons:[],notice:''}:chapterOne.view(to,route,travel,rainBand.names(rainBand.selection().soundSet)),p={...v.page};if(princessWardrobe.get().equipped.body==='boy'){p.title=p.title.replace(/小姑娘/g,'小伙伴');p.text=p.text.replace(/小姑娘/g,'小伙伴')}
  $('crumb').textContent=to==='home'?'故事冒险 · 翻翻游乐房':p.k;
- const module=to==='mechanism'?'<div id="mechanismPanel"></div>':to==='bridge'?bridgeGame.markup():to==='puzzle'?musicPuzzle.markup():to==='band'?rainBand.markup():to==='garden'?'<div id="gardenPanel">'+gardenGame.markup()+'</div>':to==='dressing'?'<div id="dressingPanel">'+dressingHouse.markup()+'</div>':'';
+ const module=to==='marble'?'<div id="marblePanel"></div>':to==='mechanism'?'<div id="mechanismPanel"></div>':to==='bridge'?bridgeGame.markup():to==='puzzle'?musicPuzzle.markup():to==='band'?rainBand.markup():to==='garden'?'<div id="gardenPanel">'+gardenGame.markup()+'</div>':to==='dressing'?'<div id="dressingPanel">'+dressingHouse.markup()+'</div>':'';
  const gameButtons=to==='band'?v.buttons:[];
  const navButtons=to==='bridge'||to==='end'?v.buttons:[];
  stage.className='view-'+to;
  stage.innerHTML='<div class="spread"><div id="art" class="art">'+v.art+(to==='band'?'<div id="lineup"></div>':'')+'</div><section class="panel" aria-labelledby="title"><p class="kicker">'+p.k+'</p><div class="panel-top"><h1 id="title">'+p.title+'</h1></div><p class="copy">'+p.text+'</p><div class="game-tools">'+module+'<p class="hint" id="notice" role="status">'+v.notice+'</p>'+(to==='arrival'&&bridgeGiftFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">🎀</span> 获得小兔蝴蝶结！</div>':'')+((to==='end'||to==='garden')&&rewardFresh?'<div class="reward-toast" role="status"><span aria-hidden="true">★</span> 获得公主裙、皇冠和蓝色小鞋！</div>':'')+(gameButtons.length?'<div class="actions">'+gameButtons.map(button).join('')+'</div>':'')+'</div>'+(navButtons.length?'<nav class="story-nav" aria-label="故事导航">'+navButtons.map(button).join('')+'</nav>':'')+'</section></div>';
  if(to==='dressing')dressingHouse.mount({art:$('art'),panel:$('dressingPanel'),feedback:fx});
  if(to==='garden')gardenGame.mount({art:$('art'),panel:$('gardenPanel'),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,discover:animateGardenDiscovery,reward:syncGardenRewards,complete:finishGarden});
- if(to==='mechanism')mechanismGame.mount({art:$('art'),panel:$('mechanismPanel'),free:!route||storyProgress.get().stage==='chapterComplete',won:storyProgress.get().stage==='chapterComplete',speak:(cue,kind)=>say(cue,null,kind),feedback:fx,complete:finishMechanism,freeMode:()=>go('mechanism',false)});
+ if(to==='marble')marbleGame.mount({art:$('art'),panel:$('marblePanel'),feedback:fx,speak:(cue,kind)=>say(cue,null,kind),complete:finishMarble,wardrobe:()=>{dressingReturn={place:'marble',route:storyRoute};go('dressing',storyRoute)}});
+ if(to==='mechanism')mechanismGame.mount({art:$('art'),panel:$('mechanismPanel'),free:!route||['chapterComplete','marbleComplete'].includes(storyProgress.get().stage),won:['chapterComplete','marbleComplete'].includes(storyProgress.get().stage),speak:(cue,kind)=>say(cue,null,kind),feedback:fx,complete:finishMechanism,freeMode:()=>go('mechanism',false)});
  if(to==='bridge')bridgeGame.mount({root:stage,art:$('art'),notice:$('notice'),test:$('world-test')});
  if(to==='puzzle')musicPuzzle.mount({root:stage,art:$('art'),notice:$('notice')});
  if(to==='band')rainBand.mount({root:stage,lineup:$('lineup'),art:$('art'),notice:$('notice'),back:$('world-returnSong'),storyRoute:route});
@@ -1945,6 +2047,7 @@ function animateGardenDiscovery(i,id){
 }
 function finishGarden(){if(!storyRoute)return;clearTimeout(pageTimer);say({asset:'character-garden-next-v120',text:'魔法花开啦！我们去找小猴！',fixed:true},null,'pig');pageTimer=setTimeout(()=>{if(place==='garden'&&storyRoute){rewardFresh=false;go('mechanism',true)}},3900)}
 function finishMechanism(){if(!storyRoute)return;storyProgress.advance('chapterComplete');princessWardrobe.reward('mechanism');applySettings();fx('reward')}
+function finishMarble(){if(storyRoute){storyProgress.advance('marbleComplete');princessWardrobe.reward('marble');applySettings()}}
 function syncGardenRewards(){const fresh=gardenState.rewardIds().filter(id=>princessWardrobe.reward(id));applySettings();return fresh}
 function enterDressing(){if(bridgeGame.busy?.())return;dressingReturn={place,route:storyRoute};go('dressing',storyRoute)}
 function leaveDressing(){const back=dressingReturn||{place:'home',route:true};dressingReturn=null;go(back.place,back.route)}
@@ -1960,8 +2063,10 @@ function handleAction(b){
  if(b.id==='leaveDressing'&&place==='dressing'){leaveDressing();return}
  if(place==='dressing'&&dressingHouse.press(b))return
  if(b.id==='read'){if(place==='end')clearTimeout(pageTimer);speech();return}
- if(b.id==='gameGarden'){if(['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage))go('garden',true);return}
+ if(b.id==='gameGarden'){if(['end','garden','mechanism','chapterComplete','marbleComplete'].includes(storyProgress.get().stage))go('garden',true);return}
  if(place==='garden'&&gardenGame.press(b))return
+ if(b.id==='mechNext'){go('marble',true);return}
+ if(place==='marble'&&marbleGame.press(b))return
  if(place==='mechanism'&&mechanismGame.press(b))return
  if(b.id==='begin'||b.id==='resumeStory'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true);return}
  if(b.id==='gameBridge'){bridgeGame.reset();go('bridge',storyRoute);bridgeGame.press({id:'test',dataset:{}},solveBridge);return}
@@ -1980,7 +2085,7 @@ $('book').addEventListener('click',ev=>{const el=ev.target.closest('button,[data
 $('book').addEventListener('keydown',ev=>{const el=ev.target.closest?.('[data-world-action],[data-character],[data-surprise]');if(el&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();el.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('settingsDialog').open&&!$('installDialog').open&&!$('restartDialog').open&&!$('collectionDialog').open&&!$('gmDialog').open&&place!=='home'){e.preventDefault();if(place==='dressing')leaveDressing();else go('home',true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){rainBand.pause();stopVoice();audioEngine.background('band')}else if(!canOrient.matches)audioEngine.background(place==='puzzle'&&rainMusic.running()?'band':place)});
-function applySettings(){const ms=storyProgress.get().stage,ready=['mechanism','chapterComplete'].includes(ms)||gardenState.get().complete;for(const id of ['replayMechanism','freeMechanism'])if($(id))$(id).disabled=!ready;const gardenButton=$('replayGarden');if(gardenButton)gardenButton.disabled=!['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage);const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
+function applySettings(){const ms=storyProgress.get().stage,ready=['mechanism','chapterComplete','marbleComplete'].includes(ms)||gardenState.get().complete;for(const id of ['replayMechanism','freeMechanism'])if($(id))$(id).disabled=!ready;if($('replayMarble'))$('replayMarble').disabled=!['chapterComplete','marbleComplete'].includes(ms);const gardenButton=$('replayGarden');if(gardenButton)gardenButton.disabled=!['end','garden','mechanism','chapterComplete','marbleComplete'].includes(storyProgress.get().stage);const prefs=playSettings.get();bgmOn=prefs.music;audioEngine.setMusic(bgmOn);audioEngine.setVolume?.(prefs.bg/100);rainMusic.setVolume?.(prefs.band/100);$('music').textContent=bgmOn?'开':'关';$('music').setAttribute('aria-pressed',String(bgmOn));$('bgVolume').value=prefs.bg;$('bandVolume').value=prefs.band;$('bgValue').textContent=prefs.bg+'%';$('bandValue').textContent=prefs.band+'%';$('narrator').textContent=audioEngine.voiceChoice().toUpperCase()+' '+(audioEngine.voiceChoice()==='a'?'女声':'备选')}
 function refreshOutfit(){const node=$('art')?.querySelector?.('[data-character="hero"]');if(!node)return;const m=node.getAttribute('transform')?.match(/translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)/);if(m)node.outerHTML=princessWardrobe.render(+m[1],+m[2],+m[3])}
 $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
  if(b.id==='gmUnlock'){if(gameGM.tap()){openGM()}return}
@@ -1989,13 +2094,14 @@ $('settingsDialog').addEventListener('click',ev=>{const b=ev.target.closest('but
  if(b.id==='install'){$('installDialog').showModal?.();return}
  if(b.id==='music'){playSettings.patch({music:!bgmOn});applySettings();return}
  if(b.id==='narrator'){stopVoice();audioEngine.changeVoice();applySettings();return}
- if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'||b.id==='replayMechanism'||b.id==='freeMechanism'){
+ if(b.id==='resumeMain'||b.id==='replayBridge'||b.id==='replayPuzzle'||b.id==='freeMusic'||b.id==='replayGarden'||b.id==='replayMechanism'||b.id==='freeMechanism'||b.id==='replayMarble'){
   $('settingsDialog').close();unlock();
   if(b.id==='resumeMain'){rewardFresh=false;const next=restoreMainSelection();if(next==='bridge')bridgeGame.reset();go(next,true)}
   else if(b.id==='replayBridge'){rewardFresh=false;bridgeGame.reset();travel=0;go('bridge',false)}
   else if(b.id==='replayPuzzle'){rewardFresh=false;go('puzzle',false)}
-  else if(b.id==='replayGarden'){if(['end','garden','mechanism','chapterComplete'].includes(storyProgress.get().stage))go('garden',!gardenState.get().complete)}
-  else if(b.id==='replayMechanism'||b.id==='freeMechanism'){if(!b.disabled)go('mechanism',b.id==='replayMechanism'&&storyProgress.get().stage!=='chapterComplete')}
+  else if(b.id==='replayGarden'){if(['end','garden','mechanism','chapterComplete','marbleComplete'].includes(storyProgress.get().stage))go('garden',!gardenState.get().complete)}
+  else if(b.id==='replayMarble'){if(!b.disabled)go('marble',true)}
+  else if(b.id==='replayMechanism'||b.id==='freeMechanism'){if(!b.disabled)go('mechanism',b.id==='replayMechanism'&&!['chapterComplete','marbleComplete'].includes(storyProgress.get().stage))}
   else{rainBand.select([],0);go('band',false)}
  }
 });
@@ -2013,7 +2119,7 @@ const checkIdle=()=>{
  lastInteraction=Date.now();idleStep++;say({...h,fixed:true});
 };
 if(typeof setInterval==='function')setInterval(checkIdle,1000);
-const savedStage=storyProgress.get().stage;if(['puzzle','end','garden','mechanism','chapterComplete'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(savedStage==='chapterComplete')princessWardrobe.reward('mechanism');if(['end','garden','mechanism','chapterComplete'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
+const savedStage=storyProgress.get().stage;if(['puzzle','end','garden','mechanism','chapterComplete','marbleComplete'].includes(savedStage)){princessWardrobe.reward('bridge');playCollection.meet('rabbit')}if(['chapterComplete','marbleComplete'].includes(savedStage))princessWardrobe.reward('mechanism');if(savedStage==='marbleComplete')princessWardrobe.reward('marble');if(['end','garden','mechanism','chapterComplete','marbleComplete'].includes(savedStage)){princessWardrobe.reward('mint');for(const k of ['tiger','monkey','dog'])playCollection.meet(k)}
 
 // GM is an inspector only. It never calls a gameplay mutation.
 let gmStage=5,gmTimer=null,gmModuleIndex=0,gmDraft=null,gmFilter='dress',gmMusicActive=false;
@@ -2042,9 +2148,9 @@ function gmTestMarkup(){
 }
 function gmTestAction(b){
  const test=typeof gameStore!=='undefined'&&gameStore.sandbox;
- if(b.id==='gmOpenSandbox'){window.location.href='?v=130&gmtest=1';return}
+ if(b.id==='gmOpenSandbox'){window.location.href='?v=140&gmtest=1';return}
  if(!test)return;const [action,arg]=String(b.dataset.gmAction||'').split(':');unlock();
- if(action==='exit'){window.location.href='?v=130';return}
+ if(action==='exit'){window.location.href='?v=140';return}
  if(action==='jump'){closeGM();$('settingsDialog').close();if(arg==='bridge')bridgeGame.reset();if(arg==='dressing'){dressingReturn={place:'home',route:false};go('dressing',false)}else if(arg==='mechanism-free'){go('mechanism',false)}else{go(arg,true)}return}
  if(action==='bridge'){$('gmTestResult').textContent='搭桥规则实测：'+(bridgeGame.crossing(Number(arg))?'可通关':'不能通关')+'。';return}
  if(action==='music'){rainMusic.stop();if(arg==='stop'){$('gmTestResult').textContent='已停止试听。';return}stopVoice();const order=rainScore.clean(arg.split(','));gmMusicActive=rainMusic.play(audioEngine.musicContext(),()=>order,{once:true,seed:0,onDone:()=>{gmMusicActive=false;audioEngine.background(place)}});$('gmTestResult').textContent='试听：'+order.length+' 个声部。';return}
@@ -2064,7 +2170,7 @@ function gmTestAction(b){
  if(action==='reset'){storyProgress.reset();gardenState.reset(true);princessWardrobe.reset();playCollection.reset();bridgeGame.reset();musicPuzzle.reset();rainBand.select([],0);travel=0;closeGM();$('settingsDialog').close();go('home',true)}
  applySettings();exploration.updateBadge();if($('gmTestResult'))$('gmTestResult').textContent='测试档：服饰 '+princessWardrobe.get().unlocked.length+' 项，花卉 '+gardenState.get().discovered.length+'/21，隐藏 '+playCollection.discoveries().length+'/'+Object.keys(exploration.entries).length+'。';
 }
-if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=130');document.body.classList.add('is-gm-sandbox')}
+if(typeof gameStore!=='undefined'&&gameStore.sandbox){$('gmSandboxExit').hidden=false;$('gmSandboxExit').addEventListener('click',()=>window.location.href='?v=140');document.body.classList.add('is-gm-sandbox')}
 
 syncGardenRewards();fit();exploration.updateBadge();go('home');
 
